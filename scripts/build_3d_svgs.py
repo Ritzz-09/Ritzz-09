@@ -254,8 +254,21 @@ def build_hero(img_data: str) -> str:
         {txt(304, 36, "Cybersec & SDE", font_size="10.5", fill="#8b97ac")}
       </g>
 
-      <text x="2" y="294" class="mono" font-size="12" fill="#6e7c94">$ ./status.sh → <tspan fill="#a6e22e">building &amp; breaking things safely</tspan></text>
-      <rect class="blink" x="364" y="283" width="7" height="13" rx="1" fill="#a6e22e" />
+      <clipPath id="heroStatus0"><rect x="2" y="280" width="0" height="22"><animate attributeName="width" values="0;400;400;0;0" keyTimes="0;0.14;0.31;0.33;1" dur="10.5s" repeatCount="indefinite" /></rect></clipPath>
+      <clipPath id="heroStatus1"><rect x="2" y="280" width="0" height="22"><animate attributeName="width" values="0;0;400;400;0;0" keyTimes="0;0.34;0.48;0.64;0.66;1" dur="10.5s" repeatCount="indefinite" /></rect></clipPath>
+      <clipPath id="heroStatus2"><rect x="2" y="280" width="0" height="22"><animate attributeName="width" values="0;0;400;400;0" keyTimes="0;0.67;0.81;0.97;1" dur="10.5s" repeatCount="indefinite" /></rect></clipPath>
+      <g clip-path="url(#heroStatus0)">
+        <text x="2" y="294" class="mono" font-size="12" fill="#6e7c94">$ ./status.sh → <tspan fill="#a6e22e">building &amp; breaking things safely</tspan></text>
+      </g>
+      <g clip-path="url(#heroStatus1)">
+        <text x="2" y="294" class="mono" font-size="12" fill="#6e7c94">$ ./status.sh → <tspan fill="#58d5f5">hunting web vulns &amp; CTF flags</tspan></text>
+      </g>
+      <g clip-path="url(#heroStatus2)">
+        <text x="2" y="294" class="mono" font-size="12" fill="#6e7c94">$ ./status.sh → <tspan fill="#bc8cff">shipping 3D web &amp; local AI</tspan></text>
+      </g>
+      <rect class="blink" x="364" y="283" width="7" height="13" rx="1" fill="#a6e22e">
+        <animate attributeName="x" values="364;364;332;332;304;304;364" keyTimes="0;0.33;0.34;0.66;0.67;0.99;1" dur="10.5s" repeatCount="indefinite" />
+      </rect>
     </g>
 
     <!-- Levitating 3D tilted portrait portal -->
@@ -831,13 +844,33 @@ def build_dossier() -> str:
         ("[+]", "CTF TEAMS", "FLAGGERS UNITED · NU11 H0R1Z0N", "#a6e22e"),
         ("[+]", "LIVE APPS", "ECHO (Vercel) · Museum of Almost · Life-XP", "#a6e22e"),
     ]
+    total_dur = "12s"
+    slots = [
+        (0.01, 0.07), (0.08, 0.15), (0.16, 0.24),
+        (0.25, 0.34), (0.35, 0.44), (0.45, 0.53),
+        (0.54, 0.61), (0.62, 0.69), (0.70, 0.77),
+    ]
+    clip_defs = []
+    for i, (t0, t1) in enumerate(slots):
+        y_top = 100 if i == 0 else (130 + (i - 1) * 26 if i <= 7 else 310)
+        clip_defs.append(
+            f'<clipPath id="dline-{i}"><rect x="60" y="{y_top}" width="0" height="24">'
+            f'<animate attributeName="width" dur="{total_dur}" repeatCount="indefinite" '
+            f'values="0;0;620;620;0;0" keyTimes="0;{t0:.2f};{t1:.2f};0.93;0.96;1" />'
+            f'</rect></clipPath>'
+        )
+
     rows_svg = []
     for i, (tag, key, val, vc) in enumerate(lines):
         y = 148 + i * 26
-        rows_svg.append(txt(64, y, tag, font_family=MONO, font_size="12", font_weight="700", fill="#ff5c8a"))
-        rows_svg.append(txt(96, y, f"{key:<11}", font_family=MONO, font_size="12", font_weight="700", fill="#6e7c94"))
-        rows_svg.append(txt(196, y, ":", font_family=MONO, font_size="12", fill="#475569"))
-        rows_svg.append(txt(212, y, val, font_family=MONO, font_size="12", fill=vc))
+        rows_svg.append(
+            f'<g clip-path="url(#dline-{i + 1})">'
+            + txt(64, y, tag, font_family=MONO, font_size="12", font_weight="700", fill="#ff5c8a")
+            + txt(96, y, f"{key:<11}", font_family=MONO, font_size="12", font_weight="700", fill="#6e7c94")
+            + txt(196, y, ":", font_family=MONO, font_size="12", fill="#475569")
+            + txt(212, y, val, font_family=MONO, font_size="12", fill=vc)
+            + '</g>'
+        )
 
     # Live animated spectrum equalizer on right panel
     eq_bars = []
@@ -863,14 +896,15 @@ def build_dossier() -> str:
       <stop offset="50%" stop-color="#0a131a" />
       <stop offset="100%" stop-color="#070a12" />
     </linearGradient>
+    {"".join(clip_defs)}
     {panel_defs("dos", "#a6e22e")}
     {panel_defs("hud", "#58d5f5")}
   </defs>
   <g clip-path="url(#dClip)">
     <rect width="{w}" height="{h}" fill="url(#dBg)" />
     {grid}
-    {txt(40, 34, "TERMINAL DOSSIER  ·  LIVE SYSTEM INSPECT", font_family=MONO, font_size="11.5", font_weight="700", fill="#a6e22e", letter_spacing="0.12em")}
-    {txt(w - 40, 34, "PID 1337  ·  SHELL: ZSH  ·  ACTIVE", font_family=MONO, font_size="10", fill="#6e7c94", text_anchor="end", letter_spacing="0.06em")}
+    {txt(40, 34, "TERMINAL DOSSIER  ·  LOOPING LIVE TYPING", font_family=MONO, font_size="11.5", font_weight="700", fill="#a6e22e", letter_spacing="0.12em")}
+    {txt(w - 40, 34, "PID 1337  ·  SHELL: ZSH  ·  LOOP: 12S", font_family=MONO, font_size="10", fill="#6e7c94", text_anchor="end", letter_spacing="0.06em")}
 
     <!-- Left 3D Glass Terminal Window -->
     {extruded_panel(40, 52, 650, 290, 9, "#a6e22e", "dos", 14, "7.5s", "0s")}
@@ -879,9 +913,11 @@ def build_dossier() -> str:
     <circle cx="77" cy="70" r="4.5" fill="#f2c94c" />
     <circle cx="92" cy="70" r="4.5" fill="#a6e22e" />
     {txt(112, 74, "ritzz-09@sec-node: ~/dossier (zsh)", font_family=MONO, font_size="11", fill="#8b97ac")}
-    {txt(670, 74, "READ-ONLY", font_family=MONO, font_size="9.5", fill="#a6e22e", text_anchor="end", letter_spacing="0.08em")}
+    {txt(670, 74, "AUTO-TYPE", font_family=MONO, font_size="9.5", fill="#a6e22e", text_anchor="end", letter_spacing="0.08em")}
 
-    <text x="64" y="118" font-family="{MONO}" font-size="12.5" fill="#58d5f5">$ <tspan fill="#ffffff">./identity_dossier.sh --inspect --3d</tspan></text>
+    <g clip-path="url(#dline-0)">
+      <text x="64" y="118" font-family="{MONO}" font-size="12.5" fill="#58d5f5">$ <tspan fill="#ffffff">./identity_dossier.sh --inspect --3d</tspan></text>
+    </g>
     {"".join(rows_svg)}
     <text x="64" y="328" font-family="{MONO}" font_size="12" fill="#a6e22e">$ <tspan fill="#8b97ac">awaiting_mission --ready</tspan></text>
     <rect x="258" y="317" width="7" height="13" rx="1" fill="#a6e22e">

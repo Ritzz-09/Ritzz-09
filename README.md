@@ -1,7 +1,7 @@
 <div align="center">
 
   <!-- 01 · 3D HERO STAGE -->
-  <img src="./assets/hero-3d.svg" width="100%" alt="Rithish S P — Security Analyst, CTF Winner, Builder" />
+  <img src="https://raw.githubusercontent.com/Ritzz-09/Ritzz-09/main/assets/hero-3d.svg?v=2" width="100%" alt="Rithish S P — Security Analyst, CTF Winner, Builder" />
 
   <br/>
 
@@ -16,7 +16,7 @@
   <br/><br/>
 
   <!-- 02 · 3D TERMINAL DOSSIER -->
-  <img src="./assets/dossier-3d.svg" width="100%" alt="3D Glass Terminal Dossier and Node Telemetry" />
+  <img src="https://raw.githubusercontent.com/Ritzz-09/Ritzz-09/main/assets/dossier-3d.svg?v=2" width="100%" alt="3D Glass Terminal Dossier and Node Telemetry" />
 
   <br/><br/>
 
@@ -49,8 +49,8 @@
 
   <br/>
 
-  <!-- 05 · 3D ORBITAL ECOSYSTEM CONSTELLATION -->
-  <a href="https://github.com/Ritzz-09?tab=repositories"><img src="./assets/orbit-3d.svg" width="100%" alt="3D Orbital Constellation of 9 Active Systems" /></a>
+  <!-- 06 · 3D ORBITAL ECOSYSTEM CONSTELLATION -->
+  <a href="https://github.com/Ritzz-09?tab=repositories"><img src="https://raw.githubusercontent.com/Ritzz-09/Ritzz-09/main/assets/orbit-3d.svg?v=2" width="100%" alt="3D Orbital Constellation of 9 Active Systems" /></a>
 
   <br/><br/>
 

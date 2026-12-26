@@ -95,8 +95,21 @@
         <text x="304.0" y="36.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="10.5" fill="#8b97ac">Cybersec &amp; SDE</text>
       </g>
 
-      <text x="2" y="294" class="mono" font-size="12" fill="#6e7c94">$ ./status.sh → <tspan fill="#a6e22e">building &amp; breaking things safely</tspan></text>
-      <rect class="blink" x="364" y="283" width="7" height="13" rx="1" fill="#a6e22e" />
+      <clipPath id="heroStatus0"><rect x="2" y="280" width="0" height="22"><animate attributeName="width" values="0;400;400;0;0" keyTimes="0;0.14;0.31;0.33;1" dur="10.5s" repeatCount="indefinite" /></rect></clipPath>
+      <clipPath id="heroStatus1"><rect x="2" y="280" width="0" height="22"><animate attributeName="width" values="0;0;400;400;0;0" keyTimes="0;0.34;0.48;0.64;0.66;1" dur="10.5s" repeatCount="indefinite" /></rect></clipPath>
+      <clipPath id="heroStatus2"><rect x="2" y="280" width="0" height="22"><animate attributeName="width" values="0;0;400;400;0" keyTimes="0;0.67;0.81;0.97;1" dur="10.5s" repeatCount="indefinite" /></rect></clipPath>
+      <g clip-path="url(#heroStatus0)">
+        <text x="2" y="294" class="mono" font-size="12" fill="#6e7c94">$ ./status.sh → <tspan fill="#a6e22e">building &amp; breaking things safely</tspan></text>
+      </g>
+      <g clip-path="url(#heroStatus1)">
+        <text x="2" y="294" class="mono" font-size="12" fill="#6e7c94">$ ./status.sh → <tspan fill="#58d5f5">hunting web vulns &amp; CTF flags</tspan></text>
+      </g>
+      <g clip-path="url(#heroStatus2)">
+        <text x="2" y="294" class="mono" font-size="12" fill="#6e7c94">$ ./status.sh → <tspan fill="#bc8cff">shipping 3D web &amp; local AI</tspan></text>
+      </g>
+      <rect class="blink" x="364" y="283" width="7" height="13" rx="1" fill="#a6e22e">
+        <animate attributeName="x" values="364;364;332;332;304;304;364" keyTimes="0;0.33;0.34;0.66;0.67;0.99;1" dur="10.5s" repeatCount="indefinite" />
+      </rect>
     </g>
 
     <!-- Levitating 3D tilted portrait portal -->

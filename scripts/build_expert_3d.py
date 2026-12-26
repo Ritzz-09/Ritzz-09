@@ -414,7 +414,6 @@ def build_orbit() -> str:
         )
 
         for theta0, label in items:
-            # Sample 24 points around the full 2π tilted 3D ellipse
             pts = []
             ops = []
             for k in range(frames + 1):
@@ -424,31 +423,42 @@ def build_orbit() -> str:
                 px = cx + lx * ca - ly * sa
                 py = cy + lx * sa + ly * ca
                 pts.append((px, py))
-                # Depth cue: bottom half of ellipse (sin(th) > 0) is closer to viewer -> brighter
                 ops.append(0.55 + 0.45 * (0.5 + 0.5 * math.sin(th)))
 
             x0, y0 = pts[0]
-            x2v = ";".join(f"{px:.1f}" for px, _ in pts)
-            y2v = ";".join(f"{py:.1f}" for _, py in pts)
-            txv = ";".join(f"{px - x0:.1f},{py - y0:.1f}" for px, py in pts)
-            opv = ";".join(f"{op:.2f}" for op in ops)
             bw = max(64, len(label) * 7.2 + 22)
+            x_vals = ";".join(f"{px:.1f}" for px, _ in pts)
+            y_vals = ";".join(f"{py:.1f}" for _, py in pts)
+            rect_x_vals = ";".join(f"{px - bw / 2:.1f}" for px, _ in pts)
+            rect_y_vals = ";".join(f"{py - 30:.1f}" for _, py in pts)
+            txt_y_vals = ";".join(f"{py - 16:.1f}" for _, py in pts)
+            op_vals = ";".join(f"{op:.2f}" for op in ops)
+            halo_op_vals = ";".join(f"{op * 0.25:.2f}" for op in ops)
 
-            # Tether line tracking the orbiting planet
+            # Tether line tracking orbiting planet
             nodes.append(
-                f'<line x1="{cx}" y1="{cy}" x2="{x0:.1f}" y2="{y0:.1f}" stroke="{col}" stroke-width="0.85" stroke-opacity="0.24">'
-                f'<animate attributeName="x2" values="{x2v}" dur="{dur}" repeatCount="indefinite" />'
-                f'<animate attributeName="y2" values="{y2v}" dur="{dur}" repeatCount="indefinite" /></line>'
+                f'<line x1="{cx}" y1="{cy}" x2="{x0:.1f}" y2="{y0:.1f}" stroke="{col}" stroke-width="0.85" stroke-opacity="0.26">'
+                f'<animate attributeName="x2" values="{x_vals}" dur="{dur}" repeatCount="indefinite" />'
+                f'<animate attributeName="y2" values="{y_vals}" dur="{dur}" repeatCount="indefinite" /></line>'
             )
-            # Orbiting planet dot + upright pill label with 3D front/back depth opacity
+            # Orbiting halo, core dot, pill rect, and upright label using pure scalar SMIL
             nodes.append(
-                f'<g><animateTransform attributeName="transform" type="translate" values="{txv}" dur="{dur}" repeatCount="indefinite" />'
-                f'<animate attributeName="opacity" values="{opv}" dur="{dur}" repeatCount="indefinite" />'
-                f'<circle cx="{x0:.1f}" cy="{y0:.1f}" r="9" fill="{col}" opacity="0.24" />'
-                f'<circle cx="{x0:.1f}" cy="{y0:.1f}" r="4.6" fill="{col}" />'
-                f'<rect x="{x0 - bw / 2:.1f}" y="{y0 - 30:.1f}" width="{bw:.1f}" height="21" rx="10.5" fill="#0b101b" fill-opacity="0.94" stroke="{col}" stroke-opacity="0.82" stroke-width="1" />'
-                + txt(x0, y0 - 16, label, font_family=MONO, font_size="9.5", font_weight="700", fill="#f1f5f9", text_anchor="middle")
-                + '</g>'
+                f'<circle cx="{x0:.1f}" cy="{y0:.1f}" r="9.5" fill="{col}" opacity="0.24">'
+                f'<animate attributeName="cx" values="{x_vals}" dur="{dur}" repeatCount="indefinite" />'
+                f'<animate attributeName="cy" values="{y_vals}" dur="{dur}" repeatCount="indefinite" />'
+                f'<animate attributeName="opacity" values="{halo_op_vals}" dur="{dur}" repeatCount="indefinite" /></circle>'
+                f'<circle cx="{x0:.1f}" cy="{y0:.1f}" r="4.6" fill="{col}" opacity="{ops[0]:.2f}">'
+                f'<animate attributeName="cx" values="{x_vals}" dur="{dur}" repeatCount="indefinite" />'
+                f'<animate attributeName="cy" values="{y_vals}" dur="{dur}" repeatCount="indefinite" />'
+                f'<animate attributeName="opacity" values="{op_vals}" dur="{dur}" repeatCount="indefinite" /></circle>'
+                f'<rect x="{x0 - bw / 2:.1f}" y="{y0 - 30:.1f}" width="{bw:.1f}" height="21" rx="10.5" fill="#0b101b" fill-opacity="0.94" stroke="{col}" stroke-opacity="0.85" stroke-width="1" opacity="{ops[0]:.2f}">'
+                f'<animate attributeName="x" values="{rect_x_vals}" dur="{dur}" repeatCount="indefinite" />'
+                f'<animate attributeName="y" values="{rect_y_vals}" dur="{dur}" repeatCount="indefinite" />'
+                f'<animate attributeName="opacity" values="{op_vals}" dur="{dur}" repeatCount="indefinite" /></rect>'
+                f'<text x="{x0:.1f}" y="{y0 - 16:.1f}" font-family="{MONO}" font-size="9.5" font-weight="700" fill="#f1f5f9" text-anchor="middle" opacity="{ops[0]:.2f}">{escape(label)}'
+                f'<animate attributeName="x" values="{x_vals}" dur="{dur}" repeatCount="indefinite" />'
+                f'<animate attributeName="y" values="{txt_y_vals}" dur="{dur}" repeatCount="indefinite" />'
+                f'<animate attributeName="opacity" values="{op_vals}" dur="{dur}" repeatCount="indefinite" /></text>'
             )
 
     core = _wire_icosahedron_anim(cx, cy, "#58d5f5", frames=12, dur="7s", scale=44.0)
