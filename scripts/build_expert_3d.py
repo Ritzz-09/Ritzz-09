@@ -462,6 +462,21 @@ def build_orbit() -> str:
             )
 
     core = _wire_icosahedron_anim(cx, cy, "#58d5f5", frames=12, dur="7s", scale=44.0)
+    ping_ripples = "".join(
+        f'<ellipse cx="{cx}" cy="{cy}" rx="48" ry="18" fill="none" stroke="#58d5f5" stroke-width="1">'
+        f'<animate attributeName="rx" values="48;410;48" dur="8s" begin="{b}" repeatCount="indefinite" />'
+        f'<animate attributeName="ry" values="16;130;16" dur="8s" begin="{b}" repeatCount="indefinite" />'
+        f'<animate attributeName="opacity" values="0.5;0;0" dur="8s" begin="{b}" repeatCount="indefinite" /></ellipse>'
+        for b in ("0s", "4s")
+    )
+    space_stars = "".join(
+        f'<circle cx="{sx}" cy="{sy}" r="{sr}" fill="#e6edf3">'
+        f'<animate attributeName="opacity" values="0.15;0.85;0.15" dur="{sd}" repeatCount="indefinite" /></circle>'
+        for sx, sy, sr, sd in [
+            (78, 74, 1.1, "3.2s"), (164, 310, 1.2, "4.1s"), (890, 82, 1.1, "2.8s"),
+            (922, 294, 1.3, "3.6s"), (286, 56, 1.0, "4.4s"), (742, 330, 1.2, "3.0s"),
+        ]
+    )
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="3D Orbital Ecosystem Constellation">
   <defs>
@@ -481,6 +496,8 @@ def build_orbit() -> str:
     <circle cx="{cx}" cy="{cy}" r="110" fill="url(#oCore)">
       <animate attributeName="r" values="98;124;98" dur="5s" repeatCount="indefinite" />
     </circle>
+    {space_stars}
+    {ping_ripples}
     {txt(40, 38, "ECOSYSTEM MAP  ·  LIVE 3D ORBITAL CONSTELLATION", font_family=MONO, font_size="11.5", font_weight="700", fill="#58d5f5", letter_spacing="0.12em")}
     {txt(w - 40, 38, "3 ORBITS  ·  9 REVOLVING SYSTEMS", font_family=MONO, font_size="10", fill="#6e7c94", text_anchor="end", letter_spacing="0.06em")}
     {"".join(rings)}

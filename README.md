@@ -1,5 +1,10 @@
 <div align="center">
 
+  <!-- 00 · CINEMATIC 3D OPENING SEQUENCE -->
+  <img src="./assets/cinema-intro-3d.svg" width="100%" alt="RITZZ-09 — Dual-Core Security and Engineering Archive Opening Sequence" />
+
+  <br/><br/>
+
   <!-- 01 · 3D HERO STAGE -->
   <img src="https://raw.githubusercontent.com/Ritzz-09/Ritzz-09/main/assets/hero-3d.svg?v=5" width="100%" alt="Rithish S P — Cybersecurity Analyst and Software Developer" />
 
@@ -25,7 +30,12 @@
 
   <br/><br/>
 
-  <!-- 04 · COMPUTATIONAL 3D PROJECTION MATH HUD -->
+  <!-- 04 · 3D ROTATING SECURITY x DEV DOUBLE HELIX -->
+  <img src="./assets/helix-3d.svg" width="100%" alt="3D Rotating Security and Engineering Double Helix DNA" />
+
+  <br/><br/>
+
+  <!-- 05 · COMPUTATIONAL 3D PROJECTION MATH HUD -->
   <a href="./scripts/build_expert_3d.py"><img src="./assets/geometry-3d.svg" width="100%" alt="Computational 3D: Torus Mesh, Icosahedron Core, 4D Tesseract" /></a>
 
   <br/><br/>
@@ -54,8 +64,8 @@
 
   <br/>
 
-  <!-- 06 · 3D ORBITAL ECOSYSTEM CONSTELLATION -->
-  <a href="https://github.com/Ritzz-09?tab=repositories"><img src="https://raw.githubusercontent.com/Ritzz-09/Ritzz-09/main/assets/orbit-3d.svg?v=2" width="100%" alt="3D Orbital Constellation of 9 Active Systems" /></a>
+  <!-- 07 · 3D ORBITAL ECOSYSTEM CONSTELLATION -->
+  <a href="https://github.com/Ritzz-09?tab=repositories"><img src="https://raw.githubusercontent.com/Ritzz-09/Ritzz-09/main/assets/orbit-3d.svg?v=3" width="100%" alt="3D Orbital Constellation of 9 Active Systems" /></a>
 
   <br/><br/>
 
@@ -121,8 +131,13 @@
 
   <br/><br/>
 
-  <!-- 09 · 3D GAUSSIAN SKILL TOPOLOGY HEIGHTMAP -->
+  <!-- 12 · 3D GAUSSIAN SKILL TOPOLOGY HEIGHTMAP -->
   <img src="./assets/topology-3d.svg" width="100%" alt="3D Skill Topology Gaussian Heightmap Mesh" />
+
+  <br/><br/>
+
+  <!-- 13 · 3D TACTICAL SONAR RADAR & TELEMETRY -->
+  <img src="./assets/radar-3d.svg" width="100%" alt="3D Tactical Sonar Radar Dome and Live Telemetry Feed" />
 
   <br/><br/>
 
