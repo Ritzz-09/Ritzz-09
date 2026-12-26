@@ -144,7 +144,7 @@ def hero_status_typing() -> str:
     ]
     prefix = "$ ./status.sh → "
     plen = 16
-    cw = 7.25
+    cw = 7.45
     dur = "21s"
     clips, texts, cur_t, cur_x = [], [], [0.0], [4.0]
     for idx, (text_esc, n_chars, color) in enumerate(phrases):
@@ -159,12 +159,12 @@ def hero_status_typing() -> str:
             frac = t_start + (t_type_end - t_start) * (c / total_chars)
             w_px = c * cw + 2
             kt.append(frac)
-            wv.append(w_px)
+            wv.append(w_px if c < total_chars else 480.0)
             if frac > cur_t[-1]:
                 cur_t.append(frac)
-                cur_x.append(2 + w_px)
+                cur_x.append(2 + c * cw + 3)
         kt.extend([t_hold_end, t_clear])
-        wv.extend([total_chars * cw + 14, 0.0])
+        wv.extend([480.0, 0.0])
         if idx < 2:
             kt.append(1.0)
             wv.append(0.0)
@@ -890,33 +890,45 @@ def build_dossier() -> str:
         ("[+]", "CTF TEAMS", "FLAGGERS UNITED · NU11 H0R1Z0N", "#a6e22e"),
         ("[+]", "LIVE APPS", "ECHO (Vercel) · Museum of Almost · Life-XP", "#a6e22e"),
     ]
-    total_dur = "30s"
-    line_specs = [
-        (100, 107, 38, 0.010, 0.130),
-        (130, 137, 45, 0.150, 0.225),
-        (156, 163, 57, 0.235, 0.320),
-        (182, 189, 68, 0.330, 0.425),
-        (208, 215, 65, 0.435, 0.525),
-        (234, 241, 63, 0.535, 0.620),
-        (260, 267, 47, 0.630, 0.695),
-        (286, 293, 59, 0.705, 0.780),
-        (310, 317, 26, 0.790, 0.870),
+    total_dur = "32s"
+    cw = 7.45
+
+    def row_x_steps(key: str, val: str) -> list[float]:
+        # Pixel x-coordinates relative to x=0 matching txt(64, "[+]"), txt(96, key), txt(196, ":"), txt(212, val)
+        xs = [64.0]
+        xs.extend(64.0 + c * cw for c in range(1, 4))
+        xs.extend(96.0 + c * cw for c in range(1, len(key) + 1))
+        xs.append(196.0 + cw)
+        xs.extend(212.0 + c * cw for c in range(1, len(val) + 1))
+        return xs
+
+    cmd0_text = "$ ./identity_dossier.sh --inspect --3d"
+    cmd8_text = "$ awaiting_mission --ready"
+    line_timings = [
+        (100, 107, [64.0 + c * 7.65 for c in range(len(cmd0_text) + 1)], 0.010, 0.125),
+        *[
+            (130 + idx * 26, 137 + idx * 26, row_x_steps(row[1], row[2]), 0.145 + idx * 0.095, 0.232 + idx * 0.095)
+            for idx, row in enumerate(lines)
+        ],
+        (310, 317, [64.0 + c * 7.45 for c in range(len(cmd8_text) + 1)], 0.815, 0.890),
     ]
-    cw = 7.22
+
     clip_defs = []
     cur_t, cur_x, cur_y = [0.0], [64.0], [107]
-    for i, (y_top, y_cur, n_chars, t0, t1) in enumerate(line_specs):
+    for i, (y_top, y_cur, xs, t0, t1) in enumerate(line_timings):
         kt = [0.0]
         wv = [0.0]
-        for c in range(n_chars + 1):
-            frac = t0 + (t1 - t0) * (c / n_chars)
+        n_steps = len(xs) - 1
+        for s_idx, x_pos in enumerate(xs):
+            frac = t0 + (t1 - t0) * (s_idx / max(1, n_steps))
             kt.append(frac)
-            wv.append(4 + c * cw)
+            # Open clip all the way across the terminal interior once the final char is typed
+            wv.append((x_pos - 60.0 + 3.0) if s_idx < n_steps else 624.0)
             cur_t.append(frac)
-            cur_x.append(64 + c * cw + 2)
+            cur_x.append(x_pos + 2.0)
             cur_y.append(y_cur)
-        kt.extend([0.955, 0.975, 1.0])
-        wv.extend([n_chars * cw + 20, 0.0, 0.0])
+        kt.extend([0.960, 0.980, 1.0])
+        wv.extend([624.0, 0.0, 0.0])
         kt_s = ";".join(f"{v:.4f}" for v in kt)
         wv_s = ";".join(f"{v:.1f}" for v in wv)
         clip_defs.append(
@@ -925,7 +937,7 @@ def build_dossier() -> str:
             f'values="{wv_s}" keyTimes="{kt_s}" />'
             f'</rect></clipPath>'
         )
-    cur_t.extend([0.955, 0.975, 1.0])
+    cur_t.extend([0.960, 0.980, 1.0])
     cur_x.extend([cur_x[-1], 64.0, 64.0])
     cur_y.extend([cur_y[-1], 107, 107])
     ct_s = ";".join(f"{v:.4f}" for v in cur_t)
@@ -976,7 +988,7 @@ def build_dossier() -> str:
     <rect width="{w}" height="{h}" fill="url(#dBg)" />
     {grid}
     {txt(40, 34, "TERMINAL DOSSIER  ·  LOOPING LIVE TYPING", font_family=MONO, font_size="11.5", font_weight="700", fill="#a6e22e", letter_spacing="0.12em")}
-    {txt(w - 40, 34, "PID 1337  ·  SHELL: ZSH  ·  LOOP: 30S", font_family=MONO, font_size="10", fill="#6e7c94", text_anchor="end", letter_spacing="0.06em")}
+    {txt(w - 40, 34, "PID 1337  ·  SHELL: ZSH  ·  LOOP: 32S", font_family=MONO, font_size="10", fill="#6e7c94", text_anchor="end", letter_spacing="0.06em")}
 
     <!-- Left 3D Glass Terminal Window -->
     {extruded_panel(40, 52, 650, 290, 9, "#a6e22e", "dos", 14, "7.5s", "0s")}
@@ -991,7 +1003,9 @@ def build_dossier() -> str:
       <text x="64" y="118" font-family="{MONO}" font-size="12.5" fill="#58d5f5">$ <tspan fill="#ffffff">./identity_dossier.sh --inspect --3d</tspan></text>
     </g>
     {"".join(rows_svg)}
-    <text x="64" y="328" font-family="{MONO}" font_size="12" fill="#a6e22e">$ <tspan fill="#8b97ac">awaiting_mission --ready</tspan></text>
+    <g clip-path="url(#dline-8)">
+      <text x="64" y="328" font-family="{MONO}" font-size="12" fill="#a6e22e">$ <tspan fill="#8b97ac">awaiting_mission --ready</tspan></text>
+    </g>
     <rect x="64" y="107" width="7" height="13" rx="1" fill="#a6e22e">
       <animate attributeName="x" calcMode="discrete" values="{cx_s}" keyTimes="{ct_s}" dur="{total_dur}" repeatCount="indefinite" />
       <animate attributeName="y" calcMode="discrete" values="{cy_s}" keyTimes="{ct_s}" dur="{total_dur}" repeatCount="indefinite" />
