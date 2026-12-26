@@ -1,0 +1,524 @@
+#!/usr/bin/env python3
+"""Generate cohesive 3D glassmorphic/isometric website-style SVGs for Ritzz-09/Ritzz-09."""
+
+from html import escape
+import math
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+ASSETS = ROOT / "assets"
+
+MONO = "'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+SANS = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif"
+
+
+def txt(x: float, y: float, text: str, **attrs: object) -> str:
+    defaults = {"font-family": SANS, "font-size": "13"}
+    defaults.update({k.replace("_", "-"): str(v) for k, v in attrs.items()})
+    s = " ".join(f'{k}="{v}"' for k, v in defaults.items())
+    return f'<text x="{x:.1f}" y="{y:.1f}" {s}>{escape(text)}</text>'
+
+
+def perspective_grid(
+    x0: float, y_horizon: float, y_bottom: float, w: float,
+    cols: int = 16, rows: int = 6, color: str = "#58d5f5", opacity: float = 0.16
+) -> str:
+    """Draw a subtle 3D vanishing-point floor grid."""
+    cx = x0 + w / 2
+    lines = []
+    # Vertical rays receding to vanishing point slightly above horizon
+    vp_y = y_horizon - 70
+    for i in range(cols + 1):
+        bx = x0 + (w * i) / cols
+        t_h = (y_horizon - vp_y) / (y_bottom - vp_y)
+        hx = cx + (bx - cx) * t_h
+        lines.append(
+            f'<line x1="{hx:.1f}" y1="{y_horizon:.1f}" x2="{bx:.1f}" y2="{y_bottom:.1f}" '
+            f'stroke="{color}" stroke-width="0.8" stroke-opacity="{opacity:.2f}" />'
+        )
+    # Horizontal lines with perspective foreshortening
+    for j in range(rows + 1):
+        frac = (j / rows) ** 1.75
+        y = y_horizon + (y_bottom - y_horizon) * frac
+        op = opacity * (0.25 + 0.85 * frac)
+        lines.append(
+            f'<line x1="{x0:.1f}" y1="{y:.1f}" x2="{x0 + w:.1f}" y2="{y:.1f}" '
+            f'stroke="{color}" stroke-width="0.8" stroke-opacity="{op:.2f}" />'
+        )
+    return "".join(lines)
+
+
+def iso_cube(cx: float, cy: float, s: float, top_c: str, left_c: str, right_c: str, stroke: str = "#58d5f5", op: float = 0.9) -> str:
+    dx = s * 0.866
+    dy = s * 0.5
+    top = f"{cx:.1f},{cy - s:.1f} {cx + dx:.1f},{cy - dy:.1f} {cx:.1f},{cy:.1f} {cx - dx:.1f},{cy - dy:.1f}"
+    left = f"{cx - dx:.1f},{cy - dy:.1f} {cx:.1f},{cy:.1f} {cx:.1f},{cy + s:.1f} {cx - dx:.1f},{cy + dy:.1f}"
+    right = f"{cx + dx:.1f},{cy - dy:.1f} {cx:.1f},{cy:.1f} {cx:.1f},{cy + s:.1f} {cx + dx:.1f},{cy + dy:.1f}"
+    return (
+        f'<g opacity="{op}">'
+        f'<polygon points="{left}" fill="{left_c}" stroke="{stroke}" stroke-width="0.8" stroke-opacity="0.55" />'
+        f'<polygon points="{right}" fill="{right_c}" stroke="{stroke}" stroke-width="0.8" stroke-opacity="0.55" />'
+        f'<polygon points="{top}" fill="{top_c}" stroke="{stroke}" stroke-width="1" stroke-opacity="0.85" />'
+        f'</g>'
+    )
+
+
+def extruded_panel(
+    x: float, y: float, w: float, h: float, depth: float,
+    accent: str, gid: str, rx: float = 16
+) -> str:
+    """Create a 3D extruded glassmorphic panel with drop slab + specular rim."""
+    return f"""
+  <g>
+    <!-- 3D bottom extrusion / depth slab -->
+    <rect x="{x + depth * 0.5:.1f}" y="{y + depth + 6:.1f}" width="{w}" height="{h}" rx="{rx}" fill="#03050a" opacity="0.65" />
+    <rect x="{x:.1f}" y="{y + depth:.1f}" width="{w}" height="{h}" rx="{rx}" fill="url(#slab-{gid})" stroke="{accent}" stroke-opacity="0.24" stroke-width="1" />
+    <!-- Top floating glass surface -->
+    <rect x="{x:.1f}" y="{y:.1f}" width="{w}" height="{h}" rx="{rx}" fill="url(#face-{gid})" stroke="url(#rim-{gid})" stroke-width="1.4" />
+    <!-- Inner specular bevel highlight along top edge -->
+    <line x1="{x + rx:.1f}" y1="{y + 1.5:.1f}" x2="{x + w - rx:.1f}" y2="{y + 1.5:.1f}" stroke="#ffffff" stroke-opacity="0.24" stroke-width="1" stroke-linecap="round" />
+    <!-- Corner ambient glow -->
+    <rect x="{x:.1f}" y="{y:.1f}" width="{w}" height="{h}" rx="{rx}" fill="url(#glow-{gid})" />
+  </g>"""
+
+
+def panel_defs(gid: str, accent: str, top_dark: str = "#161d2b", bot_dark: str = "#0b1019") -> str:
+    return f"""
+    <linearGradient id="face-{gid}" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="{top_dark}" />
+      <stop offset="100%" stop-color="{bot_dark}" />
+    </linearGradient>
+    <linearGradient id="slab-{gid}" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="{accent}" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#05080f" stop-opacity="0.95" />
+    </linearGradient>
+    <linearGradient id="rim-{gid}" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="{accent}" stop-opacity="0.72" />
+      <stop offset="45%" stop-color="#303a4f" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="{accent}" stop-opacity="0.22" />
+    </linearGradient>
+    <radialGradient id="glow-{gid}" cx="90%" cy="10%" r="60%">
+      <stop offset="0%" stop-color="{accent}" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="{accent}" stop-opacity="0" />
+    </radialGradient>"""
+
+
+def extract_banner_jpeg() -> str:
+    # Read from HEAD^ or current lofi_banner.svg to keep the portrait intact.
+    raw = (ROOT / "lofi_banner.svg").read_text(encoding="utf-8")
+    m = re.search(r'(data:image/jpeg;base64,[^"]+)', raw)
+    assert m, "No base64 JPEG found in lofi_banner.svg"
+    return m.group(1)
+
+
+def build_hero(img_data: str) -> str:
+    w, h = 1000, 400
+    grid = perspective_grid(0, 265, 400, 1000, cols=18, rows=6, color="#58d5f5", opacity=0.18)
+    cubes = (
+        iso_cube(548, 86, 18, "#354b6e", "#16243d", "#0e182b", "#58d5f5", 0.85)
+        + iso_cube(934, 96, 14, "#4b3863", "#241933", "#181024", "#bc8cff", 0.78)
+        + iso_cube(526, 336, 11, "#2a4a24", "#152b13", "#0e1c0c", "#a6e22e", 0.75)
+    )
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="Rithish S P — 3D Portfolio Hero">
+  <defs>
+    <clipPath id="stageClip"><rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="18" /></clipPath>
+    <clipPath id="portalClip"><rect x="0" y="0" width="322" height="252" rx="14" /></clipPath>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070a12" />
+      <stop offset="52%" stop-color="#0d1322" />
+      <stop offset="100%" stop-color="#080c14" />
+    </linearGradient>
+    <radialGradient id="orbCyan" cx="18%" cy="18%" r="48%">
+      <stop offset="0%" stop-color="#58d5f5" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#58d5f5" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="orbPurple" cx="84%" cy="22%" r="46%">
+      <stop offset="0%" stop-color="#bc8cff" stop-opacity="0.20" />
+      <stop offset="100%" stop-color="#bc8cff" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="orbLime" cx="70%" cy="88%" r="40%">
+      <stop offset="0%" stop-color="#a6e22e" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#a6e22e" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="horizonGlow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#58d5f5" stop-opacity="0" />
+      <stop offset="50%" stop-color="#58d5f5" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#bc8cff" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="titleGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="65%" stop-color="#d7ecff" />
+      <stop offset="100%" stop-color="#58d5f5" />
+    </linearGradient>
+    <linearGradient id="portalRim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#58d5f5" stop-opacity="0.9" />
+      <stop offset="50%" stop-color="#bc8cff" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#a6e22e" stop-opacity="0.8" />
+    </linearGradient>
+    <linearGradient id="portalShade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="55%" stop-color="#070a12" stop-opacity="0" />
+      <stop offset="100%" stop-color="#070a12" stop-opacity="0.72" />
+    </linearGradient>
+    <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="5" result="b" />
+      <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+    </filter>
+    <style>
+      .mono {{ font-family: {MONO}; }}
+      .sans {{ font-family: {SANS}; }}
+      .blink {{ animation: bl 1s steps(1, end) infinite; }}
+      @keyframes bl {{ 0%, 49% {{ opacity: 1; }} 50%, 100% {{ opacity: 0; }} }}
+    </style>
+  </defs>
+
+  <g clip-path="url(#stageClip)">
+    <rect width="{w}" height="{h}" fill="url(#bgGrad)" />
+    <rect width="{w}" height="{h}" fill="url(#orbCyan)" />
+    <rect width="{w}" height="{h}" fill="url(#orbPurple)" />
+    <rect width="{w}" height="{h}" fill="url(#orbLime)" />
+
+    <!-- Horizon beam & 3D perspective floor grid -->
+    <line x1="0" y1="265" x2="{w}" y2="265" stroke="url(#horizonGlow)" stroke-width="1.5" filter="url(#softGlow)" />
+    {grid}
+
+    <!-- Subtle starfield -->
+    <circle cx="88" cy="46" r="1.2" fill="#e6edf3" opacity="0.55" />
+    <circle cx="242" cy="30" r="1" fill="#58d5f5" opacity="0.7" />
+    <circle cx="430" cy="58" r="1.4" fill="#bc8cff" opacity="0.6" />
+    <circle cx="670" cy="34" r="1" fill="#e6edf3" opacity="0.5" />
+    <circle cx="812" cy="44" r="1.3" fill="#a6e22e" opacity="0.6" />
+    <circle cx="964" cy="184" r="1" fill="#58d5f5" opacity="0.5" />
+
+    <!-- Floating isometric 3D cubes -->
+    {cubes}
+
+    <!-- Left hero content -->
+    <g transform="translate(56, 56)">
+      <!-- Glowing status pill -->
+      <rect x="0" y="0" width="222" height="28" rx="14" fill="#132218" stroke="#a6e22e" stroke-opacity="0.6" stroke-width="1" />
+      <circle cx="15" cy="14" r="4" fill="#a6e22e" filter="url(#softGlow)" />
+      {txt(28, 18, "1ST PLACE · ISACA CTF 2026", font_family=MONO, font_size="10.5", font_weight="700", fill="#a6e22e", letter_spacing="0.06em")}
+
+      <!-- Extruded 3D title shadow + gradient headline -->
+      <text x="3" y="99" class="sans" font-size="64" font-weight="800" fill="#0d2a3d" letter-spacing="-0.03em">Rithish S P</text>
+      <text x="1.5" y="97.5" class="sans" font-size="64" font-weight="800" fill="#193d57" letter-spacing="-0.03em">Rithish S P</text>
+      <text x="0" y="96" class="sans" font-size="64" font-weight="800" fill="url(#titleGrad)" letter-spacing="-0.03em">Rithish S P</text>
+
+      {txt(2, 130, "SECURITY ANALYST  ·  CTF WINNER  ·  BUILDER", font_family=MONO, font_size="13", font_weight="600", fill="#58d5f5", letter_spacing="0.08em")}
+      {txt(2, 158, "Web exploitation, digital forensics & local-first AI systems.", font_size="15.5", fill="#aeb9cc")}
+      {txt(2, 180, "B.E. CSE · Jerusalem College of Engineering, India", font_size="13.5", fill="#6e7c94")}
+
+      <!-- 3D Mini Stat Pills -->
+      <g transform="translate(0, 208)">
+        <rect x="0" y="4" width="128" height="46" rx="11" fill="#080c14" stroke="#f2c94c" stroke-opacity="0.2" />
+        <rect x="0" y="0" width="128" height="46" rx="11" fill="#181c28" stroke="#f2c94c" stroke-opacity="0.55" stroke-width="1" />
+        {txt(16, 21, "3× PODIUM", font_family=MONO, font_size="12", font_weight="700", fill="#f2c94c")}
+        {txt(16, 36, "2026 Awards", font_size="10.5", fill="#8b97ac")}
+
+        <rect x="142" y="4" width="132" height="46" rx="11" fill="#080c14" stroke="#58d5f5" stroke-opacity="0.2" />
+        <rect x="142" y="0" width="132" height="46" rx="11" fill="#131f2d" stroke="#58d5f5" stroke-opacity="0.55" stroke-width="1" />
+        {txt(158, 21, "23 REPOS", font_family=MONO, font_size="12", font_weight="700", fill="#58d5f5")}
+        {txt(158, 36, "Live & OSS", font_size="10.5", fill="#8b97ac")}
+
+        <rect x="288" y="4" width="144" height="46" rx="11" fill="#080c14" stroke="#bc8cff" stroke-opacity="0.2" />
+        <rect x="288" y="0" width="144" height="46" rx="11" fill="#1a172b" stroke="#bc8cff" stroke-opacity="0.55" stroke-width="1" />
+        {txt(304, 21, "3× INTERN", font_family=MONO, font_size="12", font_weight="700", fill="#bc8cff")}
+        {txt(304, 36, "Cybersecurity", font_size="10.5", fill="#8b97ac")}
+      </g>
+
+      <!-- Live prompt bar -->
+      <text x="2" y="294" class="mono" font-size="12" fill="#6e7c94">$ ./status.sh → <tspan fill="#a6e22e">building &amp; breaking things safely</tspan></text>
+      <rect class="blink" x="364" y="283" width="7" height="13" rx="1" fill="#a6e22e" />
+    </g>
+
+    <!-- Right: 3D tilted floating glass portrait portal -->
+    <g transform="translate(592, 66) rotate(2.2 161 126)">
+      <!-- Grounded depth shadow -->
+      <rect x="14" y="22" width="322" height="252" rx="16" fill="#020408" opacity="0.72" />
+      <!-- Back stacked 3D glass plane -->
+      <rect x="12" y="10" width="322" height="252" rx="14" fill="#122138" stroke="#58d5f5" stroke-opacity="0.4" stroke-width="1.2" />
+      <!-- Mid plane -->
+      <rect x="6" y="5" width="322" height="252" rx="14" fill="#17142c" stroke="#bc8cff" stroke-opacity="0.35" stroke-width="1" />
+      <!-- Front portrait glass card -->
+      <g clip-path="url(#portalClip)">
+        <image xlink:href="{img_data}" x="-180" y="-8" width="540" height="270" preserveAspectRatio="xMaxYMid slice" />
+        <rect width="322" height="252" fill="url(#portalShade)" />
+        <line x1="0" y1="1.5" x2="322" y2="1.5" stroke="#ffffff" stroke-opacity="0.45" stroke-width="2" />
+        {txt(18, 224, "@Ritzz-09", font_family=MONO, font_size="12", font_weight="700", fill="#ffffff")}
+        {txt(18, 240, "sec-node · india · online", font_family=MONO, font_size="10", fill="#a6e22e")}
+        <circle cx="298" cy="230" r="4" fill="#a6e22e" filter="url(#softGlow)" />
+      </g>
+      <rect x="0" y="0" width="322" height="252" rx="14" fill="none" stroke="url(#portalRim)" stroke-width="1.8" />
+    </g>
+  </g>
+
+  <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="18" fill="none" stroke="#243044" stroke-width="1.4" />
+</svg>
+'''
+
+
+def build_honors() -> str:
+    w, h = 1000, 304
+    grid = perspective_grid(0, 180, 304, 1000, cols=16, rows=5, color="#f2c94c", opacity=0.11)
+
+    def pedestal(px: float, py: float, pw: float, ph: float, accent: str, rank: str, title: str, org: str, date: str, badge: str) -> str:
+        top_h = 26
+        gid = f"pod-{rank}"
+        return f"""
+  <g>
+    <!-- Ambient halo -->
+    <ellipse cx="{px + pw / 2:.1f}" cy="{py + 6}" rx="{pw * 0.44:.1f}" ry="16" fill="{accent}" opacity="0.16" filter="url(#blur)" />
+    <!-- Top 3D diamond lid -->
+    <polygon points="{px:.1f},{py} {px + pw:.1f},{py} {px + pw - 16:.1f},{py - top_h} {px + 16:.1f},{py - top_h}"
+             fill="{accent}" fill-opacity="0.22" stroke="{accent}" stroke-opacity="0.7" stroke-width="1.2" />
+    <!-- Front face -->
+    <rect x="{px:.1f}" y="{py}" width="{pw:.1f}" height="{ph}" rx="6" fill="url(#{gid})" stroke="{accent}" stroke-opacity="0.55" stroke-width="1.2" />
+    <!-- Top specular edge -->
+    <line x1="{px + 10:.1f}" y1="{py + 1.5}" x2="{px + pw - 10:.1f}" y2="{py + 1.5}" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1.2" stroke-linecap="round" />
+
+    <!-- Floating rank badge -->
+    <rect x="{px + pw / 2 - 42:.1f}" y="{py - 44}" width="84" height="28" rx="14" fill="#0d1322" stroke="{accent}" stroke-width="1.5" />
+    {txt(px + pw / 2, py - 25.5, badge, font_family=MONO, font_size="12", font_weight="800", fill=accent, text_anchor="middle", letter_spacing="0.06em")}
+
+    <!-- Pedestal copy -->
+    {txt(px + pw / 2, py + 34, title, font_size="16", font_weight="700", fill="#f1f5f9", text_anchor="middle")}
+    {txt(px + pw / 2, py + 56, org, font_size="12", fill="#9aa7bd", text_anchor="middle")}
+    {txt(px + pw / 2, py + 76, date, font_family=MONO, font_size="11", fill=accent, text_anchor="middle")}
+  </g>"""
+
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="2026 Podium Honors Stage">
+  <defs>
+    <clipPath id="hClip"><rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="18" /></clipPath>
+    <linearGradient id="hBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0b101b" />
+      <stop offset="100%" stop-color="#070a12" />
+    </linearGradient>
+    <linearGradient id="pod-1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2c2411" /><stop offset="100%" stop-color="#0b0f18" />
+    </linearGradient>
+    <linearGradient id="pod-2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#182615" /><stop offset="100%" stop-color="#0b0f18" />
+    </linearGradient>
+    <linearGradient id="pod-3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#102330" /><stop offset="100%" stop-color="#0b0f18" />
+    </linearGradient>
+    <filter id="blur" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="12" /></filter>
+  </defs>
+
+  <g clip-path="url(#hClip)">
+    <rect width="{w}" height="{h}" fill="url(#hBg)" />
+    {grid}
+    {txt(40, 38, "HONORS  ·  3D PODIUM STAGE", font_family=MONO, font_size="11.5", font_weight="700", fill="#f2c94c", letter_spacing="0.12em")}
+    {txt(w - 40, 38, "VERIFIED CERTIFICATES BELOW ↓", font_family=MONO, font_size="10.5", fill="#6e7c94", text_anchor="end", letter_spacing="0.06em")}
+
+    <!-- Left 3rd: CYBER-X HUNT -->
+    {pedestal(52, 166, 276, 108, "#a6e22e", "2", "CYBER-X HUNT CTF", "DSCET Chennai · National Level", "24 Sep 2026", "3RD PRIZE")}
+    <!-- Center 1st (tallest): ISACA CTF 2026 -->
+    {pedestal(348, 128, 304, 146, "#f2c94c", "1", "ISACA CTF 2026", "Secure AI Summit · FLAGGERS UNITED", "19 Sep 2026", "1ST PLACE")}
+    <!-- Right 3rd: HackerRank -->
+    {pedestal(672, 166, 276, 108, "#58d5f5", "3", "Competitive Programming", "HackerRank · Problem Solving", "17 May 2026", "3RD PLACE")}
+  </g>
+  <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="18" fill="none" stroke="#243044" stroke-width="1.4" />
+</svg>
+'''
+
+
+def _icon_echo(cx: float, cy: float) -> str:
+    # 3D connected evidence graph
+    pts = [(cx - 18, cy + 8), (cx, cy - 16), (cx + 22, cy - 6), (cx + 8, cy + 16), (cx - 10, cy - 4)]
+    edges = [(0, 4), (4, 1), (1, 2), (2, 3), (3, 0), (4, 3)]
+    s = "".join(
+        f'<line x1="{pts[a][0]}" y1="{pts[a][1]}" x2="{pts[b][0]}" y2="{pts[b][1]}" stroke="#a6e22e" stroke-width="1.2" opacity="0.6" />'
+        for a, b in edges
+    )
+    for x, y in pts:
+        s += f'<circle cx="{x}" cy="{y}" r="4" fill="#132218" stroke="#a6e22e" stroke-width="1.5" />'
+    return s
+
+
+def _icon_findra(cx: float, cy: float) -> str:
+    return (
+        iso_cube(cx, cy - 4, 13, "#1b4353", "#0e2934", "#091b23", "#58d5f5", 0.9)
+        + iso_cube(cx + 16, cy + 10, 10, "#1c384a", "#10212d", "#0b1620", "#58d5f5", 0.75)
+        + f'<circle cx="{cx - 12}" cy="{cy + 6}" r="11" fill="none" stroke="#a6e22e" stroke-width="1.8" />'
+        + f'<line x1="{cx - 4}" y1="{cy + 14}" x2="{cx + 3}" y2="{cy + 21}" stroke="#a6e22e" stroke-width="2" stroke-linecap="round" />'
+    )
+
+
+def _icon_floatchat(cx: float, cy: float) -> str:
+    # 3D wireframe globe
+    parts = [
+        f'<circle cx="{cx}" cy="{cy}" r="22" fill="#1b1429" stroke="#ff5c8a" stroke-width="1.5" opacity="0.9" />',
+        f'<ellipse cx="{cx}" cy="{cy}" rx="22" ry="8" fill="none" stroke="#ff5c8a" stroke-width="1" opacity="0.7" />',
+        f'<ellipse cx="{cx}" cy="{cy}" rx="10" ry="22" fill="none" stroke="#bc8cff" stroke-width="1" opacity="0.75" />',
+        f'<circle cx="{cx + 8}" cy="{cy - 8}" r="3" fill="#58d5f5" />',
+        f'<circle cx="{cx - 10}" cy="{cy + 5}" r="2.5" fill="#a6e22e" />',
+    ]
+    return "".join(parts)
+
+
+def _icon_slythexa(cx: float, cy: float) -> str:
+    # 3D radar rings
+    return (
+        f'<ellipse cx="{cx}" cy="{cy + 6}" rx="25" ry="12" fill="none" stroke="#f5a623" stroke-width="1.1" opacity="0.45" />'
+        f'<ellipse cx="{cx}" cy="{cy + 2}" rx="16" ry="8" fill="none" stroke="#f5a623" stroke-width="1.2" opacity="0.7" />'
+        f'<ellipse cx="{cx}" cy="{cy - 2}" rx="7" ry="4" fill="#f5a623" fill-opacity="0.25" stroke="#f5a623" stroke-width="1.3" />'
+        f'<line x1="{cx}" y1="{cy - 18}" x2="{cx}" y2="{cy + 18}" stroke="#f5a623" stroke-width="0.9" opacity="0.4" />'
+        f'<circle cx="{cx + 12}" cy="{cy - 6}" r="3" fill="#a6e22e" />'
+    )
+
+
+def build_projects() -> str:
+    w, h = 1000, 446
+    grid = perspective_grid(0, 120, 446, 1000, cols=16, rows=7, color="#58d5f5", opacity=0.09)
+    cards = [
+        ("c1", 40, 62, "#a6e22e", "01", "ECHO", "LIVE · VERCEL",
+         "Evidence continuity graph for cybercrime",
+         "reconstruction & integrity verification.",
+         "Python · Neon Postgres · Graphs", _icon_echo),
+        ("c2", 514, 62, "#58d5f5", "02", "Findra", "LOCAL AI",
+         "Search messy folders by meaning, quotes,",
+         "or OCR text — locally in English & Tamil.",
+         "Python · Embeddings · OCR", _icon_findra),
+        ("c3", 40, 254, "#ff5c8a", "03", "FloatChat", "4D WEBGL",
+         "Conversational ARGO ocean intelligence",
+         "with sub-10ms DuckDB analytics.",
+         "TypeScript · React · FastAPI · DuckDB", _icon_floatchat),
+        ("c4", 514, 254, "#f5a623", "04", "Slythexa", "SECURITY",
+         "Modular Python network recon with port",
+         "scanning, banners & JSON reporting.",
+         "Python · Sockets · Threading", _icon_slythexa),
+    ]
+    defs = "".join(panel_defs(c[0], c[3]) for c in cards)
+    rendered = []
+    for gid, x, y, acc, idx, title, badge, l1, l2, stack, icon_fn in cards:
+        cw, ch = 446, 162
+        bw = max(68, len(badge) * 7 + 22)
+        rendered.append(extruded_panel(x, y, cw, ch, 8, acc, gid, 15))
+        rendered.append(f'<g>{icon_fn(x + cw - 52, y + 76)}</g>')
+        rendered.append(txt(x + 24, y + 36, idx, font_family=MONO, font_size="11", font_weight="700", fill=acc))
+        rendered.append(txt(x + 48, y + 38, title, font_size="21", font_weight="800", fill="#f1f5f9", letter_spacing="-0.02em"))
+        rendered.append(f'<rect x="{x + cw - bw - 20:.1f}" y="{y + 18}" width="{bw:.1f}" height="22" rx="11" fill="#0b1019" stroke="{acc}" stroke-opacity="0.6" stroke-width="1" />')
+        rendered.append(txt(x + cw - bw / 2 - 20, y + 32.5, badge, font_family=MONO, font_size="9.5", font_weight="700", fill=acc, text_anchor="middle", letter_spacing="0.06em"))
+        rendered.append(txt(x + 24, y + 72, l1, font_size="13", fill="#9aa7bd"))
+        rendered.append(txt(x + 24, y + 92, l2, font_size="13", fill="#9aa7bd"))
+        rendered.append(f'<line x1="{x + 24}" y1="{y + 118}" x2="{x + cw - 24}" y2="{y + 118}" stroke="#1f293a" stroke-width="1" />')
+        rendered.append(txt(x + 24, y + 140, stack, font_family=MONO, font_size="11", fill=acc))
+        rendered.append(txt(x + cw - 24, y + 140, "OPEN ↗", font_family=MONO, font_size="10.5", font_weight="700", fill="#7d8ba3", text_anchor="end"))
+
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="Flagship 3D Projects Showcase">
+  <defs>
+    <clipPath id="pClip"><rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="18" /></clipPath>
+    <linearGradient id="pBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070a12" />
+      <stop offset="50%" stop-color="#0c1220" />
+      <stop offset="100%" stop-color="#070a12" />
+    </linearGradient>
+    {defs}
+  </defs>
+  <g clip-path="url(#pClip)">
+    <rect width="{w}" height="{h}" fill="url(#pBg)" />
+    {grid}
+    {txt(40, 38, "FLAGSHIP PROJECTS  ·  3D GLASS DECK", font_family=MONO, font_size="11.5", font_weight="700", fill="#58d5f5", letter_spacing="0.12em")}
+    {txt(w - 40, 38, "CLICK ANY LINK BELOW TO EXPLORE →", font_family=MONO, font_size="10.5", fill="#6e7c94", text_anchor="end", letter_spacing="0.06em")}
+    {"".join(rendered)}
+  </g>
+  <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="18" fill="none" stroke="#243044" stroke-width="1.4" />
+</svg>
+'''
+
+
+def build_security_arsenal() -> str:
+    w, h = 1000, 326
+    grid = perspective_grid(0, 90, 326, 1000, cols=16, rows=5, color="#bc8cff", opacity=0.09)
+    slabs = [
+        ("s1", 40, 62, 218, 224, "#ff5c8a", "SECURITY & RECON", [
+            "Kali Linux", "Burp Suite", "Wireshark · PCAP", "Nmap · ffuf", "OWASP Top 10", "CyberChef · Binwalk"
+        ]),
+        ("s2", 274, 62, 218, 224, "#a6e22e", "LANGUAGES", [
+            "Python 3", "TypeScript", "JavaScript (ES6+)", "C / C++", "Bash / POSIX", "SQL · DuckDB"
+        ]),
+        ("s3", 508, 62, 218, 224, "#58d5f5", "WEB · DATA · AI", [
+            "React 18 · Next.js", "Vite · Tailwind CSS", "FastAPI · Flask", "Neon Postgres", "4D WebGL", "Ollama · Groq API"
+        ]),
+        ("s4", 742, 62, 218, 224, "#f2c94c", "SYSTEMS & LABS", [
+            "Linux (Debian/Arch)", "Git · GitHub Actions", "Vercel", "Postman", "VS Code", "Local-First AI"
+        ]),
+    ]
+    defs = "".join(panel_defs(s[0], s[5]) for s in slabs)
+    parts = []
+    for gid, x, y, sw, sh, acc, heading, items in slabs:
+        parts.append(extruded_panel(x, y, sw, sh, 10, acc, gid, 14))
+        parts.append(f'<circle cx="{x + 22}" cy="{y + 26}" r="4" fill="{acc}" />')
+        parts.append(txt(x + 34, y + 30, heading, font_family=MONO, font_size="10.5", font_weight="700", fill=acc, letter_spacing="0.08em"))
+        parts.append(f'<line x1="{x + 18}" y1="{y + 44}" x2="{x + sw - 18}" y2="{y + 44}" stroke="#1f293a" stroke-width="1" />')
+        for j, it in enumerate(items):
+            parts.append(txt(x + 20, y + 72 + j * 24, it, font_family=MONO, font_size="12", fill="#e6edf3"))
+
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="3D Extruded Tech Stack and Arsenal">
+  <defs>
+    <clipPath id="aClip"><rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="18" /></clipPath>
+    <linearGradient id="aBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070a12" />
+      <stop offset="50%" stop-color="#0d1122" />
+      <stop offset="100%" stop-color="#070a12" />
+    </linearGradient>
+    {defs}
+  </defs>
+  <g clip-path="url(#aClip)">
+    <rect width="{w}" height="{h}" fill="url(#aBg)" />
+    {grid}
+    {txt(40, 38, "TECH STACK  ·  3D MONOLITH ARSENAL", font_family=MONO, font_size="11.5", font_weight="700", fill="#bc8cff", letter_spacing="0.12em")}
+    {txt(w - 40, 38, "OFFENSIVE  ·  DEFENSIVE  ·  FULL-STACK", font_family=MONO, font_size="10.5", fill="#6e7c94", text_anchor="end", letter_spacing="0.06em")}
+    {"".join(parts)}
+  </g>
+  <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="18" fill="none" stroke="#243044" stroke-width="1.4" />
+</svg>
+'''
+
+
+def build_footer() -> str:
+    w, h = 1000, 108
+    grid = perspective_grid(0, 20, 108, 1000, cols=20, rows=4, color="#58d5f5", opacity=0.22)
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="Footer Horizon">
+  <defs>
+    <clipPath id="fClip"><rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="16" /></clipPath>
+    <linearGradient id="fBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#070a12" />
+      <stop offset="100%" stop-color="#0b1322" />
+    </linearGradient>
+    <linearGradient id="fLine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#58d5f5" stop-opacity="0" />
+      <stop offset="50%" stop-color="#a6e22e" stop-opacity="0.75" />
+      <stop offset="100%" stop-color="#bc8cff" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#fClip)">
+    <rect width="{w}" height="{h}" fill="url(#fBg)" />
+    <line x1="0" y1="20" x2="{w}" y2="20" stroke="url(#fLine)" stroke-width="1.6" />
+    {grid}
+    {txt(w / 2, 58, "BUILD   ·   ANALYZE   ·   INSPECT   ·   DEFEND", font_family=MONO, font_size="12.5", font_weight="700", fill="#e6edf3", text_anchor="middle", letter_spacing="0.18em")}
+    {txt(w / 2, 82, "Rithish S P  (@Ritzz-09)  ·  Securing & building on the web", font_family=MONO, font_size="10.5", fill="#7d8ba3", text_anchor="middle")}
+  </g>
+  <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="16" fill="none" stroke="#243044" stroke-width="1.2" />
+</svg>
+'''
+
+
+def main() -> None:
+    img_data = extract_banner_jpeg()
+    ASSETS.mkdir(parents=True, exist_ok=True)
+    for old in ASSETS.glob("*.svg"):
+        old.unlink()
+
+    (ASSETS / "hero-3d.svg").write_text(build_hero(img_data), encoding="utf-8")
+    (ASSETS / "honors-3d.svg").write_text(build_honors(), encoding="utf-8")
+    (ASSETS / "projects-3d.svg").write_text(build_projects(), encoding="utf-8")
+    (ASSETS / "arsenal-3d.svg").write_text(build_security_arsenal(), encoding="utf-8")
+    (ASSETS / "footer-3d.svg").write_text(build_footer(), encoding="utf-8")
+    print(f"Generated {len(list(ASSETS.glob('*.svg')))} 3D SVGs in {ASSETS}")
+
+
+if __name__ == "__main__":
+    main()
