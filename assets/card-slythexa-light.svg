@@ -1,24 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 432 158" width="432" height="158" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 162" width="440" height="162" role="img">
 
   <defs>
-    <radialGradient id="g-04" cx="95%" cy="5%" r="55%">
-      <stop offset="0%" stop-color="#a85600" stop-opacity="0.08" />
-      <stop offset="100%" stop-color="#a85600" stop-opacity="0" />
+    <clipPath id="clip-04">
+      <rect x="0.75" y="0.75" width="438.5" height="160.5" rx="12" />
+    </clipPath>
+    <radialGradient id="glow-04" cx="96%" cy="4%" r="58%">
+      <stop offset="0%" stop-color="#b35900" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="#b35900" stop-opacity="0" />
     </radialGradient>
   </defs>
-  <rect x="0.75" y="0.75" width="430.5" height="156.5" rx="12" fill="#f8f8f3" stroke="#d6d3c4" stroke-width="1.2" />
-  <rect x="1" y="1" width="430" height="156" rx="11" fill="url(#g-04)" />
-  <line x1="20" y1="1.5" x2="72" y2="1.5" stroke="#a85600" stroke-width="2" stroke-linecap="round" opacity="0.85" />
 
-  <text x="22" y="34" font-family="'Fira Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#7a7868">04</text>
-  <text x="46" y="35" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#1f2328" letter-spacing="-0.01em">Slythexa</text>
-  <rect x="340" y="18" width="72" height="22" rx="11" fill="#f9ebd8" /><text x="376.0" y="32.5" font-family="'Fira Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#a85600" text-anchor="middle" letter-spacing="0.06em">SECURITY</text>
+  <g clip-path="url(#clip-04)">
+    <rect x="0" y="0" width="440" height="162" fill="#f6f8fa" />
+    <rect x="0" y="0" width="440" height="162" fill="url(#glow-04)" />
+  </g>
+  <rect x="0.75" y="0.75" width="438.5" height="160.5" rx="12" fill="none" stroke="#d0d7de" stroke-width="1.2" />
 
-  <text x="22" y="70" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" fill="#595748">Modular Python network recon with port</text>
-  <text x="22" y="89" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" fill="#595748">scanning, banners &amp; JSON reporting.</text>
+  <text x="24" y="38" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#818b98">04</text>
+  <text x="48" y="39" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#1f2328" letter-spacing="-0.02em">Slythexa</text>
+  <rect x="345.6" y="21" width="72.4" height="22" rx="11" fill="#fbeddc" /><text x="381.8" y="35.5" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#b35900" text-anchor="middle" letter-spacing="0.06em">SECURITY</text>
 
-  <line x1="22" y1="116" x2="410" y2="116" stroke="#dfddd0" stroke-width="1" />
-  <text x="22" y="137" font-family="'Fira Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#a85600">Python · Sockets · Threading · CLI</text>
-  <text x="410" y="137" font-family="'Fira Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#7a7868" text-anchor="end">↗</text>
+  <text x="24" y="74" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="13" fill="#59636e">Modular Python network recon with port</text>
+  <text x="24" y="95" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="13" fill="#59636e">scanning, banners &amp; JSON reporting.</text>
+
+  <line x1="24" y1="120" x2="416" y2="120" stroke="#d8dee4" stroke-width="1" />
+  <text x="24" y="141" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#b35900">Python · Sockets · Threading</text>
+  <text x="416" y="142" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#818b98" text-anchor="end">↗</text>
 
 </svg>

@@ -1,24 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 432 158" width="432" height="158" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 162" width="440" height="162" role="img">
 
   <defs>
-    <radialGradient id="g-01" cx="95%" cy="5%" r="55%">
-      <stop offset="0%" stop-color="#a6e22e" stop-opacity="0.14" />
+    <clipPath id="clip-01">
+      <rect x="0.75" y="0.75" width="438.5" height="160.5" rx="12" />
+    </clipPath>
+    <radialGradient id="glow-01" cx="96%" cy="4%" r="58%">
+      <stop offset="0%" stop-color="#a6e22e" stop-opacity="0.10" />
       <stop offset="100%" stop-color="#a6e22e" stop-opacity="0" />
     </radialGradient>
   </defs>
-  <rect x="0.75" y="0.75" width="430.5" height="156.5" rx="12" fill="#171814" stroke="#34332a" stroke-width="1.2" />
-  <rect x="1" y="1" width="430" height="156" rx="11" fill="url(#g-01)" />
-  <line x1="20" y1="1.5" x2="72" y2="1.5" stroke="#a6e22e" stroke-width="2" stroke-linecap="round" opacity="0.85" />
 
-  <text x="22" y="34" font-family="'Fira Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#6e6c5e">01</text>
-  <text x="46" y="35" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#f2f1e8" letter-spacing="-0.01em">ECHO</text>
-  <rect x="299" y="18" width="113" height="22" rx="11" fill="#243014" /><circle cx="311" cy="29" r="3" fill="#a6e22e" /><text x="320" y="32.5" font-family="'Fira Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#a6e22e" text-anchor="start" letter-spacing="0.06em">LIVE · VERCEL</text>
+  <g clip-path="url(#clip-01)">
+    <rect x="0" y="0" width="440" height="162" fill="#13171d" />
+    <rect x="0" y="0" width="440" height="162" fill="url(#glow-01)" />
+  </g>
+  <rect x="0.75" y="0.75" width="438.5" height="160.5" rx="12" fill="none" stroke="#262d38" stroke-width="1.2" />
 
-  <text x="22" y="70" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9c9a89">Evidence continuity graph for cybercrime</text>
-  <text x="22" y="89" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9c9a89">reconstruction and integrity verification.</text>
+  <text x="24" y="38" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#6e7681">01</text>
+  <text x="48" y="39" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#e6edf3" letter-spacing="-0.02em">ECHO</text>
+  <rect x="362.0" y="21" width="56.0" height="22" rx="11" fill="#1e2a12" /><circle cx="373.0" cy="32" r="3" fill="#a6e22e" /><text x="382" y="35.5" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#a6e22e" letter-spacing="0.06em">LIVE</text>
 
-  <line x1="22" y1="116" x2="410" y2="116" stroke="#2a2922" stroke-width="1" />
-  <text x="22" y="137" font-family="'Fira Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#a6e22e">Python · Neon Postgres · Graphs</text>
-  <text x="410" y="137" font-family="'Fira Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#6e6c5e" text-anchor="end">↗</text>
+  <text x="24" y="74" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="13" fill="#8b949e">Evidence continuity graph for cybercrime</text>
+  <text x="24" y="95" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="13" fill="#8b949e">reconstruction &amp; integrity verification.</text>
+
+  <line x1="24" y1="120" x2="416" y2="120" stroke="#21262d" stroke-width="1" />
+  <text x="24" y="141" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#a6e22e">Python · Neon Postgres · Vercel</text>
+  <text x="416" y="142" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#6e7681" text-anchor="end">↗</text>
 
 </svg>
