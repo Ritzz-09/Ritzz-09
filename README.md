@@ -1,7 +1,7 @@
 <div align="center">
 
   <!-- 01 · 3D HERO STAGE -->
-  <img src="https://raw.githubusercontent.com/Ritzz-09/Ritzz-09/main/assets/hero-3d.svg?v=3" width="100%" alt="Rithish S P — Security Analyst, CTF Winner, Builder" />
+  <img src="https://raw.githubusercontent.com/Ritzz-09/Ritzz-09/main/assets/hero-3d.svg?v=4" width="100%" alt="Rithish S P — Cybersecurity Analyst and Software Developer" />
 
   <br/>
 
@@ -20,7 +20,12 @@
 
   <br/><br/>
 
-  <!-- 03 · COMPUTATIONAL 3D PROJECTION MATH HUD -->
+  <!-- 03 · DUAL-CORE 3D IDENTITY: CYBERSECURITY vs SOFTWARE DEVELOPER -->
+  <img src="./assets/duality-3d.svg" width="100%" alt="Two Sides: Cybersecurity Analyst vs Software Developer" />
+
+  <br/><br/>
+
+  <!-- 04 · COMPUTATIONAL 3D PROJECTION MATH HUD -->
   <a href="./scripts/build_expert_3d.py"><img src="./assets/geometry-3d.svg" width="100%" alt="Computational 3D: Torus Mesh, Icosahedron Core, 4D Tesseract" /></a>
 
   <br/><br/>
@@ -79,7 +84,7 @@
 
   <br/>
 
-  <!-- 08 · 3D SECURITY LABS & CTF COMMAND CENTER -->
+  <!-- 09 · 3D SECURITY LABS & CTF COMMAND CENTER (CYBERSECURITY SIDE) -->
   <img src="./assets/labs-3d.svg" width="100%" alt="Security Labs and CTF Writeups Command Center" />
 
   <p>
@@ -94,6 +99,27 @@
   </p>
 
   <br/>
+
+  <!-- 10 · 3D SOFTWARE ENGINEERING BLUEPRINTS (DEVELOPER SIDE) -->
+  <img src="./assets/dev-blueprint-3d.svg" width="100%" alt="Software Engineering and Creative 3D Blueprints" />
+
+  <p>
+    <a href="https://github.com/Ritzz-09/Floatchat"><img src="https://img.shields.io/badge/4D_WebGL-FloatChat-102330?style=flat-square" alt="FloatChat" /></a>&nbsp;
+    <a href="https://github.com/Ritzz-09/Museum-of-almost"><img src="https://img.shields.io/badge/Three.js-Museum_of_Almost-1a172b?style=flat-square" alt="Museum of Almost" /></a>&nbsp;
+    <a href="https://github.com/Ritzz-09/ECHO"><img src="https://img.shields.io/badge/Graph_DB-ECHO-132218?style=flat-square" alt="ECHO" /></a>&nbsp;
+    <a href="https://github.com/Ritzz-09/Findra"><img src="https://img.shields.io/badge/Local_RAG-Findra-181c28?style=flat-square" alt="Findra" /></a>&nbsp;
+    <a href="https://github.com/Ritzz-09/ELEVATE-SDE-Task-4"><img src="https://img.shields.io/badge/Full--Stack-CredVault-1a172b?style=flat-square" alt="CredVault" /></a>&nbsp;
+    <a href="https://github.com/Ritzz-09/Aizen"><img src="https://img.shields.io/badge/AI_UI-Aizen-102330?style=flat-square" alt="Aizen" /></a>&nbsp;
+    <a href="https://github.com/Ritzz-09/Life-XP"><img src="https://img.shields.io/badge/Next.js-Life--XP-132218?style=flat-square" alt="Life-XP" /></a>&nbsp;
+    <a href="https://github.com/Ritzz-09/codi-craft"><img src="https://img.shields.io/badge/Flask_AI-Codi_Craft-261b0e?style=flat-square" alt="Codi Craft" /></a>
+  </p>
+
+  <br/>
+
+  <!-- 11 · SEC + DEV CONVERGENCE MATRIX -->
+  <img src="./assets/battle-matrix-3d.svg" width="100%" alt="Where Cybersecurity Meets Software Engineering" />
+
+  <br/><br/>
 
   <!-- 09 · 3D GAUSSIAN SKILL TOPOLOGY HEIGHTMAP -->
   <img src="./assets/topology-3d.svg" width="100%" alt="3D Skill Topology Gaussian Heightmap Mesh" />

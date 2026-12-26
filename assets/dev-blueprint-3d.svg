@@ -1,0 +1,219 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 332" width="1000" height="332" role="img" aria-label="Software Engineering and Creative 3D Blueprints">
+  <defs>
+    <clipPath id="dbClip"><rect x="0.75" y="0.75" width="998.5" height="330.5" rx="18" /></clipPath>
+    <linearGradient id="dbBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070a12" />
+      <stop offset="50%" stop-color="#0a1420" />
+      <stop offset="100%" stop-color="#070a12" />
+    </linearGradient>
+    
+    <linearGradient id="face-db1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#161d2b" />
+      <stop offset="100%" stop-color="#0b1019" />
+    </linearGradient>
+    <linearGradient id="slab-db1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#58d5f5" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#05080f" stop-opacity="0.95" />
+    </linearGradient>
+    <linearGradient id="rim-db1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#58d5f5" stop-opacity="0.72" />
+      <stop offset="45%" stop-color="#303a4f" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#58d5f5" stop-opacity="0.22" />
+    </linearGradient>
+    <radialGradient id="glow-db1" cx="90%" cy="10%" r="60%">
+      <stop offset="0%" stop-color="#58d5f5" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#58d5f5" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="face-db2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#161d2b" />
+      <stop offset="100%" stop-color="#0b1019" />
+    </linearGradient>
+    <linearGradient id="slab-db2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#bc8cff" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#05080f" stop-opacity="0.95" />
+    </linearGradient>
+    <linearGradient id="rim-db2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#bc8cff" stop-opacity="0.72" />
+      <stop offset="45%" stop-color="#303a4f" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#bc8cff" stop-opacity="0.22" />
+    </linearGradient>
+    <radialGradient id="glow-db2" cx="90%" cy="10%" r="60%">
+      <stop offset="0%" stop-color="#bc8cff" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#bc8cff" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="face-db3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#161d2b" />
+      <stop offset="100%" stop-color="#0b1019" />
+    </linearGradient>
+    <linearGradient id="slab-db3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#a6e22e" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#05080f" stop-opacity="0.95" />
+    </linearGradient>
+    <linearGradient id="rim-db3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#a6e22e" stop-opacity="0.72" />
+      <stop offset="45%" stop-color="#303a4f" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#a6e22e" stop-opacity="0.22" />
+    </linearGradient>
+    <radialGradient id="glow-db3" cx="90%" cy="10%" r="60%">
+      <stop offset="0%" stop-color="#a6e22e" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#a6e22e" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="face-db4" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#161d2b" />
+      <stop offset="100%" stop-color="#0b1019" />
+    </linearGradient>
+    <linearGradient id="slab-db4" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f2c94c" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#05080f" stop-opacity="0.95" />
+    </linearGradient>
+    <linearGradient id="rim-db4" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f2c94c" stop-opacity="0.72" />
+      <stop offset="45%" stop-color="#303a4f" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#f2c94c" stop-opacity="0.22" />
+    </linearGradient>
+    <radialGradient id="glow-db4" cx="90%" cy="10%" r="60%">
+      <stop offset="0%" stop-color="#f2c94c" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#f2c94c" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="face-db5" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#161d2b" />
+      <stop offset="100%" stop-color="#0b1019" />
+    </linearGradient>
+    <linearGradient id="slab-db5" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#bc8cff" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#05080f" stop-opacity="0.95" />
+    </linearGradient>
+    <linearGradient id="rim-db5" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#bc8cff" stop-opacity="0.72" />
+      <stop offset="45%" stop-color="#303a4f" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#bc8cff" stop-opacity="0.22" />
+    </linearGradient>
+    <radialGradient id="glow-db5" cx="90%" cy="10%" r="60%">
+      <stop offset="0%" stop-color="#bc8cff" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#bc8cff" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="face-db6" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#161d2b" />
+      <stop offset="100%" stop-color="#0b1019" />
+    </linearGradient>
+    <linearGradient id="slab-db6" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#58d5f5" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#05080f" stop-opacity="0.95" />
+    </linearGradient>
+    <linearGradient id="rim-db6" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#58d5f5" stop-opacity="0.72" />
+      <stop offset="45%" stop-color="#303a4f" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#58d5f5" stop-opacity="0.22" />
+    </linearGradient>
+    <radialGradient id="glow-db6" cx="90%" cy="10%" r="60%">
+      <stop offset="0%" stop-color="#58d5f5" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#58d5f5" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="face-db7" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#161d2b" />
+      <stop offset="100%" stop-color="#0b1019" />
+    </linearGradient>
+    <linearGradient id="slab-db7" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#a6e22e" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#05080f" stop-opacity="0.95" />
+    </linearGradient>
+    <linearGradient id="rim-db7" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#a6e22e" stop-opacity="0.72" />
+      <stop offset="45%" stop-color="#303a4f" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#a6e22e" stop-opacity="0.22" />
+    </linearGradient>
+    <radialGradient id="glow-db7" cx="90%" cy="10%" r="60%">
+      <stop offset="0%" stop-color="#a6e22e" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#a6e22e" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="face-db8" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#161d2b" />
+      <stop offset="100%" stop-color="#0b1019" />
+    </linearGradient>
+    <linearGradient id="slab-db8" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f5a623" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#05080f" stop-opacity="0.95" />
+    </linearGradient>
+    <linearGradient id="rim-db8" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f5a623" stop-opacity="0.72" />
+      <stop offset="45%" stop-color="#303a4f" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#f5a623" stop-opacity="0.22" />
+    </linearGradient>
+    <radialGradient id="glow-db8" cx="90%" cy="10%" r="60%">
+      <stop offset="0%" stop-color="#f5a623" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#f5a623" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <g clip-path="url(#dbClip)">
+    <rect width="1000" height="332" fill="url(#dbBg)" />
+    <line x1="387.8" y1="90.0" x2="0.0" y2="332.0" stroke="#58d5f5" stroke-width="0.8" stroke-opacity="0.08" /><line x1="401.8" y1="90.0" x2="62.5" y2="332.0" stroke="#58d5f5" stroke-width="0.8" stroke-opacity="0.08" /><line x1="415.9" y1="90.0" x2="125.0" y2="332.0" stroke="#58d5f5" stroke-width="0.8" stroke-opacity="0.08" /><line x1="429.9" y1="90.0" x2="187.5" y2="332.0" stroke="#58d5f5" stroke-width="0.8" stroke-opacity="0.08" /><line x1="443.9" y1="90.0" x2="250.0" y2="332.0" stroke="#58d5f5" stroke-width="0.8" stroke-opacity="0.08" /><line x1="457.9" y1="90.0" x2="312.5" y2="332.0" stroke="#58d5f5" stroke-width="0.8" stroke-opacity="0.08" /><line x1="472.0" y1="90.0" x2="375.0" y2="332.0" stroke="#58d5f5" stroke-width="0.8" stroke-opacity="0.08" /><line x1="486.0" y1="90.0" x2="437.5" y2="332.0" stroke="#58d5f5" stroke-width="0.8" stroke-opacity="0.08" /><line x1="500.0" y1="90.0" x2="500.0" y2="332.0" stroke="#58d5f5" stroke-width="0.8" stroke-opacity="0.08" /><line x1="514.0" y1="90.0" x2="562.5" y2="332.0" stroke="#58d5f5" stroke-width="0.8" stroke-opacity="0.08" /><line x1="528.0" y1="90.0" x2="625.0" y2="332.0" stroke="#58d5f5" stroke-width="0.8" stroke-opacity="0.08" /><line x1="542.1" y1="90.0" x2="687.5" y2="332.0" stroke="#58d5f5" stroke-width="0.8" stroke-opacity="0.08" /><line x1="556.1" y1="90.0" x2="750.0" y2="332.0" stroke="#58d5f5" stroke-width="0.8" stroke-opacity="0.08" /><line x1="570.1" y1="90.0" x2="812.5" y2="332.0" stroke="#58d5f5" stroke-width="0.8" stroke-opacity="0.08" /><line x1="584.1" y1="90.0" x2="875.0" y2="332.0" stroke="#58d5f5" stroke-width="0.8" stroke-opacity="0.08" /><line x1="598.2" y1="90.0" x2="937.5" y2="332.0" stroke="#58d5f5" stroke-width="0.8" stroke-opacity="0.08" /><line x1="612.2" y1="90.0" x2="1000.0" y2="332.0" stroke="#58d5f5" stroke-width="0.8" stroke-opacity="0.08" /><line x1="0.0" y1="90.0" x2="1000.0" y2="90.0" stroke="#58d5f5" stroke-width="0.8" stroke-opacity="0.02" /><line x1="0.0" y1="104.5" x2="1000.0" y2="104.5" stroke="#58d5f5" stroke-width="0.8" stroke-opacity="0.02" /><line x1="0.0" y1="138.7" x2="1000.0" y2="138.7" stroke="#58d5f5" stroke-width="0.8" stroke-opacity="0.03" /><line x1="0.0" y1="189.0" x2="1000.0" y2="189.0" stroke="#58d5f5" stroke-width="0.8" stroke-opacity="0.05" /><line x1="0.0" y1="253.8" x2="1000.0" y2="253.8" stroke="#58d5f5" stroke-width="0.8" stroke-opacity="0.07" /><line x1="0.0" y1="332.0" x2="1000.0" y2="332.0" stroke="#58d5f5" stroke-width="0.8" stroke-opacity="0.09" />
+    <text x="40.0" y="38.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#58d5f5" letter-spacing="0.12em">SOFTWARE ENGINEERING  ·  8 PRODUCTION SYSTEMS</text>
+    <text x="960.0" y="38.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#6e7c94" text-anchor="end" letter-spacing="0.06em">3D WEB  ·  FULL-STACK  ·  LOCAL AI</text>
+    
+  <g>
+    <rect x="43.5" y="79.0" width="218" height="106" rx="13" fill="#03050a" opacity="0.65" />
+    <rect x="40.0" y="73.0" width="218" height="106" rx="13" fill="url(#slab-db1)" stroke="#58d5f5" stroke-opacity="0.24" stroke-width="1" />
+    <rect x="40.0" y="66.0" width="218" height="106" rx="13" fill="url(#face-db1)" stroke="url(#rim-db1)" stroke-width="1.4" />
+    <line x1="53.0" y1="67.5" x2="245.0" y2="67.5" stroke="#ffffff" stroke-opacity="0.24" stroke-width="1" stroke-linecap="round" />
+    <rect x="40.0" y="66.0" width="218" height="106" rx="13" fill="url(#glow-db1)" />
+    
+  </g><circle cx="58.0" cy="90.0" r="6.4" fill="#58d5f5" opacity="0.25"><animate attributeName="r" values="3.2;8.3;3.2" dur="3.2s" begin="0.00s" repeatCount="indefinite" /><animate attributeName="opacity" values="0.45;0.06;0.45" dur="3.2s" begin="0.00s" repeatCount="indefinite" /></circle><circle cx="58.0" cy="90.0" r="3.2" fill="#58d5f5" /><text x="68.0" y="93.5" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#58d5f5" letter-spacing="0.08em">4D WEBGL</text><text x="56.0" y="124.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#f1f5f9">FloatChat</text><text x="56.0" y="146.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.2" fill="#8b97ac">ARGO globe + DuckDB analytics</text>
+  <g>
+    <rect x="277.5" y="79.0" width="218" height="106" rx="13" fill="#03050a" opacity="0.65" />
+    <rect x="274.0" y="73.0" width="218" height="106" rx="13" fill="url(#slab-db2)" stroke="#bc8cff" stroke-opacity="0.24" stroke-width="1" />
+    <rect x="274.0" y="66.0" width="218" height="106" rx="13" fill="url(#face-db2)" stroke="url(#rim-db2)" stroke-width="1.4" />
+    <line x1="287.0" y1="67.5" x2="479.0" y2="67.5" stroke="#ffffff" stroke-opacity="0.24" stroke-width="1" stroke-linecap="round" />
+    <rect x="274.0" y="66.0" width="218" height="106" rx="13" fill="url(#glow-db2)" />
+    
+  </g><circle cx="292.0" cy="90.0" r="6.4" fill="#bc8cff" opacity="0.25"><animate attributeName="r" values="3.2;8.3;3.2" dur="3.2s" begin="0.45s" repeatCount="indefinite" /><animate attributeName="opacity" values="0.45;0.06;0.45" dur="3.2s" begin="0.45s" repeatCount="indefinite" /></circle><circle cx="292.0" cy="90.0" r="3.2" fill="#bc8cff" /><text x="302.0" y="93.5" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#bc8cff" letter-spacing="0.08em">THREE.JS</text><text x="290.0" y="124.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#f1f5f9">Museum of Almost</text><text x="290.0" y="146.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.2" fill="#8b97ac">3D interactive exhibit gallery</text>
+  <g>
+    <rect x="511.5" y="79.0" width="218" height="106" rx="13" fill="#03050a" opacity="0.65" />
+    <rect x="508.0" y="73.0" width="218" height="106" rx="13" fill="url(#slab-db3)" stroke="#a6e22e" stroke-opacity="0.24" stroke-width="1" />
+    <rect x="508.0" y="66.0" width="218" height="106" rx="13" fill="url(#face-db3)" stroke="url(#rim-db3)" stroke-width="1.4" />
+    <line x1="521.0" y1="67.5" x2="713.0" y2="67.5" stroke="#ffffff" stroke-opacity="0.24" stroke-width="1" stroke-linecap="round" />
+    <rect x="508.0" y="66.0" width="218" height="106" rx="13" fill="url(#glow-db3)" />
+    
+  </g><circle cx="526.0" cy="90.0" r="6.4" fill="#a6e22e" opacity="0.25"><animate attributeName="r" values="3.2;8.3;3.2" dur="3.2s" begin="0.90s" repeatCount="indefinite" /><animate attributeName="opacity" values="0.45;0.06;0.45" dur="3.2s" begin="0.90s" repeatCount="indefinite" /></circle><circle cx="526.0" cy="90.0" r="3.2" fill="#a6e22e" /><text x="536.0" y="93.5" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#a6e22e" letter-spacing="0.08em">GRAPH DB</text><text x="524.0" y="124.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#f1f5f9">ECHO</text><text x="524.0" y="146.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.2" fill="#8b97ac">Evidence graph + Neon Postgres</text>
+  <g>
+    <rect x="745.5" y="79.0" width="218" height="106" rx="13" fill="#03050a" opacity="0.65" />
+    <rect x="742.0" y="73.0" width="218" height="106" rx="13" fill="url(#slab-db4)" stroke="#f2c94c" stroke-opacity="0.24" stroke-width="1" />
+    <rect x="742.0" y="66.0" width="218" height="106" rx="13" fill="url(#face-db4)" stroke="url(#rim-db4)" stroke-width="1.4" />
+    <line x1="755.0" y1="67.5" x2="947.0" y2="67.5" stroke="#ffffff" stroke-opacity="0.24" stroke-width="1" stroke-linecap="round" />
+    <rect x="742.0" y="66.0" width="218" height="106" rx="13" fill="url(#glow-db4)" />
+    
+  </g><circle cx="760.0" cy="90.0" r="6.4" fill="#f2c94c" opacity="0.25"><animate attributeName="r" values="3.2;8.3;3.2" dur="3.2s" begin="1.35s" repeatCount="indefinite" /><animate attributeName="opacity" values="0.45;0.06;0.45" dur="3.2s" begin="1.35s" repeatCount="indefinite" /></circle><circle cx="760.0" cy="90.0" r="3.2" fill="#f2c94c" /><text x="770.0" y="93.5" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#f2c94c" letter-spacing="0.08em">LOCAL RAG</text><text x="758.0" y="124.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#f1f5f9">Findra</text><text x="758.0" y="146.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.2" fill="#8b97ac">EN/TA semantic + OCR engine</text>
+  <g>
+    <rect x="43.5" y="209.0" width="218" height="106" rx="13" fill="#03050a" opacity="0.65" />
+    <rect x="40.0" y="203.0" width="218" height="106" rx="13" fill="url(#slab-db5)" stroke="#bc8cff" stroke-opacity="0.24" stroke-width="1" />
+    <rect x="40.0" y="196.0" width="218" height="106" rx="13" fill="url(#face-db5)" stroke="url(#rim-db5)" stroke-width="1.4" />
+    <line x1="53.0" y1="197.5" x2="245.0" y2="197.5" stroke="#ffffff" stroke-opacity="0.24" stroke-width="1" stroke-linecap="round" />
+    <rect x="40.0" y="196.0" width="218" height="106" rx="13" fill="url(#glow-db5)" />
+    
+  </g><circle cx="58.0" cy="220.0" r="6.4" fill="#bc8cff" opacity="0.25"><animate attributeName="r" values="3.2;8.3;3.2" dur="3.2s" begin="1.80s" repeatCount="indefinite" /><animate attributeName="opacity" values="0.45;0.06;0.45" dur="3.2s" begin="1.80s" repeatCount="indefinite" /></circle><circle cx="58.0" cy="220.0" r="3.2" fill="#bc8cff" /><text x="68.0" y="223.5" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#bc8cff" letter-spacing="0.08em">FULL-STACK</text><text x="56.0" y="254.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#f1f5f9">CredVault</text><text x="56.0" y="276.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.2" fill="#8b97ac">REST API + SQLite + auth</text>
+  <g>
+    <rect x="277.5" y="209.0" width="218" height="106" rx="13" fill="#03050a" opacity="0.65" />
+    <rect x="274.0" y="203.0" width="218" height="106" rx="13" fill="url(#slab-db6)" stroke="#58d5f5" stroke-opacity="0.24" stroke-width="1" />
+    <rect x="274.0" y="196.0" width="218" height="106" rx="13" fill="url(#face-db6)" stroke="url(#rim-db6)" stroke-width="1.4" />
+    <line x1="287.0" y1="197.5" x2="479.0" y2="197.5" stroke="#ffffff" stroke-opacity="0.24" stroke-width="1" stroke-linecap="round" />
+    <rect x="274.0" y="196.0" width="218" height="106" rx="13" fill="url(#glow-db6)" />
+    
+  </g><circle cx="292.0" cy="220.0" r="6.4" fill="#58d5f5" opacity="0.25"><animate attributeName="r" values="3.2;8.3;3.2" dur="3.2s" begin="2.25s" repeatCount="indefinite" /><animate attributeName="opacity" values="0.45;0.06;0.45" dur="3.2s" begin="2.25s" repeatCount="indefinite" /></circle><circle cx="292.0" cy="220.0" r="3.2" fill="#58d5f5" /><text x="302.0" y="223.5" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#58d5f5" letter-spacing="0.08em">AI CHAT</text><text x="290.0" y="254.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#f1f5f9">Aizen</text><text x="290.0" y="276.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.2" fill="#8b97ac">Ollama 7B + Groq FastAPI UI</text>
+  <g>
+    <rect x="511.5" y="209.0" width="218" height="106" rx="13" fill="#03050a" opacity="0.65" />
+    <rect x="508.0" y="203.0" width="218" height="106" rx="13" fill="url(#slab-db7)" stroke="#a6e22e" stroke-opacity="0.24" stroke-width="1" />
+    <rect x="508.0" y="196.0" width="218" height="106" rx="13" fill="url(#face-db7)" stroke="url(#rim-db7)" stroke-width="1.4" />
+    <line x1="521.0" y1="197.5" x2="713.0" y2="197.5" stroke="#ffffff" stroke-opacity="0.24" stroke-width="1" stroke-linecap="round" />
+    <rect x="508.0" y="196.0" width="218" height="106" rx="13" fill="url(#glow-db7)" />
+    
+  </g><circle cx="526.0" cy="220.0" r="6.4" fill="#a6e22e" opacity="0.25"><animate attributeName="r" values="3.2;8.3;3.2" dur="3.2s" begin="2.70s" repeatCount="indefinite" /><animate attributeName="opacity" values="0.45;0.06;0.45" dur="3.2s" begin="2.70s" repeatCount="indefinite" /></circle><circle cx="526.0" cy="220.0" r="3.2" fill="#a6e22e" /><text x="536.0" y="223.5" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#a6e22e" letter-spacing="0.08em">NEXT.JS</text><text x="524.0" y="254.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#f1f5f9">Life-XP</text><text x="524.0" y="276.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.2" fill="#8b97ac">Gamified habit RPG on Vercel</text>
+  <g>
+    <rect x="745.5" y="209.0" width="218" height="106" rx="13" fill="#03050a" opacity="0.65" />
+    <rect x="742.0" y="203.0" width="218" height="106" rx="13" fill="url(#slab-db8)" stroke="#f5a623" stroke-opacity="0.24" stroke-width="1" />
+    <rect x="742.0" y="196.0" width="218" height="106" rx="13" fill="url(#face-db8)" stroke="url(#rim-db8)" stroke-width="1.4" />
+    <line x1="755.0" y1="197.5" x2="947.0" y2="197.5" stroke="#ffffff" stroke-opacity="0.24" stroke-width="1" stroke-linecap="round" />
+    <rect x="742.0" y="196.0" width="218" height="106" rx="13" fill="url(#glow-db8)" />
+    
+  </g><circle cx="760.0" cy="220.0" r="6.4" fill="#f5a623" opacity="0.25"><animate attributeName="r" values="3.2;8.3;3.2" dur="3.2s" begin="3.15s" repeatCount="indefinite" /><animate attributeName="opacity" values="0.45;0.06;0.45" dur="3.2s" begin="3.15s" repeatCount="indefinite" /></circle><circle cx="760.0" cy="220.0" r="3.2" fill="#f5a623" /><text x="770.0" y="223.5" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#f5a623" letter-spacing="0.08em">CODE AI</text><text x="758.0" y="254.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#f1f5f9">Codi Craft</text><text x="758.0" y="276.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.2" fill="#8b97ac">Prompt-to-code Flask assistant</text>
+  </g>
+  <rect x="0.75" y="0.75" width="998.5" height="330.5" rx="18" fill="none" stroke="#243044" stroke-width="1.4" />
+</svg>

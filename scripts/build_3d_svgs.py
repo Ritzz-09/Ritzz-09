@@ -291,7 +291,9 @@ def build_hero(img_data: str) -> str:
       <text x="1.5" y="97.5" class="sans" font-size="64" font-weight="800" fill="#193d57" letter-spacing="-0.03em">Rithish S P</text>
       <text x="0" y="96" class="sans" font-size="64" font-weight="800" fill="url(#titleGrad)" letter-spacing="-0.03em">Rithish S P</text>
 
-      {txt(2, 130, "SECURITY ANALYST  ·  CTF WINNER  ·  BUILDER", font_family=MONO, font_size="13", font_weight="600", fill="#58d5f5", letter_spacing="0.08em")}
+      {txt(2, 130, "CYBERSECURITY ANALYST", font_family=MONO, font_size="12", font_weight="700", fill="#ff5c8a", letter_spacing="0.06em")}
+      {txt(186, 130, "//", font_family=MONO, font_size="12", font_weight="700", fill="#6e7c94")}
+      {txt(214, 130, "SOFTWARE DEVELOPER", font_family=MONO, font_size="12", font_weight="700", fill="#58d5f5", letter_spacing="0.06em")}
       {txt(2, 158, "Web exploitation, digital forensics & local-first AI systems.", font_size="15.5", fill="#aeb9cc")}
       {txt(2, 180, "B.E. CSE · Jerusalem College of Engineering, India", font_size="13.5", fill="#6e7c94")}
 
