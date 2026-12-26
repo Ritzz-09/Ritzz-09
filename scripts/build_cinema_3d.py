@@ -13,9 +13,31 @@ ASSETS = ROOT / "assets"
 
 
 def build_cinema_intro() -> str:
-    """Widescreen IMAX-style 3D warp starfield + gyroscope rings + opening transmission header."""
+    """Widescreen IMAX-style 3D warp starfield + rotating wireframe octahedron + gyroscope HUD."""
     w, h = 1000, 268
     cx, cy = 500, 134
+    grid = perspective_grid(0, 152, 240, 1000, cols=20, rows=5, color="#58d5f5", opacity=0.14)
+
+    # 3D wireframe octahedron rotating behind the center HUD card
+    oct_v = [(1.15, 0, 0), (-1.15, 0, 0), (0, 0.95, 0), (0, -0.95, 0), (0, 0, 1.15), (0, 0, -1.15)]
+    oct_e = [
+        (0, 2), (0, 3), (0, 4), (0, 5),
+        (1, 2), (1, 3), (1, 4), (1, 5),
+        (2, 4), (4, 3), (3, 5), (5, 2),
+    ]
+    n_f = 18
+    oct_frames = []
+    for k in range(n_f + 1):
+        th = 2 * math.pi * k / n_f
+        oct_frames.append([proj(rot3(v, 0.35 + 0.15 * math.sin(th), th, 0.12), cx, cy, scale=86, cam_d=5.2) for v in oct_v])
+    oct_lines = "".join(
+        _anim_line_coords(
+            [oct_frames[k][a] for k in range(n_f + 1)],
+            [oct_frames[k][b] for k in range(n_f + 1)],
+            "#58d5f5" if (idx % 2 == 0) else "#bc8cff", 1.2, 0.48, "12s"
+        )
+        for idx, (a, b) in enumerate(oct_e)
+    )
 
     # Radial warp streaks flying outward from center vanishing point
     streaks = []
@@ -40,6 +62,12 @@ def build_cinema_intro() -> str:
             f'</line>'
         )
 
+    # Corner HUD reticle brackets inside frame
+    reticles = (
+        '<path d="M22,52 L22,38 L36,38 M978,52 L978,38 L964,38 M22,216 L22,230 L36,230 M978,216 L978,230 L964,230" '
+        'fill="none" stroke="#58d5f5" stroke-opacity="0.55" stroke-width="1.4" />'
+    )
+
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="Cinematic 3D Opening Sequence">
   <defs>
     <clipPath id="ciClip"><rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="18" /></clipPath>
@@ -63,6 +91,7 @@ def build_cinema_intro() -> str:
 
   <g clip-path="url(#ciClip)">
     <rect width="{w}" height="{h}" fill="url(#ciBg)" />
+    {grid}
     {"".join(streaks)}
 
     <!-- Counter-tilting widescreen 3D gyroscope rings (bounded cleanly inside HUD bars) -->
@@ -78,6 +107,8 @@ def build_cinema_intro() -> str:
       <animateTransform attributeName="transform" type="rotate" values="0 {cx} {cy};360 {cx} {cy}" dur="20s" repeatCount="indefinite" />
       <circle cx="{cx}" cy="{cy}" r="94" fill="none" stroke="#a6e22e" stroke-width="1" stroke-opacity="0.3" stroke-dasharray="4 6" />
     </g>
+    {oct_lines}
+    {reticles}
 
     <!-- Widescreen letterbox HUD edges -->
     <rect x="0" y="0" width="{w}" height="28" fill="#03050a" fill-opacity="0.94" />
@@ -86,7 +117,7 @@ def build_cinema_intro() -> str:
     {txt(w - 28, 17.5, "REC ● 60FPS  ·  3D ENGINE", font_family=MONO, font_size="9.5", fill="#ff5c8a", text_anchor="end", letter_spacing="0.12em")}
 
     <!-- Center cinematic title card -->
-    <line x1="120" y1="{cy}" x2="880" y2="{cy}" stroke="url(#ciBeam)" stroke-width="1.2" opacity="0.6" filter="url(#ciGlow)" />
+    <line x1="100" y1="{cy}" x2="900" y2="{cy}" stroke="url(#ciBeam)" stroke-width="1.2" opacity="0.6" filter="url(#ciGlow)" />
     <rect x="256" y="76" width="488" height="116" rx="16" fill="#070b14" fill-opacity="0.88" stroke="#2a3a52" stroke-width="1.3" />
     {txt(cx, 108, "DUAL-CORE CYBER & ENGINEERING ARCHIVE", font_family=MONO, font_size="11", font_weight="700", fill="#58d5f5", text_anchor="middle", letter_spacing="0.14em")}
     {txt(cx + 2, 152, "RITZZ-09", font_size="42", font_weight="900", fill="#143248", text_anchor="middle", letter_spacing="0.18em")}

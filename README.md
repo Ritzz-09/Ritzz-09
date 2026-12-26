@@ -1,7 +1,7 @@
 <div align="center">
 
   <!-- 00 · CINEMATIC 3D OPENING SEQUENCE -->
-  <img src="https://raw.githubusercontent.com/Ritzz-09/Ritzz-09/main/assets/cinema-intro-3d.svg?v=2" width="100%" alt="RITZZ-09 — Dual-Core Security and Engineering Archive Opening Sequence" />
+  <img src="https://raw.githubusercontent.com/Ritzz-09/Ritzz-09/main/assets/cinema-intro-3d.svg?v=3" width="100%" alt="RITZZ-09 — Dual-Core Security and Engineering Archive Opening Sequence" />
 
   <br/><br/>
 
@@ -37,6 +37,11 @@
 
   <!-- 05 · COMPUTATIONAL 3D PROJECTION MATH HUD -->
   <a href="./scripts/build_expert_3d.py"><img src="./assets/geometry-3d.svg" width="100%" alt="Computational 3D: Torus Mesh, Icosahedron Core, 4D Tesseract" /></a>
+
+  <br/><br/>
+
+  <!-- 06 · 3D PARAMETRIC TORUS-KNOT & DOMAIN ENGINE -->
+  <a href="./scripts/build_masterpiece_3d.py"><img src="./assets/torus-knot-3d.svg" width="100%" alt="Parametric 3D Torus Knot and Engineering Domains" /></a>
 
   <br/><br/>
 
@@ -136,7 +141,12 @@
 
   <br/><br/>
 
-  <!-- 13 · 3D TACTICAL SONAR RADAR & TELEMETRY -->
+  <!-- 13 · CYBER RANGE 3D RED-TEAM x PRODUCTION SIM -->
+  <img src="./assets/cyber-range-3d.svg" width="100%" alt="3D Isometric Cyber Range and Production Architecture Simulation" />
+
+  <br/><br/>
+
+  <!-- 14 · 3D TACTICAL SONAR RADAR & TELEMETRY -->
   <img src="./assets/radar-3d.svg" width="100%" alt="3D Tactical Sonar Radar Dome and Live Telemetry Feed" />
 
   <br/><br/>
@@ -170,7 +180,23 @@
 
   <br/><br/>
 
-  <!-- 14 · 3D CONNECT CTA & HORIZON FOOTER -->
+  <details>
+  <summary>⚡ <strong>Engine Specs · 24 Custom 3D Mathematical SVGs (Zero Templates)</strong></summary>
+
+  <p align="left">
+    Every visual stage above is generated in Python via perspective &amp; 4D projection (<code>rot3</code>, <code>proj</code>), toroidal/helical parametric manifolds, discrete SMIL terminal typing, and glassmorphic extrusion—without JavaScript:<br/><br/>
+    • <a href="./scripts/build_cinema_3d.py"><code>scripts/build_cinema_3d.py</code></a> — Warp starfield + 3D octahedron opening sequence, 18-base-pair rotating double helix, and tilted 360° sonar radar dome<br/>
+    • <a href="./scripts/build_masterpiece_3d.py"><code>scripts/build_masterpiece_3d.py</code></a> — (2,3) Toroidal trefoil knot shader mesh and isometric red-team × production cyber range<br/>
+    • <a href="./scripts/build_expert_3d.py"><code>scripts/build_expert_3d.py</code></a> — 4D hypercube (tesseract) projection, 3-orbit revolving ecosystem map, Gaussian skill mesh, and exploded isometric stack<br/>
+    • <a href="./scripts/build_duality_3d.py"><code>scripts/build_duality_3d.py</code></a> — Dual-core Cybersecurity Analyst vs Software Developer architecture &amp; convergence matrix<br/>
+    • <a href="./scripts/build_3d_svgs.py"><code>scripts/build_3d_svgs.py</code></a> — 3D hero portal, discrete human-paced terminal dossier, honors podiums, 4 internships deck, projects showcase, security labs, pipeline, and telemetry gauges
+  </p>
+
+  </details>
+
+  <br/>
+
+  <!-- 3D CONNECT CTA & HORIZON FOOTER -->
   <a href="https://www.linkedin.com/in/rithish-s-p/"><img src="./assets/connect-3d.svg" width="100%" alt="Open to collaboration — LinkedIn, Email, GitHub" /></a>
 
   <br/><br/>
