@@ -89,13 +89,19 @@
     <line x1="54.0" y1="63.5" x2="244.0" y2="63.5" stroke="#ffffff" stroke-opacity="0.24" stroke-width="1" stroke-linecap="round" />
     <rect x="40.0" y="62.0" width="218" height="224" rx="14" fill="url(#glow-s1)" />
     
+  <linearGradient id="sg-s1" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
+    <stop offset="50%" stop-color="#ffffff" stop-opacity="0.13" />
+    <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+  </linearGradient>
   <clipPath id="sc-s1"><rect x="40.0" y="62.0" width="218" height="224" rx="14" /></clipPath>
-  <g clip-path="url(#sc-s1)" opacity="0.22">
-    <polygon points="-50.0,62 10.0,62 -70.0,286 -130.0,286" fill="#ffffff" opacity="0.18">
-      <animateTransform attributeName="transform" type="translate" values="0,0;478,0;0,0"
-        keyTimes="0;0.35;1" dur="7s" begin="0s" repeatCount="indefinite" />
-    </polygon>
+  <g clip-path="url(#sc-s1)">
+    <rect x="-100.0" y="62.0" width="110" height="224" fill="url(#sg-s1)">
+      <animate attributeName="x" values="-100.0;298.0;298.0"
+        keyTimes="0;0.38;1" dur="7s" begin="0s" repeatCount="indefinite" />
+    </rect>
   </g>
+    <rect x="40.0" y="62.0" width="218" height="224" rx="14" fill="none" stroke="#ff5c8a" stroke-width="1.6" stroke-opacity="0.82" stroke-dasharray="42 884"><animate attributeName="stroke-dashoffset" values="926;0" dur="7s" begin="0s" repeatCount="indefinite" /></rect>
   </g><circle cx="62.0" cy="88.0" r="7.6" fill="#ff5c8a" opacity="0.25"><animate attributeName="r" values="3.8;9.9;3.8" dur="2.8s" begin="0s" repeatCount="indefinite" /><animate attributeName="opacity" values="0.45;0.06;0.45" dur="2.8s" begin="0s" repeatCount="indefinite" /></circle><circle cx="62.0" cy="88.0" r="3.8" fill="#ff5c8a" /><text x="74.0" y="92.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#ff5c8a" letter-spacing="0.08em">SECURITY &amp; RECON</text><line x1="58" y1="106" x2="240" y2="106" stroke="#1f293a" stroke-width="1" /><text x="60.0" y="134.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#e6edf3">Kali Linux</text><text x="60.0" y="158.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#e6edf3">Burp Suite</text><text x="60.0" y="182.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#e6edf3">Wireshark · PCAP</text><text x="60.0" y="206.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#e6edf3">Nmap · ffuf</text><text x="60.0" y="230.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#e6edf3">OWASP Top 10</text><text x="60.0" y="254.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#e6edf3">CyberChef · Binwalk</text>
   <g>
     <rect x="279.0" y="78.0" width="218" height="224" rx="14" fill="#03050a" opacity="0.65" />
@@ -104,13 +110,19 @@
     <line x1="288.0" y1="63.5" x2="478.0" y2="63.5" stroke="#ffffff" stroke-opacity="0.24" stroke-width="1" stroke-linecap="round" />
     <rect x="274.0" y="62.0" width="218" height="224" rx="14" fill="url(#glow-s2)" />
     
+  <linearGradient id="sg-s2" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
+    <stop offset="50%" stop-color="#ffffff" stop-opacity="0.13" />
+    <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+  </linearGradient>
   <clipPath id="sc-s2"><rect x="274.0" y="62.0" width="218" height="224" rx="14" /></clipPath>
-  <g clip-path="url(#sc-s2)" opacity="0.22">
-    <polygon points="184.0,62 244.0,62 164.0,286 104.0,286" fill="#ffffff" opacity="0.18">
-      <animateTransform attributeName="transform" type="translate" values="0,0;478,0;0,0"
-        keyTimes="0;0.35;1" dur="7s" begin="1.5s" repeatCount="indefinite" />
-    </polygon>
+  <g clip-path="url(#sc-s2)">
+    <rect x="134.0" y="62.0" width="110" height="224" fill="url(#sg-s2)">
+      <animate attributeName="x" values="134.0;532.0;532.0"
+        keyTimes="0;0.38;1" dur="7s" begin="1.5s" repeatCount="indefinite" />
+    </rect>
   </g>
+    <rect x="274.0" y="62.0" width="218" height="224" rx="14" fill="none" stroke="#a6e22e" stroke-width="1.6" stroke-opacity="0.82" stroke-dasharray="42 884"><animate attributeName="stroke-dashoffset" values="926;0" dur="7s" begin="1.5s" repeatCount="indefinite" /></rect>
   </g><circle cx="296.0" cy="88.0" r="7.6" fill="#a6e22e" opacity="0.25"><animate attributeName="r" values="3.8;9.9;3.8" dur="2.8s" begin="1.5s" repeatCount="indefinite" /><animate attributeName="opacity" values="0.45;0.06;0.45" dur="2.8s" begin="1.5s" repeatCount="indefinite" /></circle><circle cx="296.0" cy="88.0" r="3.8" fill="#a6e22e" /><text x="308.0" y="92.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#a6e22e" letter-spacing="0.08em">LANGUAGES</text><line x1="292" y1="106" x2="474" y2="106" stroke="#1f293a" stroke-width="1" /><text x="294.0" y="134.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#e6edf3">Python 3</text><text x="294.0" y="158.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#e6edf3">TypeScript</text><text x="294.0" y="182.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#e6edf3">JavaScript (ES6+)</text><text x="294.0" y="206.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#e6edf3">C / C++</text><text x="294.0" y="230.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#e6edf3">Bash / POSIX</text><text x="294.0" y="254.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#e6edf3">SQL · DuckDB</text>
   <g>
     <rect x="513.0" y="78.0" width="218" height="224" rx="14" fill="#03050a" opacity="0.65" />
@@ -119,13 +131,19 @@
     <line x1="522.0" y1="63.5" x2="712.0" y2="63.5" stroke="#ffffff" stroke-opacity="0.24" stroke-width="1" stroke-linecap="round" />
     <rect x="508.0" y="62.0" width="218" height="224" rx="14" fill="url(#glow-s3)" />
     
+  <linearGradient id="sg-s3" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
+    <stop offset="50%" stop-color="#ffffff" stop-opacity="0.13" />
+    <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+  </linearGradient>
   <clipPath id="sc-s3"><rect x="508.0" y="62.0" width="218" height="224" rx="14" /></clipPath>
-  <g clip-path="url(#sc-s3)" opacity="0.22">
-    <polygon points="418.0,62 478.0,62 398.0,286 338.0,286" fill="#ffffff" opacity="0.18">
-      <animateTransform attributeName="transform" type="translate" values="0,0;478,0;0,0"
-        keyTimes="0;0.35;1" dur="7s" begin="3.0s" repeatCount="indefinite" />
-    </polygon>
+  <g clip-path="url(#sc-s3)">
+    <rect x="368.0" y="62.0" width="110" height="224" fill="url(#sg-s3)">
+      <animate attributeName="x" values="368.0;766.0;766.0"
+        keyTimes="0;0.38;1" dur="7s" begin="3.0s" repeatCount="indefinite" />
+    </rect>
   </g>
+    <rect x="508.0" y="62.0" width="218" height="224" rx="14" fill="none" stroke="#58d5f5" stroke-width="1.6" stroke-opacity="0.82" stroke-dasharray="42 884"><animate attributeName="stroke-dashoffset" values="926;0" dur="7s" begin="3.0s" repeatCount="indefinite" /></rect>
   </g><circle cx="530.0" cy="88.0" r="7.6" fill="#58d5f5" opacity="0.25"><animate attributeName="r" values="3.8;9.9;3.8" dur="2.8s" begin="3.0s" repeatCount="indefinite" /><animate attributeName="opacity" values="0.45;0.06;0.45" dur="2.8s" begin="3.0s" repeatCount="indefinite" /></circle><circle cx="530.0" cy="88.0" r="3.8" fill="#58d5f5" /><text x="542.0" y="92.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#58d5f5" letter-spacing="0.08em">WEB · DATA · AI</text><line x1="526" y1="106" x2="708" y2="106" stroke="#1f293a" stroke-width="1" /><text x="528.0" y="134.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#e6edf3">React 18 · Next.js</text><text x="528.0" y="158.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#e6edf3">Vite · Tailwind CSS</text><text x="528.0" y="182.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#e6edf3">FastAPI · Flask</text><text x="528.0" y="206.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#e6edf3">Neon Postgres</text><text x="528.0" y="230.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#e6edf3">4D WebGL</text><text x="528.0" y="254.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#e6edf3">Ollama · Groq API</text>
   <g>
     <rect x="747.0" y="78.0" width="218" height="224" rx="14" fill="#03050a" opacity="0.65" />
@@ -134,13 +152,19 @@
     <line x1="756.0" y1="63.5" x2="946.0" y2="63.5" stroke="#ffffff" stroke-opacity="0.24" stroke-width="1" stroke-linecap="round" />
     <rect x="742.0" y="62.0" width="218" height="224" rx="14" fill="url(#glow-s4)" />
     
+  <linearGradient id="sg-s4" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
+    <stop offset="50%" stop-color="#ffffff" stop-opacity="0.13" />
+    <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+  </linearGradient>
   <clipPath id="sc-s4"><rect x="742.0" y="62.0" width="218" height="224" rx="14" /></clipPath>
-  <g clip-path="url(#sc-s4)" opacity="0.22">
-    <polygon points="652.0,62 712.0,62 632.0,286 572.0,286" fill="#ffffff" opacity="0.18">
-      <animateTransform attributeName="transform" type="translate" values="0,0;478,0;0,0"
-        keyTimes="0;0.35;1" dur="7s" begin="4.5s" repeatCount="indefinite" />
-    </polygon>
+  <g clip-path="url(#sc-s4)">
+    <rect x="602.0" y="62.0" width="110" height="224" fill="url(#sg-s4)">
+      <animate attributeName="x" values="602.0;1000.0;1000.0"
+        keyTimes="0;0.38;1" dur="7s" begin="4.5s" repeatCount="indefinite" />
+    </rect>
   </g>
+    <rect x="742.0" y="62.0" width="218" height="224" rx="14" fill="none" stroke="#f2c94c" stroke-width="1.6" stroke-opacity="0.82" stroke-dasharray="42 884"><animate attributeName="stroke-dashoffset" values="926;0" dur="7s" begin="4.5s" repeatCount="indefinite" /></rect>
   </g><circle cx="764.0" cy="88.0" r="7.6" fill="#f2c94c" opacity="0.25"><animate attributeName="r" values="3.8;9.9;3.8" dur="2.8s" begin="4.5s" repeatCount="indefinite" /><animate attributeName="opacity" values="0.45;0.06;0.45" dur="2.8s" begin="4.5s" repeatCount="indefinite" /></circle><circle cx="764.0" cy="88.0" r="3.8" fill="#f2c94c" /><text x="776.0" y="92.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#f2c94c" letter-spacing="0.08em">SYSTEMS &amp; LABS</text><line x1="760" y1="106" x2="942" y2="106" stroke="#1f293a" stroke-width="1" /><text x="762.0" y="134.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#e6edf3">Linux (Debian/Arch)</text><text x="762.0" y="158.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#e6edf3">Git · GitHub Actions</text><text x="762.0" y="182.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#e6edf3">Vercel</text><text x="762.0" y="206.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#e6edf3">Postman</text><text x="762.0" y="230.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#e6edf3">VS Code</text><text x="762.0" y="254.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#e6edf3">Local-First AI</text>
   </g>
   <rect x="0.75" y="0.75" width="998.5" height="324.5" rx="18" fill="none" stroke="#243044" stroke-width="1.4" />

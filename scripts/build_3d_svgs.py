@@ -70,14 +70,19 @@ def iso_cube(
 
 
 def sheen_sweep(x: float, y: float, w: float, h: float, rx: float, gid: str, dur: str = "6.5s", begin: str = "0s") -> str:
-    """Subtle living glass highlight sweep clipped to card bounds."""
+    """Living glass light sheen sweep + electric border pulse clipped to card bounds."""
     return f"""
+  <linearGradient id="sg-{gid}" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
+    <stop offset="50%" stop-color="#ffffff" stop-opacity="0.13" />
+    <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+  </linearGradient>
   <clipPath id="sc-{gid}"><rect x="{x:.1f}" y="{y:.1f}" width="{w}" height="{h}" rx="{rx}" /></clipPath>
-  <g clip-path="url(#sc-{gid})" opacity="0.22">
-    <polygon points="{x - 90:.1f},{y} {x - 30:.1f},{y} {x - 110:.1f},{y + h} {x - 170:.1f},{y + h}" fill="#ffffff" opacity="0.18">
-      <animateTransform attributeName="transform" type="translate" values="0,0;{w + 260:.0f},0;0,0"
-        keyTimes="0;0.35;1" dur="{dur}" begin="{begin}" repeatCount="indefinite" />
-    </polygon>
+  <g clip-path="url(#sc-{gid})">
+    <rect x="{x - 140:.1f}" y="{y:.1f}" width="110" height="{h}" fill="url(#sg-{gid})">
+      <animate attributeName="x" values="{x - 140:.1f};{x + w + 40:.1f};{x + w + 40:.1f}"
+        keyTimes="0;0.38;1" dur="{dur}" begin="{begin}" repeatCount="indefinite" />
+    </rect>
   </g>"""
 
 
@@ -86,6 +91,13 @@ def extruded_panel(
     accent: str, gid: str, rx: float = 16, sheen_dur: str = "", sheen_begin: str = "0s"
 ) -> str:
     sheen = sheen_sweep(x, y, w, h, rx, gid, sheen_dur, sheen_begin) if sheen_dur else ""
+    perim = 2 * (w + h)
+    tracer = (
+        f'<rect x="{x:.1f}" y="{y:.1f}" width="{w}" height="{h}" rx="{rx}" fill="none" stroke="{accent}" '
+        f'stroke-width="1.6" stroke-opacity="0.82" stroke-dasharray="42 {perim:.0f}">'
+        f'<animate attributeName="stroke-dashoffset" values="{perim + 42:.0f};0" dur="{sheen_dur}" begin="{sheen_begin}" repeatCount="indefinite" />'
+        f'</rect>'
+    ) if sheen_dur else ""
     return f"""
   <g>
     <rect x="{x + depth * 0.5:.1f}" y="{y + depth + 6:.1f}" width="{w}" height="{h}" rx="{rx}" fill="#03050a" opacity="0.65" />
@@ -94,6 +106,7 @@ def extruded_panel(
     <line x1="{x + rx:.1f}" y1="{y + 1.5:.1f}" x2="{x + w - rx:.1f}" y2="{y + 1.5:.1f}" stroke="#ffffff" stroke-opacity="0.24" stroke-width="1" stroke-linecap="round" />
     <rect x="{x:.1f}" y="{y:.1f}" width="{w}" height="{h}" rx="{rx}" fill="url(#glow-{gid})" />
     {sheen}
+    {tracer}
   </g>"""
 
 
@@ -202,12 +215,12 @@ def build_hero(img_data: str) -> str:
         + iso_cube(526, 336, 11, "#2a4a24", "#152b13", "#0e1c0c", "#a6e22e", 0.8, "3.8s", 5.0)
     )
     stars = [
-        (88, 46, 1.2, "#e6edf3", "3.1s"),
-        (242, 30, 1.1, "#58d5f5", "2.4s"),
-        (430, 58, 1.4, "#bc8cff", "3.8s"),
-        (670, 34, 1.1, "#e6edf3", "2.9s"),
-        (812, 44, 1.3, "#a6e22e", "3.4s"),
-        (964, 184, 1.2, "#58d5f5", "2.7s"),
+        (88, 46, 1.4, "#e6edf3", "3.1s"),
+        (242, 30, 1.3, "#58d5f5", "2.4s"),
+        (430, 58, 1.5, "#bc8cff", "3.8s"),
+        (670, 34, 1.3, "#e6edf3", "2.9s"),
+        (812, 44, 1.4, "#a6e22e", "3.4s"),
+        (964, 184, 1.4, "#58d5f5", "2.7s"),
     ]
     star_svg = "".join(
         f'<circle cx="{x}" cy="{y}" r="{r}" fill="{col}">'
@@ -215,6 +228,18 @@ def build_hero(img_data: str) -> str:
         f'</circle>'
         for x, y, r, col, dur in stars
     )
+    # Floating bokeh sparks gently rising in depth
+    sparks = "".join(
+        f'<circle cx="{sx}" cy="{sy}" r="{sr}" fill="{col}">'
+        f'<animate attributeName="cy" values="{sy};{sy - 55};{sy}" dur="{sd}" repeatCount="indefinite" />'
+        f'<animate attributeName="opacity" values="0.05;0.75;0.05" dur="{sd}" repeatCount="indefinite" /></circle>'
+        for sx, sy, sr, col, sd in [
+            (118, 340, 1.6, "#58d5f5", "6.2s"), (310, 365, 1.8, "#a6e22e", "7.4s"),
+            (476, 310, 1.5, "#bc8cff", "5.8s"), (545, 368, 2.0, "#f2c94c", "6.8s"),
+            (724, 376, 1.6, "#ff5c8a", "5.4s"), (940, 344, 1.8, "#58d5f5", "6.6s"),
+        ]
+    )
+    star_svg += sparks
     return f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="Rithish S P — 3D Portfolio Hero">
   <defs>
     <clipPath id="stageClip"><rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="18" /></clipPath>
@@ -326,6 +351,10 @@ def build_hero(img_data: str) -> str:
       <g clip-path="url(#portalClip)">
         <image xlink:href="{img_data}" x="-180" y="-8" width="540" height="270" preserveAspectRatio="xMaxYMid slice" />
         <rect width="322" height="252" fill="url(#portalShade)" />
+        <line x1="0" y1="0" x2="322" y2="0" stroke="#58d5f5" stroke-opacity="0.45" stroke-width="1.5">
+          <animate attributeName="y1" values="-10;260;-10" dur="6.5s" repeatCount="indefinite" />
+          <animate attributeName="y2" values="-10;260;-10" dur="6.5s" repeatCount="indefinite" />
+        </line>
         <line x1="0" y1="1.5" x2="322" y2="1.5" stroke="#ffffff" stroke-opacity="0.45" stroke-width="2" />
         {txt(18, 224, "@Ritzz-09", font_family=MONO, font_size="12", font_weight="700", fill="#ffffff")}
         {txt(18, 240, "sec-node · india · online", font_family=MONO, font_size="10", fill="#a6e22e")}

@@ -59,13 +59,19 @@
     <line x1="54.0" y1="53.5" x2="676.0" y2="53.5" stroke="#ffffff" stroke-opacity="0.24" stroke-width="1" stroke-linecap="round" />
     <rect x="40.0" y="52.0" width="650" height="290" rx="14" fill="url(#glow-dos)" />
     
+  <linearGradient id="sg-dos" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
+    <stop offset="50%" stop-color="#ffffff" stop-opacity="0.13" />
+    <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+  </linearGradient>
   <clipPath id="sc-dos"><rect x="40.0" y="52.0" width="650" height="290" rx="14" /></clipPath>
-  <g clip-path="url(#sc-dos)" opacity="0.22">
-    <polygon points="-50.0,52 10.0,52 -70.0,342 -130.0,342" fill="#ffffff" opacity="0.18">
-      <animateTransform attributeName="transform" type="translate" values="0,0;910,0;0,0"
-        keyTimes="0;0.35;1" dur="7.5s" begin="0s" repeatCount="indefinite" />
-    </polygon>
+  <g clip-path="url(#sc-dos)">
+    <rect x="-100.0" y="52.0" width="110" height="290" fill="url(#sg-dos)">
+      <animate attributeName="x" values="-100.0;730.0;730.0"
+        keyTimes="0;0.38;1" dur="7.5s" begin="0s" repeatCount="indefinite" />
+    </rect>
   </g>
+    <rect x="40.0" y="52.0" width="650" height="290" rx="14" fill="none" stroke="#a6e22e" stroke-width="1.6" stroke-opacity="0.82" stroke-dasharray="42 1880"><animate attributeName="stroke-dashoffset" values="1922;0" dur="7.5s" begin="0s" repeatCount="indefinite" /></rect>
   </g>
     <line x1="41" y1="88" x2="689" y2="88" stroke="#1f293a" stroke-width="1" />
     <circle cx="62" cy="70" r="4.5" fill="#ff5c8a" />
@@ -96,13 +102,19 @@
     <line x1="724.0" y1="53.5" x2="946.0" y2="53.5" stroke="#ffffff" stroke-opacity="0.24" stroke-width="1" stroke-linecap="round" />
     <rect x="710.0" y="52.0" width="250" height="290" rx="14" fill="url(#glow-hud)" />
     
+  <linearGradient id="sg-hud" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
+    <stop offset="50%" stop-color="#ffffff" stop-opacity="0.13" />
+    <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+  </linearGradient>
   <clipPath id="sc-hud"><rect x="710.0" y="52.0" width="250" height="290" rx="14" /></clipPath>
-  <g clip-path="url(#sc-hud)" opacity="0.22">
-    <polygon points="620.0,52 680.0,52 600.0,342 540.0,342" fill="#ffffff" opacity="0.18">
-      <animateTransform attributeName="transform" type="translate" values="0,0;510,0;0,0"
-        keyTimes="0;0.35;1" dur="7.5s" begin="2.5s" repeatCount="indefinite" />
-    </polygon>
+  <g clip-path="url(#sc-hud)">
+    <rect x="570.0" y="52.0" width="110" height="290" fill="url(#sg-hud)">
+      <animate attributeName="x" values="570.0;1000.0;1000.0"
+        keyTimes="0;0.38;1" dur="7.5s" begin="2.5s" repeatCount="indefinite" />
+    </rect>
   </g>
+    <rect x="710.0" y="52.0" width="250" height="290" rx="14" fill="none" stroke="#58d5f5" stroke-width="1.6" stroke-opacity="0.82" stroke-dasharray="42 1080"><animate attributeName="stroke-dashoffset" values="1122;0" dur="7.5s" begin="2.5s" repeatCount="indefinite" /></rect>
   </g>
     <circle cx="732.0" cy="76.0" r="7.6" fill="#58d5f5" opacity="0.25"><animate attributeName="r" values="3.8;9.9;3.8" dur="2.2s" begin="0s" repeatCount="indefinite" /><animate attributeName="opacity" values="0.45;0.06;0.45" dur="2.2s" begin="0s" repeatCount="indefinite" /></circle><circle cx="732.0" cy="76.0" r="3.8" fill="#58d5f5" />
     <text x="744.0" y="80.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#58d5f5" letter-spacing="0.08em">NODE TELEMETRY</text>

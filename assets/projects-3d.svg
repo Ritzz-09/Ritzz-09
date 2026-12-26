@@ -89,13 +89,19 @@
     <line x1="55.0" y1="63.5" x2="471.0" y2="63.5" stroke="#ffffff" stroke-opacity="0.24" stroke-width="1" stroke-linecap="round" />
     <rect x="40.0" y="62.0" width="446" height="162" rx="15" fill="url(#glow-c1)" />
     
+  <linearGradient id="sg-c1" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
+    <stop offset="50%" stop-color="#ffffff" stop-opacity="0.13" />
+    <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+  </linearGradient>
   <clipPath id="sc-c1"><rect x="40.0" y="62.0" width="446" height="162" rx="15" /></clipPath>
-  <g clip-path="url(#sc-c1)" opacity="0.22">
-    <polygon points="-50.0,62 10.0,62 -70.0,224 -130.0,224" fill="#ffffff" opacity="0.18">
-      <animateTransform attributeName="transform" type="translate" values="0,0;706,0;0,0"
-        keyTimes="0;0.35;1" dur="6.5s" begin="0s" repeatCount="indefinite" />
-    </polygon>
+  <g clip-path="url(#sc-c1)">
+    <rect x="-100.0" y="62.0" width="110" height="162" fill="url(#sg-c1)">
+      <animate attributeName="x" values="-100.0;526.0;526.0"
+        keyTimes="0;0.38;1" dur="6.5s" begin="0s" repeatCount="indefinite" />
+    </rect>
   </g>
+    <rect x="40.0" y="62.0" width="446" height="162" rx="15" fill="none" stroke="#a6e22e" stroke-width="1.6" stroke-opacity="0.82" stroke-dasharray="42 1216"><animate attributeName="stroke-dashoffset" values="1258;0" dur="6.5s" begin="0s" repeatCount="indefinite" /></rect>
   </g><g><line x1="416" y1="146" x2="424" y2="134" stroke="#a6e22e" stroke-width="1.2" opacity="0.6" /><line x1="424" y1="134" x2="434" y2="122" stroke="#a6e22e" stroke-width="1.2" opacity="0.6" /><line x1="434" y1="122" x2="456" y2="132" stroke="#a6e22e" stroke-width="1.2" opacity="0.6" /><line x1="456" y1="132" x2="442" y2="154" stroke="#a6e22e" stroke-width="1.2" opacity="0.6" /><line x1="442" y1="154" x2="416" y2="146" stroke="#a6e22e" stroke-width="1.2" opacity="0.6" /><line x1="424" y1="134" x2="442" y2="154" stroke="#a6e22e" stroke-width="1.2" opacity="0.6" /><circle r="3" fill="#ffffff"><animate attributeName="cx" values="416;424;434;456;442;416" dur="4s" repeatCount="indefinite" /><animate attributeName="cy" values="146;134;122;132;154;146" dur="4s" repeatCount="indefinite" /></circle><circle cx="416" cy="146" r="4" fill="#132218" stroke="#a6e22e" stroke-width="1.5" /><circle cx="434" cy="122" r="4" fill="#132218" stroke="#a6e22e" stroke-width="1.5" /><circle cx="456" cy="132" r="4" fill="#132218" stroke="#a6e22e" stroke-width="1.5" /><circle cx="442" cy="154" r="4" fill="#132218" stroke="#a6e22e" stroke-width="1.5" /><circle cx="424" cy="134" r="4" fill="#132218" stroke="#a6e22e" stroke-width="1.5" /></g><text x="64.0" y="98.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#a6e22e">01</text><text x="88.0" y="100.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="21" font-weight="800" fill="#f1f5f9" letter-spacing="-0.02em">ECHO</text><rect x="353.0" y="80" width="113.0" height="22" rx="11" fill="#0b1019" stroke="#a6e22e" stroke-opacity="0.6" stroke-width="1" /><text x="409.5" y="94.5" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#a6e22e" text-anchor="middle" letter-spacing="0.06em">LIVE · VERCEL</text><text x="64.0" y="134.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="13" fill="#9aa7bd">Evidence continuity graph for cybercrime</text><text x="64.0" y="154.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="13" fill="#9aa7bd">reconstruction &amp; integrity verification.</text><line x1="64" y1="180" x2="462" y2="180" stroke="#1f293a" stroke-width="1" /><text x="64.0" y="202.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#a6e22e">Python · Neon Postgres · Graphs</text><text x="462.0" y="202.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#7d8ba3" text-anchor="end">OPEN ↗</text>
   <g>
     <rect x="518.0" y="76.0" width="446" height="162" rx="15" fill="#03050a" opacity="0.65" />
@@ -104,13 +110,19 @@
     <line x1="529.0" y1="63.5" x2="945.0" y2="63.5" stroke="#ffffff" stroke-opacity="0.24" stroke-width="1" stroke-linecap="round" />
     <rect x="514.0" y="62.0" width="446" height="162" rx="15" fill="url(#glow-c2)" />
     
+  <linearGradient id="sg-c2" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
+    <stop offset="50%" stop-color="#ffffff" stop-opacity="0.13" />
+    <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+  </linearGradient>
   <clipPath id="sc-c2"><rect x="514.0" y="62.0" width="446" height="162" rx="15" /></clipPath>
-  <g clip-path="url(#sc-c2)" opacity="0.22">
-    <polygon points="424.0,62 484.0,62 404.0,224 344.0,224" fill="#ffffff" opacity="0.18">
-      <animateTransform attributeName="transform" type="translate" values="0,0;706,0;0,0"
-        keyTimes="0;0.35;1" dur="6.5s" begin="1.5s" repeatCount="indefinite" />
-    </polygon>
+  <g clip-path="url(#sc-c2)">
+    <rect x="374.0" y="62.0" width="110" height="162" fill="url(#sg-c2)">
+      <animate attributeName="x" values="374.0;1000.0;1000.0"
+        keyTimes="0;0.38;1" dur="6.5s" begin="1.5s" repeatCount="indefinite" />
+    </rect>
   </g>
+    <rect x="514.0" y="62.0" width="446" height="162" rx="15" fill="none" stroke="#58d5f5" stroke-width="1.6" stroke-opacity="0.82" stroke-dasharray="42 1216"><animate attributeName="stroke-dashoffset" values="1258;0" dur="6.5s" begin="1.5s" repeatCount="indefinite" /></rect>
   </g><g><g opacity="0.9"><animateTransform attributeName="transform" type="translate" values="0,0;0,-4.0;0,0" dur="4s" repeatCount="indefinite" /><polygon points="896.7,127.5 908.0,134.0 908.0,147.0 896.7,140.5" fill="#0e2934" stroke="#58d5f5" stroke-width="0.8" stroke-opacity="0.55" /><polygon points="919.3,127.5 908.0,134.0 908.0,147.0 919.3,140.5" fill="#091b23" stroke="#58d5f5" stroke-width="0.8" stroke-opacity="0.55" /><polygon points="908.0,121.0 919.3,127.5 908.0,134.0 896.7,127.5" fill="#1b4353" stroke="#58d5f5" stroke-width="1" stroke-opacity="0.85" /></g><g opacity="0.78"><animateTransform attributeName="transform" type="translate" values="0,0;0,-3.5;0,0" dur="4.8s" repeatCount="indefinite" /><polygon points="915.3,143.0 924.0,148.0 924.0,158.0 915.3,153.0" fill="#10212d" stroke="#58d5f5" stroke-width="0.8" stroke-opacity="0.55" /><polygon points="932.7,143.0 924.0,148.0 924.0,158.0 932.7,153.0" fill="#0b1620" stroke="#58d5f5" stroke-width="0.8" stroke-opacity="0.55" /><polygon points="924.0,138.0 932.7,143.0 924.0,148.0 915.3,143.0" fill="#1c384a" stroke="#58d5f5" stroke-width="1" stroke-opacity="0.85" /></g><g><animateTransform attributeName="transform" type="translate" values="0,0;4,-3;0,0" dur="3.5s" repeatCount="indefinite" /><circle cx="896" cy="144" r="11" fill="none" stroke="#a6e22e" stroke-width="1.8" /><line x1="904" y1="152" x2="911" y2="159" stroke="#a6e22e" stroke-width="2" stroke-linecap="round" /></g></g><text x="538.0" y="98.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#58d5f5">02</text><text x="562.0" y="100.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="21" font-weight="800" fill="#f1f5f9" letter-spacing="-0.02em">Findra</text><rect x="862.0" y="80" width="78.0" height="22" rx="11" fill="#0b1019" stroke="#58d5f5" stroke-opacity="0.6" stroke-width="1" /><text x="901.0" y="94.5" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#58d5f5" text-anchor="middle" letter-spacing="0.06em">LOCAL AI</text><text x="538.0" y="134.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="13" fill="#9aa7bd">Search messy folders by meaning, quotes,</text><text x="538.0" y="154.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="13" fill="#9aa7bd">or OCR text — locally in English &amp; Tamil.</text><line x1="538" y1="180" x2="936" y2="180" stroke="#1f293a" stroke-width="1" /><text x="538.0" y="202.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#58d5f5">Python · Embeddings · OCR</text><text x="936.0" y="202.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#7d8ba3" text-anchor="end">OPEN ↗</text>
   <g>
     <rect x="44.0" y="268.0" width="446" height="162" rx="15" fill="#03050a" opacity="0.65" />
@@ -119,13 +131,19 @@
     <line x1="55.0" y1="255.5" x2="471.0" y2="255.5" stroke="#ffffff" stroke-opacity="0.24" stroke-width="1" stroke-linecap="round" />
     <rect x="40.0" y="254.0" width="446" height="162" rx="15" fill="url(#glow-c3)" />
     
+  <linearGradient id="sg-c3" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
+    <stop offset="50%" stop-color="#ffffff" stop-opacity="0.13" />
+    <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+  </linearGradient>
   <clipPath id="sc-c3"><rect x="40.0" y="254.0" width="446" height="162" rx="15" /></clipPath>
-  <g clip-path="url(#sc-c3)" opacity="0.22">
-    <polygon points="-50.0,254 10.0,254 -70.0,416 -130.0,416" fill="#ffffff" opacity="0.18">
-      <animateTransform attributeName="transform" type="translate" values="0,0;706,0;0,0"
-        keyTimes="0;0.35;1" dur="6.5s" begin="3.0s" repeatCount="indefinite" />
-    </polygon>
+  <g clip-path="url(#sc-c3)">
+    <rect x="-100.0" y="254.0" width="110" height="162" fill="url(#sg-c3)">
+      <animate attributeName="x" values="-100.0;526.0;526.0"
+        keyTimes="0;0.38;1" dur="6.5s" begin="3.0s" repeatCount="indefinite" />
+    </rect>
   </g>
+    <rect x="40.0" y="254.0" width="446" height="162" rx="15" fill="none" stroke="#ff5c8a" stroke-width="1.6" stroke-opacity="0.82" stroke-dasharray="42 1216"><animate attributeName="stroke-dashoffset" values="1258;0" dur="6.5s" begin="3.0s" repeatCount="indefinite" /></rect>
   </g><g><circle cx="434" cy="330" r="22" fill="#1b1429" stroke="#ff5c8a" stroke-width="1.5" opacity="0.9" /><ellipse cx="434" cy="330" rx="22" ry="8" fill="none" stroke="#ff5c8a" stroke-width="1" opacity="0.7" /><ellipse cx="434" cy="330" rx="10" ry="22" fill="none" stroke="#bc8cff" stroke-width="1" opacity="0.75"><animate attributeName="rx" values="2;21;2" dur="5s" repeatCount="indefinite" /></ellipse><circle cx="442.0" cy="322.0" r="5.6" fill="#58d5f5" opacity="0.25"><animate attributeName="r" values="2.8;7.3;2.8" dur="2.1s" begin="0s" repeatCount="indefinite" /><animate attributeName="opacity" values="0.45;0.06;0.45" dur="2.1s" begin="0s" repeatCount="indefinite" /></circle><circle cx="442.0" cy="322.0" r="2.8" fill="#58d5f5" /><circle cx="424.0" cy="335.0" r="4.8" fill="#a6e22e" opacity="0.25"><animate attributeName="r" values="2.4;6.2;2.4" dur="2.7s" begin="0.8s" repeatCount="indefinite" /><animate attributeName="opacity" values="0.45;0.06;0.45" dur="2.7s" begin="0.8s" repeatCount="indefinite" /></circle><circle cx="424.0" cy="335.0" r="2.4" fill="#a6e22e" /></g><text x="64.0" y="290.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#ff5c8a">03</text><text x="88.0" y="292.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="21" font-weight="800" fill="#f1f5f9" letter-spacing="-0.02em">FloatChat</text><rect x="388.0" y="272" width="78.0" height="22" rx="11" fill="#0b1019" stroke="#ff5c8a" stroke-opacity="0.6" stroke-width="1" /><text x="427.0" y="286.5" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#ff5c8a" text-anchor="middle" letter-spacing="0.06em">4D WEBGL</text><text x="64.0" y="326.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="13" fill="#9aa7bd">Conversational ARGO ocean intelligence</text><text x="64.0" y="346.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="13" fill="#9aa7bd">with sub-10ms DuckDB analytics.</text><line x1="64" y1="372" x2="462" y2="372" stroke="#1f293a" stroke-width="1" /><text x="64.0" y="394.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#ff5c8a">TypeScript · React · FastAPI · DuckDB</text><text x="462.0" y="394.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#7d8ba3" text-anchor="end">OPEN ↗</text>
   <g>
     <rect x="518.0" y="268.0" width="446" height="162" rx="15" fill="#03050a" opacity="0.65" />
@@ -134,13 +152,19 @@
     <line x1="529.0" y1="255.5" x2="945.0" y2="255.5" stroke="#ffffff" stroke-opacity="0.24" stroke-width="1" stroke-linecap="round" />
     <rect x="514.0" y="254.0" width="446" height="162" rx="15" fill="url(#glow-c4)" />
     
+  <linearGradient id="sg-c4" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
+    <stop offset="50%" stop-color="#ffffff" stop-opacity="0.13" />
+    <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+  </linearGradient>
   <clipPath id="sc-c4"><rect x="514.0" y="254.0" width="446" height="162" rx="15" /></clipPath>
-  <g clip-path="url(#sc-c4)" opacity="0.22">
-    <polygon points="424.0,254 484.0,254 404.0,416 344.0,416" fill="#ffffff" opacity="0.18">
-      <animateTransform attributeName="transform" type="translate" values="0,0;706,0;0,0"
-        keyTimes="0;0.35;1" dur="6.5s" begin="4.5s" repeatCount="indefinite" />
-    </polygon>
+  <g clip-path="url(#sc-c4)">
+    <rect x="374.0" y="254.0" width="110" height="162" fill="url(#sg-c4)">
+      <animate attributeName="x" values="374.0;1000.0;1000.0"
+        keyTimes="0;0.38;1" dur="6.5s" begin="4.5s" repeatCount="indefinite" />
+    </rect>
   </g>
+    <rect x="514.0" y="254.0" width="446" height="162" rx="15" fill="none" stroke="#f5a623" stroke-width="1.6" stroke-opacity="0.82" stroke-dasharray="42 1216"><animate attributeName="stroke-dashoffset" values="1258;0" dur="6.5s" begin="4.5s" repeatCount="indefinite" /></rect>
   </g><g><ellipse cx="908" cy="336" rx="25" ry="12" fill="none" stroke="#f5a623" stroke-width="1.1"><animate attributeName="rx" values="8;26;8" dur="3s" repeatCount="indefinite" /><animate attributeName="ry" values="4;13;4" dur="3s" repeatCount="indefinite" /><animate attributeName="opacity" values="0.9;0.1;0.9" dur="3s" repeatCount="indefinite" /></ellipse><ellipse cx="908" cy="332" rx="16" ry="8" fill="none" stroke="#f5a623" stroke-width="1.2" opacity="0.7" /><ellipse cx="908" cy="328" rx="7" ry="4" fill="#f5a623" fill-opacity="0.25" stroke="#f5a623" stroke-width="1.3" /><line x1="908" y1="312" x2="908" y2="348" stroke="#f5a623" stroke-width="0.9" opacity="0.4" /><circle cx="920.0" cy="324.0" r="5.6" fill="#a6e22e" opacity="0.25"><animate attributeName="r" values="2.8;7.3;2.8" dur="1.8s" begin="0s" repeatCount="indefinite" /><animate attributeName="opacity" values="0.45;0.06;0.45" dur="1.8s" begin="0s" repeatCount="indefinite" /></circle><circle cx="920.0" cy="324.0" r="2.8" fill="#a6e22e" /></g><text x="538.0" y="290.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#f5a623">04</text><text x="562.0" y="292.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="21" font-weight="800" fill="#f1f5f9" letter-spacing="-0.02em">Slythexa</text><rect x="862.0" y="272" width="78.0" height="22" rx="11" fill="#0b1019" stroke="#f5a623" stroke-opacity="0.6" stroke-width="1" /><text x="901.0" y="286.5" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#f5a623" text-anchor="middle" letter-spacing="0.06em">SECURITY</text><text x="538.0" y="326.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="13" fill="#9aa7bd">Modular Python network recon with port</text><text x="538.0" y="346.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="13" fill="#9aa7bd">scanning, banners &amp; JSON reporting.</text><line x1="538" y1="372" x2="936" y2="372" stroke="#1f293a" stroke-width="1" /><text x="538.0" y="394.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#f5a623">Python · Sockets · Threading</text><text x="936.0" y="394.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#7d8ba3" text-anchor="end">OPEN ↗</text>
   </g>
   <rect x="0.75" y="0.75" width="998.5" height="444.5" rx="18" fill="none" stroke="#243044" stroke-width="1.4" />

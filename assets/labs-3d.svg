@@ -157,6 +157,7 @@
     <line x1="53.0" y1="67.5" x2="245.0" y2="67.5" stroke="#ffffff" stroke-opacity="0.24" stroke-width="1" stroke-linecap="round" />
     <rect x="40.0" y="66.0" width="218" height="106" rx="13" fill="url(#glow-l1)" />
     
+    
   </g><circle cx="58.0" cy="90.0" r="6.4" fill="#f2c94c" opacity="0.25"><animate attributeName="r" values="3.2;8.3;3.2" dur="3.2s" begin="0.00s" repeatCount="indefinite" /><animate attributeName="opacity" values="0.45;0.06;0.45" dur="3.2s" begin="0.00s" repeatCount="indefinite" /></circle><circle cx="58.0" cy="90.0" r="3.2" fill="#f2c94c" /><text x="68.0" y="93.5" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#f2c94c" letter-spacing="0.08em">CTF</text><text x="56.0" y="124.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#f1f5f9">ctf-writeups</text><text x="56.0" y="146.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.2" fill="#8b97ac">Shaastra CTF · NU11 H0R1Z0N</text>
   <g>
     <rect x="277.5" y="79.0" width="218" height="106" rx="13" fill="#03050a" opacity="0.65" />
@@ -164,6 +165,7 @@
     <rect x="274.0" y="66.0" width="218" height="106" rx="13" fill="url(#face-l2)" stroke="url(#rim-l2)" stroke-width="1.4" />
     <line x1="287.0" y1="67.5" x2="479.0" y2="67.5" stroke="#ffffff" stroke-opacity="0.24" stroke-width="1" stroke-linecap="round" />
     <rect x="274.0" y="66.0" width="218" height="106" rx="13" fill="url(#glow-l2)" />
+    
     
   </g><circle cx="292.0" cy="90.0" r="6.4" fill="#58d5f5" opacity="0.25"><animate attributeName="r" values="3.2;8.3;3.2" dur="3.2s" begin="0.45s" repeatCount="indefinite" /><animate attributeName="opacity" values="0.45;0.06;0.45" dur="3.2s" begin="0.45s" repeatCount="indefinite" /></circle><circle cx="292.0" cy="90.0" r="3.2" fill="#58d5f5" /><text x="302.0" y="93.5" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#58d5f5" letter-spacing="0.08em">TRAFFIC</text><text x="290.0" y="124.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#f1f5f9">Packet-sniffer</text><text x="290.0" y="146.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.2" fill="#8b97ac">Raw frames &amp; IP protocol parser</text>
   <g>
@@ -173,6 +175,7 @@
     <line x1="521.0" y1="67.5" x2="713.0" y2="67.5" stroke="#ffffff" stroke-opacity="0.24" stroke-width="1" stroke-linecap="round" />
     <rect x="508.0" y="66.0" width="218" height="106" rx="13" fill="url(#glow-l3)" />
     
+    
   </g><circle cx="526.0" cy="90.0" r="6.4" fill="#a6e22e" opacity="0.25"><animate attributeName="r" values="3.2;8.3;3.2" dur="3.2s" begin="0.90s" repeatCount="indefinite" /><animate attributeName="opacity" values="0.45;0.06;0.45" dur="3.2s" begin="0.90s" repeatCount="indefinite" /></circle><circle cx="526.0" cy="90.0" r="3.2" fill="#a6e22e" /><text x="536.0" y="93.5" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#a6e22e" letter-spacing="0.08em">RECON</text><text x="524.0" y="124.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#f1f5f9">Port-scanner</text><text x="524.0" y="146.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.2" fill="#8b97ac">Mini-Nmap TCP flag discovery</text>
   <g>
     <rect x="745.5" y="79.0" width="218" height="106" rx="13" fill="#03050a" opacity="0.65" />
@@ -180,6 +183,7 @@
     <rect x="742.0" y="66.0" width="218" height="106" rx="13" fill="url(#face-l4)" stroke="url(#rim-l4)" stroke-width="1.4" />
     <line x1="755.0" y1="67.5" x2="947.0" y2="67.5" stroke="#ffffff" stroke-opacity="0.24" stroke-width="1" stroke-linecap="round" />
     <rect x="742.0" y="66.0" width="218" height="106" rx="13" fill="url(#glow-l4)" />
+    
     
   </g><circle cx="760.0" cy="90.0" r="6.4" fill="#f5a623" opacity="0.25"><animate attributeName="r" values="3.2;8.3;3.2" dur="3.2s" begin="1.35s" repeatCount="indefinite" /><animate attributeName="opacity" values="0.45;0.06;0.45" dur="3.2s" begin="1.35s" repeatCount="indefinite" /></circle><circle cx="760.0" cy="90.0" r="3.2" fill="#f5a623" /><text x="770.0" y="93.5" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#f5a623" letter-spacing="0.08em">INPUT</text><text x="758.0" y="124.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#f1f5f9">Key-logger</text><text x="758.0" y="146.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.2" fill="#8b97ac">Sessionized input event monitor</text>
   <g>
@@ -189,6 +193,7 @@
     <line x1="53.0" y1="197.5" x2="245.0" y2="197.5" stroke="#ffffff" stroke-opacity="0.24" stroke-width="1" stroke-linecap="round" />
     <rect x="40.0" y="196.0" width="218" height="106" rx="13" fill="url(#glow-l5)" />
     
+    
   </g><circle cx="58.0" cy="220.0" r="6.4" fill="#ff5c8a" opacity="0.25"><animate attributeName="r" values="3.2;8.3;3.2" dur="3.2s" begin="1.80s" repeatCount="indefinite" /><animate attributeName="opacity" values="0.45;0.06;0.45" dur="3.2s" begin="1.80s" repeatCount="indefinite" /></circle><circle cx="58.0" cy="220.0" r="3.2" fill="#ff5c8a" /><text x="68.0" y="223.5" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#ff5c8a" letter-spacing="0.08em">CRYPTO</text><text x="56.0" y="254.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#f1f5f9">Password-cracker</text><text x="56.0" y="276.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.2" fill="#8b97ac">MD5 / SHA-1 / SHA-256 + salt</text>
   <g>
     <rect x="277.5" y="209.0" width="218" height="106" rx="13" fill="#03050a" opacity="0.65" />
@@ -196,6 +201,7 @@
     <rect x="274.0" y="196.0" width="218" height="106" rx="13" fill="url(#face-l6)" stroke="url(#rim-l6)" stroke-width="1.4" />
     <line x1="287.0" y1="197.5" x2="479.0" y2="197.5" stroke="#ffffff" stroke-opacity="0.24" stroke-width="1" stroke-linecap="round" />
     <rect x="274.0" y="196.0" width="218" height="106" rx="13" fill="url(#glow-l6)" />
+    
     
   </g><circle cx="292.0" cy="220.0" r="6.4" fill="#bc8cff" opacity="0.25"><animate attributeName="r" values="3.2;8.3;3.2" dur="3.2s" begin="2.25s" repeatCount="indefinite" /><animate attributeName="opacity" values="0.45;0.06;0.45" dur="3.2s" begin="2.25s" repeatCount="indefinite" /></circle><circle cx="292.0" cy="220.0" r="3.2" fill="#bc8cff" /><text x="302.0" y="223.5" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#bc8cff" letter-spacing="0.08em">AUDIT</text><text x="290.0" y="254.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#f1f5f9">Password-analyzer</text><text x="290.0" y="276.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.2" fill="#8b97ac">Entropy &amp; strength evaluation</text>
   <g>
@@ -205,6 +211,7 @@
     <line x1="521.0" y1="197.5" x2="713.0" y2="197.5" stroke="#ffffff" stroke-opacity="0.24" stroke-width="1" stroke-linecap="round" />
     <rect x="508.0" y="196.0" width="218" height="106" rx="13" fill="url(#glow-l7)" />
     
+    
   </g><circle cx="526.0" cy="220.0" r="6.4" fill="#58d5f5" opacity="0.25"><animate attributeName="r" values="3.2;8.3;3.2" dur="3.2s" begin="2.70s" repeatCount="indefinite" /><animate attributeName="opacity" values="0.45;0.06;0.45" dur="3.2s" begin="2.70s" repeatCount="indefinite" /></circle><circle cx="526.0" cy="220.0" r="3.2" fill="#58d5f5" /><text x="536.0" y="223.5" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#58d5f5" letter-spacing="0.08em">NETSEC</text><text x="524.0" y="254.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#f1f5f9">Reverse-shell</text><text x="524.0" y="276.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.2" fill="#8b97ac">Client-server socket lab</text>
   <g>
     <rect x="745.5" y="209.0" width="218" height="106" rx="13" fill="#03050a" opacity="0.65" />
@@ -212,6 +219,7 @@
     <rect x="742.0" y="196.0" width="218" height="106" rx="13" fill="url(#face-l8)" stroke="url(#rim-l8)" stroke-width="1.4" />
     <line x1="755.0" y1="197.5" x2="947.0" y2="197.5" stroke="#ffffff" stroke-opacity="0.24" stroke-width="1" stroke-linecap="round" />
     <rect x="742.0" y="196.0" width="218" height="106" rx="13" fill="url(#glow-l8)" />
+    
     
   </g><circle cx="760.0" cy="220.0" r="6.4" fill="#f5a623" opacity="0.25"><animate attributeName="r" values="3.2;8.3;3.2" dur="3.2s" begin="3.15s" repeatCount="indefinite" /><animate attributeName="opacity" values="0.45;0.06;0.45" dur="3.2s" begin="3.15s" repeatCount="indefinite" /></circle><circle cx="760.0" cy="220.0" r="3.2" fill="#f5a623" /><text x="770.0" y="223.5" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#f5a623" letter-spacing="0.08em">MALWARE</text><text x="758.0" y="254.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#f1f5f9">Malware-simulator</text><text x="758.0" y="276.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.2" fill="#8b97ac">Behavior &amp; signature testbed</text>
   </g>

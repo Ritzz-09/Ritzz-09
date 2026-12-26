@@ -106,6 +106,7 @@
     <line x1="53.0" y1="67.5" x2="191.0" y2="67.5" stroke="#ffffff" stroke-opacity="0.24" stroke-width="1" stroke-linecap="round" />
     <rect x="40.0" y="66.0" width="164" height="92" rx="13" fill="url(#glow-n1)" />
     
+    
   </g><text x="122.0" y="92.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#58d5f5" text-anchor="middle" letter-spacing="0.1em">01</text><text x="122.0" y="116.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="800" fill="#f1f5f9" text-anchor="middle" letter-spacing="0.06em">RECON</text><text x="122.0" y="138.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11" fill="#8b97ac" text-anchor="middle">Nmap · Slythexa</text></g><text x="216.5" y="116.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="20" fill="#58d5f5" text-anchor="middle">›</text><g><animateTransform attributeName="transform" type="translate" values="0,0;0,-4;0,0" dur="4s" begin="0.5s" repeatCount="indefinite" />
   <g>
     <rect x="232.5" y="79.0" width="164" height="92" rx="13" fill="#03050a" opacity="0.65" />
@@ -113,6 +114,7 @@
     <rect x="229.0" y="66.0" width="164" height="92" rx="13" fill="url(#face-n2)" stroke="url(#rim-n2)" stroke-width="1.4" />
     <line x1="242.0" y1="67.5" x2="380.0" y2="67.5" stroke="#ffffff" stroke-opacity="0.24" stroke-width="1" stroke-linecap="round" />
     <rect x="229.0" y="66.0" width="164" height="92" rx="13" fill="url(#glow-n2)" />
+    
     
   </g><text x="311.0" y="92.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#ff5c8a" text-anchor="middle" letter-spacing="0.1em">02</text><text x="311.0" y="116.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="800" fill="#f1f5f9" text-anchor="middle" letter-spacing="0.06em">EXPLOIT</text><text x="311.0" y="138.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11" fill="#8b97ac" text-anchor="middle">Burp · ffuf · OWASP</text></g><text x="405.5" y="116.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="20" fill="#ff5c8a" text-anchor="middle">›</text><g><animateTransform attributeName="transform" type="translate" values="0,0;0,-4;0,0" dur="4s" begin="1.0s" repeatCount="indefinite" />
   <g>
@@ -122,6 +124,7 @@
     <line x1="431.0" y1="67.5" x2="569.0" y2="67.5" stroke="#ffffff" stroke-opacity="0.24" stroke-width="1" stroke-linecap="round" />
     <rect x="418.0" y="66.0" width="164" height="92" rx="13" fill="url(#glow-n3)" />
     
+    
   </g><text x="500.0" y="92.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#f2c94c" text-anchor="middle" letter-spacing="0.1em">03</text><text x="500.0" y="116.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="800" fill="#f1f5f9" text-anchor="middle" letter-spacing="0.06em">FORENSICS</text><text x="500.0" y="138.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11" fill="#8b97ac" text-anchor="middle">Wireshark · PCAP</text></g><text x="594.5" y="116.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="20" fill="#f2c94c" text-anchor="middle">›</text><g><animateTransform attributeName="transform" type="translate" values="0,0;0,-4;0,0" dur="4s" begin="1.5s" repeatCount="indefinite" />
   <g>
     <rect x="610.5" y="79.0" width="164" height="92" rx="13" fill="#03050a" opacity="0.65" />
@@ -130,6 +133,7 @@
     <line x1="620.0" y1="67.5" x2="758.0" y2="67.5" stroke="#ffffff" stroke-opacity="0.24" stroke-width="1" stroke-linecap="round" />
     <rect x="607.0" y="66.0" width="164" height="92" rx="13" fill="url(#glow-n4)" />
     
+    
   </g><text x="689.0" y="92.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#a6e22e" text-anchor="middle" letter-spacing="0.1em">04</text><text x="689.0" y="116.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="800" fill="#f1f5f9" text-anchor="middle" letter-spacing="0.06em">BUILD</text><text x="689.0" y="138.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11" fill="#8b97ac" text-anchor="middle">Python · FastAPI · TS</text></g><text x="783.5" y="116.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="20" fill="#a6e22e" text-anchor="middle">›</text><g><animateTransform attributeName="transform" type="translate" values="0,0;0,-4;0,0" dur="4s" begin="2.0s" repeatCount="indefinite" />
   <g>
     <rect x="799.5" y="79.0" width="164" height="92" rx="13" fill="#03050a" opacity="0.65" />
@@ -137,6 +141,7 @@
     <rect x="796.0" y="66.0" width="164" height="92" rx="13" fill="url(#face-n5)" stroke="url(#rim-n5)" stroke-width="1.4" />
     <line x1="809.0" y1="67.5" x2="947.0" y2="67.5" stroke="#ffffff" stroke-opacity="0.24" stroke-width="1" stroke-linecap="round" />
     <rect x="796.0" y="66.0" width="164" height="92" rx="13" fill="url(#glow-n5)" />
+    
     
   </g><text x="878.0" y="92.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#bc8cff" text-anchor="middle" letter-spacing="0.1em">05</text><text x="878.0" y="116.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="800" fill="#f1f5f9" text-anchor="middle" letter-spacing="0.06em">DEFEND</text><text x="878.0" y="138.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11" fill="#8b97ac" text-anchor="middle">STRIDE · Hardening</text></g>
   </g>

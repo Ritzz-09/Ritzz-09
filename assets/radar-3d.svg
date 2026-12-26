@@ -110,6 +110,7 @@
     <line x1="486.0" y1="75.5" x2="950.0" y2="75.5" stroke="#ffffff" stroke-opacity="0.24" stroke-width="1" stroke-linecap="round" />
     <rect x="476.0" y="74.0" width="484" height="46" rx="10" fill="url(#glow-rf0)" />
     
+    
   </g><circle cx="496.0" cy="97.0" r="6.4" fill="#f2c94c" opacity="0.25"><animate attributeName="r" values="3.2;8.3;3.2" dur="2.8s" begin="0s" repeatCount="indefinite" /><animate attributeName="opacity" values="0.45;0.06;0.45" dur="2.8s" begin="0s" repeatCount="indefinite" /></circle><circle cx="496.0" cy="97.0" r="3.2" fill="#f2c94c" /><text x="510.0" y="93.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#f2c94c">[TARGET_01]</text><text x="588.0" y="93.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#ffffff">ISACA CTF 2026 — 1ST PLACE</text><text x="510.0" y="110.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#8b97ac">SECURE AI SUMMIT · VERIFIED</text>
   <g>
     <rect x="478.5" y="143.0" width="484" height="46" rx="10" fill="#03050a" opacity="0.65" />
@@ -117,6 +118,7 @@
     <rect x="476.0" y="132.0" width="484" height="46" rx="10" fill="url(#face-rf1)" stroke="url(#rim-rf1)" stroke-width="1.4" />
     <line x1="486.0" y1="133.5" x2="950.0" y2="133.5" stroke="#ffffff" stroke-opacity="0.24" stroke-width="1" stroke-linecap="round" />
     <rect x="476.0" y="132.0" width="484" height="46" rx="10" fill="url(#glow-rf1)" />
+    
     
   </g><circle cx="496.0" cy="155.0" r="6.4" fill="#a6e22e" opacity="0.25"><animate attributeName="r" values="3.2;8.3;3.2" dur="2.8s" begin="0.5s" repeatCount="indefinite" /><animate attributeName="opacity" values="0.45;0.06;0.45" dur="2.8s" begin="0.5s" repeatCount="indefinite" /></circle><circle cx="496.0" cy="155.0" r="3.2" fill="#a6e22e" /><text x="510.0" y="151.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#a6e22e">[TARGET_02]</text><text x="588.0" y="151.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#ffffff">CYBER-X HUNT — 3RD PRIZE</text><text x="510.0" y="168.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#8b97ac">DSCET CHENNAI · NATIONAL CTF</text>
   <g>
@@ -126,6 +128,7 @@
     <line x1="486.0" y1="191.5" x2="950.0" y2="191.5" stroke="#ffffff" stroke-opacity="0.24" stroke-width="1" stroke-linecap="round" />
     <rect x="476.0" y="190.0" width="484" height="46" rx="10" fill="url(#glow-rf2)" />
     
+    
   </g><circle cx="496.0" cy="213.0" r="6.4" fill="#58d5f5" opacity="0.25"><animate attributeName="r" values="3.2;8.3;3.2" dur="2.8s" begin="1.0s" repeatCount="indefinite" /><animate attributeName="opacity" values="0.45;0.06;0.45" dur="2.8s" begin="1.0s" repeatCount="indefinite" /></circle><circle cx="496.0" cy="213.0" r="3.2" fill="#58d5f5" /><text x="510.0" y="209.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#58d5f5">[TARGET_03]</text><text x="588.0" y="209.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#ffffff">ECHO PLATFORM — LIVE PROD</text><text x="510.0" y="226.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#8b97ac">VERCEL + NEON POSTGRES</text>
   <g>
     <rect x="478.5" y="259.0" width="484" height="46" rx="10" fill="#03050a" opacity="0.65" />
@@ -133,6 +136,7 @@
     <rect x="476.0" y="248.0" width="484" height="46" rx="10" fill="url(#face-rf3)" stroke="url(#rim-rf3)" stroke-width="1.4" />
     <line x1="486.0" y1="249.5" x2="950.0" y2="249.5" stroke="#ffffff" stroke-opacity="0.24" stroke-width="1" stroke-linecap="round" />
     <rect x="476.0" y="248.0" width="484" height="46" rx="10" fill="url(#glow-rf3)" />
+    
     
   </g><circle cx="496.0" cy="271.0" r="6.4" fill="#bc8cff" opacity="0.25"><animate attributeName="r" values="3.2;8.3;3.2" dur="2.8s" begin="1.5s" repeatCount="indefinite" /><animate attributeName="opacity" values="0.45;0.06;0.45" dur="2.8s" begin="1.5s" repeatCount="indefinite" /></circle><circle cx="496.0" cy="271.0" r="3.2" fill="#bc8cff" /><text x="510.0" y="267.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#bc8cff">[TARGET_04]</text><text x="588.0" y="267.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#ffffff">4× INTERNSHIP COMPLETIONS</text><text x="510.0" y="284.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#8b97ac">ELEVATE · EDVYRO · NW · THIRANEX</text>
   </g>

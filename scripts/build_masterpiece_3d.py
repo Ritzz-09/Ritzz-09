@@ -154,8 +154,12 @@ def build_cyber_range() -> str:
             + txt(nx, ny - 49, top_pill, font_family=MONO, font_size="8.5", font_weight="700", fill=col, text_anchor="middle", letter_spacing="0.06em")
             + f'<line x1="{nx}" y1="{ny - 42}" x2="{nx}" y2="{ny - 24}" stroke="{col}" stroke-opacity="0.35" stroke-width="1" stroke-dasharray="2 3" />'
         )
-        towers_svg.append(f'<ellipse cx="{nx}" cy="{ny + 30}" rx="48" ry="15" fill="{col}" fill-opacity="0.14" stroke="{col}" stroke-opacity="0.45" stroke-width="1" />')
-        towers_svg.append(f'<ellipse cx="{nx}" cy="{ny + 30}" rx="28" ry="9" fill="none" stroke="{col}" stroke-opacity="0.65" stroke-width="1" />')
+        towers_svg.append(
+            f'<ellipse cx="{nx}" cy="{ny + 30}" rx="48" ry="15" fill="{col}" fill-opacity="0.14" stroke="{col}" stroke-opacity="0.45" stroke-width="1">'
+            f'<animate attributeName="rx" values="36;56;36" dur="4.2s" begin="{float_dur}" repeatCount="indefinite" />'
+            f'<animate attributeName="stroke-opacity" values="0.65;0.12;0.65" dur="4.2s" begin="{float_dur}" repeatCount="indefinite" /></ellipse>'
+        )
+        towers_svg.append(f'<ellipse cx="{nx}" cy="{ny + 30}" rx="28" ry="9" fill="none" stroke="{col}" stroke-opacity="0.7" stroke-width="1.2" />')
         towers_svg.append(iso_cube(nx, ny, 24, "#1e293b", "#101726", "#0b111d", col, 0.96, float_dur, 6.0))
         # Extruded telemetry card beneath each 3D node
         cx_box = nx - 104

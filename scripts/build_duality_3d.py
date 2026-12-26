@@ -110,9 +110,19 @@ def build_duality() -> str:
     {txt(964, 74, "Software Developer", font_size="25", font_weight="800", fill="#ffffff", text_anchor="end", letter_spacing="-0.02em")}
     {txt(964, 95, "Build to scale · Full-stack · Local AI · 3D Web", font_size="12", fill="#9aa7bd", text_anchor="end")}
 
-    <!-- Center Dual-Core Badge -->
-    <rect x="434" y="24" width="132" height="28" rx="14" fill="#0b101b" stroke="#58d5f5" stroke-opacity="0.7" stroke-width="1.2" />
-    {txt(500, 42, "DUAL-CORE", font_family=MONO, font_size="10.5", font_weight="800", fill="#ffffff", text_anchor="middle", letter_spacing="0.1em")}
+    <!-- Center Live Interactive-Style Sliding Mode Toggle Switch (SEC <-> DEV) -->
+    <rect x="404" y="20" width="192" height="32" rx="16" fill="#0b101b" stroke="#2d3b55" stroke-width="1.3" />
+    {txt(438, 40, "SEC", font_family=MONO, font_size="10.5", font_weight="800", fill="#ff5c8a", text_anchor="middle", letter_spacing="0.08em")}
+    {txt(562, 40, "DEV", font_family=MONO, font_size="10.5", font_weight="800", fill="#58d5f5", text_anchor="middle", letter_spacing="0.08em")}
+    <rect x="466" y="26" width="68" height="20" rx="10" fill="#151f33" stroke="#334155" stroke-width="1" />
+    <rect x="469" y="29" width="26" height="14" rx="7" fill="#ff5c8a">
+      <animate attributeName="x" values="469;505;505;469;469" keyTimes="0;0.14;0.5;0.64;1" dur="7s" repeatCount="indefinite" />
+      <animate attributeName="fill" values="#ff5c8a;#58d5f5;#58d5f5;#ff5c8a;#ff5c8a" keyTimes="0;0.14;0.5;0.64;1" dur="7s" repeatCount="indefinite" />
+    </rect>
+    <circle cx="500" cy="70" r="2.6" fill="#ffffff" opacity="0.8">
+      <animate attributeName="cy" values="70;410;70" dur="5.2s" repeatCount="indefinite" />
+      <animate attributeName="fill" values="#ff5c8a;#58d5f5;#ff5c8a" dur="5.2s" repeatCount="indefinite" />
+    </circle>
 
     {"".join(bridges)}
     {"".join(cards_svg)}
