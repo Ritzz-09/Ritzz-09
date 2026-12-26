@@ -541,26 +541,26 @@ def build_experience() -> str:
     w, h = 1000, 404
     grid = perspective_grid(0, 100, 404, 1000, cols=16, rows=6, color="#bc8cff", opacity=0.09)
     roles = [
-        ("e1", 40, 66, "#bc8cff", "INTERN 01", "ELEVATE", "Software Development Intern",
+        ("e1", 40, 66, "#bc8cff", "INTERN 01", "ELEVATE", "SDE Intern · Dec 2026–Jan 2027",
          "Built CredVault — full-stack certificate",
          "issuing & verification platform with",
          "admin auth & persistent SQLite REST API.",
-         "Tasks 2–4 · Python · SQLite · JS", "0s"),
-        ("e2", 514, 66, "#a6e22e", "INTERN 02", "EdVyro", "Cybersecurity Intern",
-         "Hands-on defensive security labs, STRIDE",
-         "threat modeling, vulnerability analysis,",
-         "risk registers & system hardening.",
-         "STRIDE · Threat Modeling · Hardening", "1.6s"),
-        ("e3", 40, 234, "#58d5f5", "INTERN 03", "Networkwalks", "Cybersecurity Intern",
+         "CERT: ELVT-CERT-J2H7U · Python · SQLite", "0s"),
+        ("e2", 514, 66, "#a6e22e", "INTERN 02", "EdVyro", "Cybersec Intern · 1–31 Oct 2026",
+         "5-task virtual cybersecurity internship:",
+         "STRIDE threat modeling, risk registers,",
+         "vulnerability analysis & hardening.",
+         "CERT: EDV-OCT26TOOCT26-057 · STRIDE", "1.6s"),
+        ("e3", 40, 234, "#58d5f5", "INTERN 03", "Networkwalks", "Cybersec Intern · 20 Dec 2026",
          "Practical networking & security modules",
          "covering traffic analysis, topology labs",
          "and structured weekly technical writeups.",
-         "Networking · Traffic · Security Ops", "3.2s"),
-        ("e4", 514, 234, "#f5a623", "INTERN 04", "Thiranex", "Cybersecurity Intern",
+         "CERT NO: NW-83-L9M · Traffic · SecOps", "3.2s"),
+        ("e4", 514, 234, "#f5a623", "INTERN 04", "Thiranex", "Cybersec Intern · Nov–Dec 2026",
          "Built password strength analyzer with",
          "entropy scoring, salted scrypt SQLite",
          "reuse checks, unit tests & Web UI.",
-         "Tasks 1–4 · Python · scrypt · Tests", "4.8s"),
+         "CERT: THX-NOV2626-324 · scrypt · Tests", "4.8s"),
     ]
     defs = "".join(panel_defs(r[0], r[3]) for r in roles)
     parts = []

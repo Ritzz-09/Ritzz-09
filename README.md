@@ -79,13 +79,17 @@
   <br/>
 
   <!-- 09 · 3D EXPERIENCE & 4 INTERNSHIPS -->
-  <a href="https://ritzz-09.github.io/Ritzz-09/#internships" title="Hover & Inspect All 4 Internships in Interactive 3D Mode"><img src="https://raw.githubusercontent.com/Ritzz-09/Ritzz-09/main/assets/experience-3d.svg?v=2" width="100%" alt="4 Internships: ELEVATE SDE, EdVyro Cybersecurity, Networkwalks Cybersecurity, Thiranex Cybersecurity" /></a>
+  <a href="https://ritzz-09.github.io/Ritzz-09/#internships" title="Hover & Inspect All 4 Verified Internships in Interactive 3D Mode"><img src="https://raw.githubusercontent.com/Ritzz-09/Ritzz-09/main/assets/experience-3d.svg?v=3" width="100%" alt="4 Internships: ELEVATE SDE, EdVyro Cybersecurity, Networkwalks Cybersecurity, Thiranex Cybersecurity" /></a>
 
   <p>
     <a href="https://github.com/Ritzz-09/ELEVATE-SDE-Task-4" title="Inspect ELEVATE SDE Internship — CredVault"><img src="https://img.shields.io/badge/01-ELEVATE_(CredVault)-1a172b?style=flat-square&logo=github&logoColor=bc8cff" alt="ELEVATE CredVault Full Stack" /></a>&nbsp;
+    <a href="./certs/elevate-internship.pdf" title="View ELEVATE Internship Certificate PDF (ID: ELVT-CERT-J2H7U)"><img src="https://img.shields.io/badge/Cert-ELEVATE-1a172b?style=flat-square&logo=adobeacrobatreader&logoColor=bc8cff" alt="ELEVATE Certificate" /></a>&nbsp;
     <a href="https://github.com/Ritzz-09/EdVyro-Internship" title="Inspect EdVyro Cybersecurity Internship"><img src="https://img.shields.io/badge/02-EdVyro_Internship-132218?style=flat-square&logo=github&logoColor=a6e22e" alt="EdVyro Internship" /></a>&nbsp;
+    <a href="./certs/edvyro-internship.pdf" title="View EdVyro Internship Certificate PDF (ID: EDV-OCT26TOOCT26-057)"><img src="https://img.shields.io/badge/Cert-EdVyro-132218?style=flat-square&logo=adobeacrobatreader&logoColor=a6e22e" alt="EdVyro Certificate" /></a><br/>
     <a href="https://github.com/Ritzz-09/Networkwalks-Internship" title="Inspect Networkwalks Cybersecurity Internship"><img src="https://img.shields.io/badge/03-Networkwalks_Internship-102330?style=flat-square&logo=github&logoColor=58d5f5" alt="Networkwalks Internship" /></a>&nbsp;
-    <a href="https://github.com/Ritzz-09/Thiranex-internship" title="Inspect Thiranex Cybersecurity Internship"><img src="https://img.shields.io/badge/04-Thiranex_Internship-261b0e?style=flat-square&logo=github&logoColor=f5a623" alt="Thiranex Internship" /></a>
+    <a href="./certs/networkwalks-internship.pdf" title="View Networkwalks Internship Certificate PDF (Cert No: NW-83-L9M)"><img src="https://img.shields.io/badge/Cert-Networkwalks-102330?style=flat-square&logo=adobeacrobatreader&logoColor=58d5f5" alt="Networkwalks Certificate" /></a>&nbsp;
+    <a href="https://github.com/Ritzz-09/Thiranex-internship" title="Inspect Thiranex Cybersecurity Internship"><img src="https://img.shields.io/badge/04-Thiranex_Internship-261b0e?style=flat-square&logo=github&logoColor=f5a623" alt="Thiranex Internship" /></a>&nbsp;
+    <a href="./certs/thiranex-internship.pdf" title="View Thiranex Internship Certificate PDF (ID: THX-NOV2626-324)"><img src="https://img.shields.io/badge/Cert-Thiranex-261b0e?style=flat-square&logo=adobeacrobatreader&logoColor=f5a623" alt="Thiranex Certificate" /></a>
   </p>
 
   <br/>
