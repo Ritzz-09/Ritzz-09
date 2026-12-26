@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 432 158" width="432" height="158" role="img">
+
+  <defs>
+    <radialGradient id="g-03" cx="95%" cy="5%" r="55%">
+      <stop offset="0%" stop-color="#f92672" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#f92672" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect x="0.75" y="0.75" width="430.5" height="156.5" rx="12" fill="#171814" stroke="#34332a" stroke-width="1.2" />
+  <rect x="1" y="1" width="430" height="156" rx="11" fill="url(#g-03)" />
+  <line x1="20" y1="1.5" x2="72" y2="1.5" stroke="#f92672" stroke-width="2" stroke-linecap="round" opacity="0.85" />
+
+  <text x="22" y="34" font-family="'Fira Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#6e6c5e">03</text>
+  <text x="46" y="35" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#f2f1e8" letter-spacing="-0.01em">FloatChat</text>
+  <rect x="340" y="18" width="72" height="22" rx="11" fill="#331422" /><text x="376.0" y="32.5" font-family="'Fira Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#f92672" text-anchor="middle" letter-spacing="0.06em">4D WEBGL</text>
+
+  <text x="22" y="70" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9c9a89">Conversational ARGO ocean intelligence</text>
+  <text x="22" y="89" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9c9a89">with sub-10ms DuckDB analytics.</text>
+
+  <line x1="22" y1="116" x2="410" y2="116" stroke="#2a2922" stroke-width="1" />
+  <text x="22" y="137" font-family="'Fira Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#f92672">TypeScript · React · FastAPI · DuckDB</text>
+  <text x="410" y="137" font-family="'Fira Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#6e6c5e" text-anchor="end">↗</text>
+
+</svg>

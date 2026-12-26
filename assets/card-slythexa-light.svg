@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 432 158" width="432" height="158" role="img">
+
+  <defs>
+    <radialGradient id="g-04" cx="95%" cy="5%" r="55%">
+      <stop offset="0%" stop-color="#a85600" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#a85600" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect x="0.75" y="0.75" width="430.5" height="156.5" rx="12" fill="#f8f8f3" stroke="#d6d3c4" stroke-width="1.2" />
+  <rect x="1" y="1" width="430" height="156" rx="11" fill="url(#g-04)" />
+  <line x1="20" y1="1.5" x2="72" y2="1.5" stroke="#a85600" stroke-width="2" stroke-linecap="round" opacity="0.85" />
+
+  <text x="22" y="34" font-family="'Fira Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#7a7868">04</text>
+  <text x="46" y="35" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#1f2328" letter-spacing="-0.01em">Slythexa</text>
+  <rect x="340" y="18" width="72" height="22" rx="11" fill="#f9ebd8" /><text x="376.0" y="32.5" font-family="'Fira Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#a85600" text-anchor="middle" letter-spacing="0.06em">SECURITY</text>
+
+  <text x="22" y="70" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" fill="#595748">Modular Python network recon with port</text>
+  <text x="22" y="89" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" fill="#595748">scanning, banners &amp; JSON reporting.</text>
+
+  <line x1="22" y1="116" x2="410" y2="116" stroke="#dfddd0" stroke-width="1" />
+  <text x="22" y="137" font-family="'Fira Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#a85600">Python · Sockets · Threading · CLI</text>
+  <text x="410" y="137" font-family="'Fira Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#7a7868" text-anchor="end">↗</text>
+
+</svg>
