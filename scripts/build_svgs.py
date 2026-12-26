@@ -101,7 +101,7 @@ def build_operator(c: dict) -> str:
         ("CTF TEAMS", "FLAGGERS UNITED · NU11 H0R1Z0N", c["muted"]),
     ]
     honors = [
-        ("1ST", "ISACA CTF 2026", "Secure AI Summit · Trivandrum", c["gold"], c["gold_bg"]),
+        ("1ST", "ISACA CTF 2026", "Secure AI Summit · 19 Sep 2026", c["gold"], c["gold_bg"]),
         ("3RD", "CYBER-X HUNT CTF", "DSCET Chennai · Sep 2026", c["lime"], c["lime_bg"]),
         ("3RD", "Competitive Programming", "HackerRank · May 2026", c["cyan"], c["cyan_bg"]),
     ]
