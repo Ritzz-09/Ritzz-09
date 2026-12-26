@@ -16,7 +16,7 @@
   <br/><br/>
 
   <!-- 02 · COMPUTATIONAL 3D PROJECTION MATH HUD -->
-  <img src="./assets/geometry-3d.svg" width="100%" alt="Computational 3D: Torus Mesh, Icosahedron Core, 4D Tesseract" />
+  <a href="./scripts/build_expert_3d.py"><img src="./assets/geometry-3d.svg" width="100%" alt="Computational 3D: Torus Mesh, Icosahedron Core, 4D Tesseract" /></a>
 
   <br/><br/>
 
@@ -45,7 +45,7 @@
   <br/>
 
   <!-- 05 · 3D ORBITAL ECOSYSTEM CONSTELLATION -->
-  <img src="./assets/orbit-3d.svg" width="100%" alt="3D Orbital Constellation of 9 Active Systems" />
+  <a href="https://github.com/Ritzz-09?tab=repositories"><img src="./assets/orbit-3d.svg" width="100%" alt="3D Orbital Constellation of 9 Active Systems" /></a>
 
   <br/><br/>
 
