@@ -101,8 +101,8 @@
 
         <rect x="288" y="4" width="144" height="46" rx="11" fill="#080c14" stroke="#bc8cff" stroke-opacity="0.2" />
         <rect x="288" y="0" width="144" height="46" rx="11" fill="#1a172b" stroke="#bc8cff" stroke-opacity="0.55" stroke-width="1" />
-        <text x="304.0" y="21.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#bc8cff">3× INTERN</text>
-        <text x="304.0" y="36.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="10.5" fill="#8b97ac">Cybersecurity</text>
+        <text x="304.0" y="21.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#bc8cff">4× INTERN</text>
+        <text x="304.0" y="36.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="10.5" fill="#8b97ac">Cybersec &amp; SDE</text>
       </g>
 
       <!-- Live prompt bar -->

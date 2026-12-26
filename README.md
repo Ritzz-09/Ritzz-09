@@ -27,6 +27,18 @@
 
   <br/>
 
+  <!-- 3D EXPERIENCE & 4 INTERNSHIPS -->
+  <img src="./assets/experience-3d.svg" width="100%" alt="4 Internships: ELEVATE SDE, EdVyro Cybersecurity, Networkwalks Cybersecurity, Thiranex Cybersecurity" />
+
+  <p>
+    <a href="https://github.com/Ritzz-09/ELEVATE-SDE-Task-4"><img src="https://img.shields.io/badge/01-ELEVATE_(CredVault)-1a172b?style=flat-square&logo=github&logoColor=bc8cff" alt="ELEVATE CredVault Full Stack" /></a>&nbsp;
+    <a href="https://github.com/Ritzz-09/EdVyro-Internship"><img src="https://img.shields.io/badge/02-EdVyro_Internship-132218?style=flat-square&logo=github&logoColor=a6e22e" alt="EdVyro Internship" /></a>&nbsp;
+    <a href="https://github.com/Ritzz-09/Networkwalks-Internship"><img src="https://img.shields.io/badge/03-Networkwalks_Internship-102330?style=flat-square&logo=github&logoColor=58d5f5" alt="Networkwalks Internship" /></a>&nbsp;
+    <a href="https://github.com/Ritzz-09/Thiranex-internship"><img src="https://img.shields.io/badge/04-Thiranex_Internship-261b0e?style=flat-square&logo=github&logoColor=f5a623" alt="Thiranex Internship" /></a>
+  </p>
+
+  <br/>
+
   <!-- 3D FLAGSHIP PROJECTS DECK -->
   <img src="./assets/projects-3d.svg" width="100%" alt="Flagship 3D Projects Deck: ECHO, Findra, FloatChat, Slythexa" />
 
@@ -37,41 +49,46 @@
     <a href="https://github.com/Ritzz-09/Slythexa"><img src="https://img.shields.io/badge/04-Slythexa-261b0e?style=flat-square&logo=github&logoColor=f5a623" alt="Slythexa" /></a>
   </p>
 
+  <br/>
+
+  <!-- 3D MORE BUILDS SHOWCASE -->
+  <img src="./assets/more-builds-3d.svg" width="100%" alt="More Signature Builds: Museum of Almost, Aizen, Life-XP, Codi Craft" />
+
   <p>
-    <sub>
-      <strong>More Builds:</strong>
-      <a href="https://github.com/Ritzz-09/Museum-of-almost">Museum of Almost</a> (<a href="https://museum-of-almost-gallery.embarko.app">live ↗</a>) ·
-      <a href="https://github.com/Ritzz-09/Aizen">Aizen</a> ·
-      <a href="https://github.com/Ritzz-09/Life-XP">Life-XP</a> (<a href="https://life-xp-bice.vercel.app">live ↗</a>) ·
-      <a href="https://github.com/Ritzz-09/codi-craft">Codi Craft</a>
-      &nbsp;&nbsp;|&nbsp;&nbsp;
-      <strong>Internships:</strong>
-      <a href="https://github.com/Ritzz-09/EdVyro-Internship">EdVyro</a> ·
-      <a href="https://github.com/Ritzz-09/Networkwalks-Internship">Networkwalks</a> ·
-      <a href="https://github.com/Ritzz-09/Thiranex-internship">Thiranex</a>
-    </sub>
+    <a href="https://github.com/Ritzz-09/Museum-of-almost"><img src="https://img.shields.io/badge/05-Museum_of_Almost-1a172b?style=flat-square&logo=github&logoColor=bc8cff" alt="Museum of Almost Repo" /></a>&nbsp;
+    <a href="https://museum-of-almost-gallery.embarko.app"><img src="https://img.shields.io/badge/Live-Gallery-1a172b?style=flat-square&logo=three.js&logoColor=bc8cff" alt="Museum Live" /></a>&nbsp;
+    <a href="https://github.com/Ritzz-09/Aizen"><img src="https://img.shields.io/badge/06-Aizen-102330?style=flat-square&logo=github&logoColor=58d5f5" alt="Aizen" /></a>&nbsp;
+    <a href="https://github.com/Ritzz-09/Life-XP"><img src="https://img.shields.io/badge/07-Life--XP-132218?style=flat-square&logo=github&logoColor=a6e22e" alt="Life-XP Repo" /></a>&nbsp;
+    <a href="https://github.com/Ritzz-09/codi-craft"><img src="https://img.shields.io/badge/08-Codi_Craft-241e11?style=flat-square&logo=github&logoColor=f2c94c" alt="Codi Craft" /></a>
   </p>
 
   <br/>
+
+  <!-- 3D SECURITY LABS & CTF COMMAND CENTER -->
+  <img src="./assets/labs-3d.svg" width="100%" alt="Security Labs and CTF Writeups Command Center" />
+
+  <p>
+    <a href="https://github.com/Ritzz-09/ctf-writeups"><img src="https://img.shields.io/badge/ctf--writeups-181c28?style=flat-square&logoColor=f2c94c" alt="ctf-writeups" /></a>&nbsp;
+    <a href="https://github.com/Ritzz-09/Packet-sniffer"><img src="https://img.shields.io/badge/Packet--sniffer-102330?style=flat-square" alt="Packet-sniffer" /></a>&nbsp;
+    <a href="https://github.com/Ritzz-09/Port-scanner"><img src="https://img.shields.io/badge/Port--scanner-132218?style=flat-square" alt="Port-scanner" /></a>&nbsp;
+    <a href="https://github.com/Ritzz-09/Key-logger"><img src="https://img.shields.io/badge/Key--logger-261b0e?style=flat-square" alt="Key-logger" /></a>&nbsp;
+    <a href="https://github.com/Ritzz-09/Password-cracker"><img src="https://img.shields.io/badge/Password--cracker-241320?style=flat-square" alt="Password-cracker" /></a>&nbsp;
+    <a href="https://github.com/Ritzz-09/Password-security-analyzer"><img src="https://img.shields.io/badge/Password--analyzer-1a172b?style=flat-square" alt="Password-security-analyzer" /></a>&nbsp;
+    <a href="https://github.com/Ritzz-09/Reverse-shell"><img src="https://img.shields.io/badge/Reverse--shell-102330?style=flat-square" alt="Reverse-shell" /></a>&nbsp;
+    <a href="https://github.com/Ritzz-09/Malware-simulator"><img src="https://img.shields.io/badge/Malware--simulator-261b0e?style=flat-square" alt="Malware-simulator" /></a>
+  </p>
+
+  <br/>
+
+  <!-- 3D METHODOLOGY PIPELINE -->
+  <img src="./assets/pipeline-3d.svg" width="100%" alt="Security and Engineering Methodology: Recon, Exploit, Forensics, Build, Defend" />
+
+  <br/><br/>
 
   <!-- 3D EXTRUDED TECH STACK MONOLITH -->
   <img src="./assets/arsenal-3d.svg" width="100%" alt="3D Tech Stack and Security Arsenal" />
 
-  <p>
-    <sub>
-      <strong>Security Labs &amp; Writeups:</strong>
-      <a href="https://github.com/Ritzz-09/ctf-writeups">ctf-writeups</a> (Shaastra CTF · NU11 H0R1Z0N) ·
-      <a href="https://github.com/Ritzz-09/Packet-sniffer">Packet-sniffer</a> ·
-      <a href="https://github.com/Ritzz-09/Port-scanner">Port-scanner</a> ·
-      <a href="https://github.com/Ritzz-09/Key-logger">Key-logger</a> ·
-      <a href="https://github.com/Ritzz-09/Password-cracker">Password-cracker</a> ·
-      <a href="https://github.com/Ritzz-09/Password-security-analyzer">Password-security-analyzer</a> ·
-      <a href="https://github.com/Ritzz-09/Reverse-shell">Reverse-shell</a> ·
-      <a href="https://github.com/Ritzz-09/Malware-simulator">Malware-simulator</a>
-    </sub>
-  </p>
-
-  <br/>
+  <br/><br/>
 
   <!-- CONTRIBUTION SNAKE -->
   <picture>

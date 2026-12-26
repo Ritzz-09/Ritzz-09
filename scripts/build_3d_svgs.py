@@ -223,8 +223,8 @@ def build_hero(img_data: str) -> str:
 
         <rect x="288" y="4" width="144" height="46" rx="11" fill="#080c14" stroke="#bc8cff" stroke-opacity="0.2" />
         <rect x="288" y="0" width="144" height="46" rx="11" fill="#1a172b" stroke="#bc8cff" stroke-opacity="0.55" stroke-width="1" />
-        {txt(304, 21, "3× INTERN", font_family=MONO, font_size="12", font_weight="700", fill="#bc8cff")}
-        {txt(304, 36, "Cybersecurity", font_size="10.5", fill="#8b97ac")}
+        {txt(304, 21, "4× INTERN", font_family=MONO, font_size="12", font_weight="700", fill="#bc8cff")}
+        {txt(304, 36, "Cybersec & SDE", font_size="10.5", fill="#8b97ac")}
       </g>
 
       <!-- Live prompt bar -->
@@ -506,6 +506,261 @@ def build_footer() -> str:
 '''
 
 
+def _icon_museum(cx: float, cy: float) -> str:
+    # 3D gallery pedestal with floating cube exhibit
+    return (
+        iso_cube(cx, cy + 12, 14, "#2d234a", "#19132e", "#100c20", "#bc8cff", 0.85)
+        + iso_cube(cx, cy - 10, 9, "#483a75", "#261d42", "#1a132e", "#e6d8ff", 0.95)
+    )
+
+
+def _icon_aizen(cx: float, cy: float) -> str:
+    # 3D layered neural chat planes
+    return (
+        f'<rect x="{cx - 18}" y="{cy - 14}" width="32" height="22" rx="6" fill="#0f2530" stroke="#58d5f5" stroke-opacity="0.5" stroke-width="1.2" />'
+        f'<rect x="{cx - 10}" y="{cy - 6}" width="32" height="22" rx="6" fill="#131f2e" stroke="#58d5f5" stroke-width="1.5" />'
+        f'<circle cx="{cx - 1}" cy="{cy + 5}" r="2.2" fill="#a6e22e" />'
+        f'<circle cx="{cx + 6}" cy="{cy + 5}" r="2.2" fill="#58d5f5" />'
+        f'<circle cx="{cx + 13}" cy="{cy + 5}" r="2.2" fill="#bc8cff" />'
+    )
+
+
+def _icon_lifexp(cx: float, cy: float) -> str:
+    # 3D ascending XP bars
+    return (
+        iso_cube(cx - 16, cy + 12, 8, "#1c3821", "#102114", "#0a160c", "#a6e22e", 0.85)
+        + iso_cube(cx, cy + 4, 9, "#244729", "#142a18", "#0d1c10", "#a6e22e", 0.9)
+        + iso_cube(cx + 16, cy - 6, 10, "#315f33", "#19351e", "#102413", "#a6e22e", 0.95)
+    )
+
+
+def _icon_codicraft(cx: float, cy: float) -> str:
+    # 3D code brackets diamond
+    return (
+        f'<polygon points="{cx},{cy - 22} {cx + 22},{cy} {cx},{cy + 22} {cx - 22},{cy}" fill="#241e11" stroke="#f2c94c" stroke-width="1.3" opacity="0.9" />'
+        + txt(cx, cy + 5, "</>", font_family=MONO, font_size="13", font_weight="700", fill="#f2c94c", text_anchor="middle")
+    )
+
+
+def build_experience() -> str:
+    w, h = 1000, 404
+    grid = perspective_grid(0, 100, 404, 1000, cols=16, rows=6, color="#bc8cff", opacity=0.09)
+    roles = [
+        ("e1", 40, 66, "#bc8cff", "INTERN 01", "ELEVATE", "Software Development Intern",
+         "Built CredVault — full-stack certificate",
+         "issuing & verification platform with",
+         "admin auth & persistent SQLite REST API.",
+         "Tasks 2–4 · Python · SQLite · JS"),
+        ("e2", 514, 66, "#a6e22e", "INTERN 02", "EdVyro", "Cybersecurity Intern",
+         "Hands-on defensive security labs, STRIDE",
+         "threat modeling, vulnerability analysis,",
+         "risk registers & system hardening.",
+         "STRIDE · Threat Modeling · Hardening"),
+        ("e3", 40, 234, "#58d5f5", "INTERN 03", "Networkwalks", "Cybersecurity Intern",
+         "Practical networking & security modules",
+         "covering traffic analysis, topology labs",
+         "and structured weekly technical writeups.",
+         "Networking · Traffic · Security Ops"),
+        ("e4", 514, 234, "#f5a623", "INTERN 04", "Thiranex", "Cybersecurity Intern",
+         "Built password strength analyzer with",
+         "entropy scoring, salted scrypt SQLite",
+         "reuse checks, unit tests & Web UI.",
+         "Tasks 1–4 · Python · scrypt · Tests"),
+    ]
+    defs = "".join(panel_defs(r[0], r[3]) for r in roles)
+    parts = []
+    for gid, x, y, acc, tag, org, role, l1, l2, l3, stack in roles:
+        cw, ch = 446, 142
+        parts.append(extruded_panel(x, y, cw, ch, 8, acc, gid, 14))
+        parts.append(f'<circle cx="{x + 22}" cy="{y + 26}" r="4" fill="{acc}" />')
+        parts.append(txt(x + 34, y + 30, tag, font_family=MONO, font_size="10", font_weight="700", fill=acc, letter_spacing="0.08em"))
+        parts.append(txt(x + cw - 20, y + 30, role, font_family=MONO, font_size="10.5", fill="#7d8ba3", text_anchor="end"))
+        parts.append(txt(x + 22, y + 58, org, font_size="20", font_weight="800", fill="#f1f5f9", letter_spacing="-0.02em"))
+        parts.append(txt(x + 22, y + 79, l1, font_size="12.2", fill="#9aa7bd"))
+        parts.append(txt(x + 22, y + 95, l2, font_size="12.2", fill="#9aa7bd"))
+        parts.append(txt(x + 22, y + 111, l3, font_size="12.2", fill="#9aa7bd"))
+        parts.append(txt(x + 22, y + 130, stack, font_family=MONO, font_size="10.5", fill=acc))
+
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="4 Internships 3D Experience Stage">
+  <defs>
+    <clipPath id="eClip"><rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="18" /></clipPath>
+    <linearGradient id="eBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070a12" />
+      <stop offset="50%" stop-color="#0f1022" />
+      <stop offset="100%" stop-color="#070a12" />
+    </linearGradient>
+    {defs}
+  </defs>
+  <g clip-path="url(#eClip)">
+    <rect width="{w}" height="{h}" fill="url(#eBg)" />
+    {grid}
+    {txt(40, 38, "EXPERIENCE  ·  4 INTERNSHIPS", font_family=MONO, font_size="11.5", font_weight="700", fill="#bc8cff", letter_spacing="0.12em")}
+    {txt(w - 40, 38, "1× SDE  ·  3× CYBERSECURITY", font_family=MONO, font_size="10.5", fill="#6e7c94", text_anchor="end", letter_spacing="0.06em")}
+    {"".join(parts)}
+  </g>
+  <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="18" fill="none" stroke="#243044" stroke-width="1.4" />
+</svg>
+'''
+
+
+def build_more_builds() -> str:
+    w, h = 1000, 424
+    grid = perspective_grid(0, 110, 424, 1000, cols=16, rows=6, color="#a6e22e", opacity=0.08)
+    cards = [
+        ("m1", 40, 62, "#bc8cff", "05", "Museum of Almost", "3D WEB · LIVE",
+         "Tiny editorial 3D museum for unfinished",
+         "ideas with afterlives — hosted on Embarko.",
+         "HTML · Three.js · Static JS", _icon_museum),
+        ("m2", 514, 62, "#58d5f5", "06", "Aizen", "LOCAL AI",
+         "Local-first AI chat UI with Ollama discovery",
+         "(WhiteRabbit Neo 7B) + optional Groq API.",
+         "Python · FastAPI · Ollama", _icon_aizen),
+        ("m3", 40, 242, "#a6e22e", "07", "Life-XP", "LIVE · VERCEL",
+         "Gamified habit & life-management RPG with",
+         "live streak rewards & responsive tracking.",
+         "TypeScript · React · Next.js", _icon_lifexp),
+        ("m4", 514, 242, "#f2c94c", "08", "Codi Craft", "AI TOOL",
+         "AI-powered coding assistant prototype for",
+         "generating, fixing & explaining code.",
+         "JavaScript · Flask · Groq API", _icon_codicraft),
+    ]
+    defs = "".join(panel_defs(c[0], c[3]) for c in cards)
+    rendered = []
+    for gid, x, y, acc, idx, title, badge, l1, l2, stack, icon_fn in cards:
+        cw, ch = 446, 152
+        bw = max(68, len(badge) * 7 + 22)
+        rendered.append(extruded_panel(x, y, cw, ch, 8, acc, gid, 15))
+        rendered.append(f'<g>{icon_fn(x + cw - 54, y + 76)}</g>')
+        rendered.append(txt(x + 24, y + 35, idx, font_family=MONO, font_size="11", font_weight="700", fill=acc))
+        rendered.append(txt(x + 48, y + 36, title, font_size="19", font_weight="800", fill="#f1f5f9", letter_spacing="-0.02em"))
+        rendered.append(f'<rect x="{x + cw - bw - 20:.1f}" y="{y + 18}" width="{bw:.1f}" height="21" rx="10.5" fill="#0b1019" stroke="{acc}" stroke-opacity="0.6" stroke-width="1" />')
+        rendered.append(txt(x + cw - bw / 2 - 20, y + 32, badge, font_family=MONO, font_size="9", font_weight="700", fill=acc, text_anchor="middle", letter_spacing="0.06em"))
+        rendered.append(txt(x + 24, y + 68, l1, font_size="12.5", fill="#9aa7bd"))
+        rendered.append(txt(x + 24, y + 87, l2, font_size="12.5", fill="#9aa7bd"))
+        rendered.append(f'<line x1="{x + 24}" y1="{y + 111}" x2="{x + cw - 24}" y2="{y + 111}" stroke="#1f293a" stroke-width="1" />')
+        rendered.append(txt(x + 24, y + 132, stack, font_family=MONO, font_size="11", fill=acc))
+        rendered.append(txt(x + cw - 24, y + 132, "OPEN ↗", font_family=MONO, font_size="10.5", font_weight="700", fill="#7d8ba3", text_anchor="end"))
+
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="More Signature 3D Builds Deck">
+  <defs>
+    <clipPath id="mClip"><rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="18" /></clipPath>
+    <linearGradient id="mBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070a12" />
+      <stop offset="50%" stop-color="#0c1518" />
+      <stop offset="100%" stop-color="#070a12" />
+    </linearGradient>
+    {defs}
+  </defs>
+  <g clip-path="url(#mClip)">
+    <rect width="{w}" height="{h}" fill="url(#mBg)" />
+    {grid}
+    {txt(40, 38, "MORE BUILDS  ·  3D SHOWCASE", font_family=MONO, font_size="11.5", font_weight="700", fill="#a6e22e", letter_spacing="0.12em")}
+    {txt(w - 40, 38, "3D WEB  ·  LOCAL AI  ·  APPS", font_family=MONO, font_size="10.5", fill="#6e7c94", text_anchor="end", letter_spacing="0.06em")}
+    {"".join(rendered)}
+  </g>
+  <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="18" fill="none" stroke="#243044" stroke-width="1.4" />
+</svg>
+'''
+
+
+def build_labs() -> str:
+    w, h = 1000, 332
+    grid = perspective_grid(0, 90, 332, 1000, cols=16, rows=5, color="#ff5c8a", opacity=0.08)
+    labs = [
+        ("l1", "#f2c94c", "CTF", "ctf-writeups", "Shaastra CTF · NU11 H0R1Z0N"),
+        ("l2", "#58d5f5", "TRAFFIC", "Packet-sniffer", "Raw frames & IP protocol parser"),
+        ("l3", "#a6e22e", "RECON", "Port-scanner", "Mini-Nmap TCP flag discovery"),
+        ("l4", "#f5a623", "INPUT", "Key-logger", "Sessionized input event monitor"),
+        ("l5", "#ff5c8a", "CRYPTO", "Password-cracker", "MD5 / SHA-1 / SHA-256 + salt"),
+        ("l6", "#bc8cff", "AUDIT", "Password-analyzer", "Entropy & strength evaluation"),
+        ("l7", "#58d5f5", "NETSEC", "Reverse-shell", "Client-server socket lab"),
+        ("l8", "#f5a623", "MALWARE", "Malware-simulator", "Behavior & signature testbed"),
+    ]
+    defs = "".join(panel_defs(l[0], l[1]) for l in labs)
+    parts = []
+    cw, ch, gap = 218, 106, 16
+    for i, (gid, acc, tag, name, desc) in enumerate(labs):
+        col = i % 4
+        row = i // 4
+        x = 40 + col * (cw + gap)
+        y = 66 + row * (ch + 24)
+        parts.append(extruded_panel(x, y, cw, ch, 7, acc, gid, 13))
+        parts.append(f'<circle cx="{x + 18}" cy="{y + 24}" r="3.5" fill="{acc}" />')
+        parts.append(txt(x + 28, y + 27.5, tag, font_family=MONO, font_size="9.5", font_weight="700", fill=acc, letter_spacing="0.08em"))
+        parts.append(txt(x + 16, y + 58, name, font_family=MONO, font_size="13", font_weight="700", fill="#f1f5f9"))
+        parts.append(txt(x + 16, y + 80, desc, font_size="11.2", fill="#8b97ac"))
+
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="3D Security Labs and CTF Command Center">
+  <defs>
+    <clipPath id="lClip"><rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="18" /></clipPath>
+    <linearGradient id="lBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070a12" />
+      <stop offset="50%" stop-color="#140d18" />
+      <stop offset="100%" stop-color="#070a12" />
+    </linearGradient>
+    {defs}
+  </defs>
+  <g clip-path="url(#lClip)">
+    <rect width="{w}" height="{h}" fill="url(#lBg)" />
+    {grid}
+    {txt(40, 38, "SECURITY LABS & WRITEUPS  ·  8 MODULES", font_family=MONO, font_size="11.5", font_weight="700", fill="#ff5c8a", letter_spacing="0.12em")}
+    {txt(w - 40, 38, "OFFENSIVE  ·  DEFENSIVE  ·  CTF", font_family=MONO, font_size="10.5", fill="#6e7c94", text_anchor="end", letter_spacing="0.06em")}
+    {"".join(parts)}
+  </g>
+  <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="18" fill="none" stroke="#243044" stroke-width="1.4" />
+</svg>
+'''
+
+
+def build_pipeline() -> str:
+    w, h = 1000, 198
+    grid = perspective_grid(0, 72, 198, 1000, cols=18, rows=4, color="#58d5f5", opacity=0.09)
+    steps = [
+        ("n1", "#58d5f5", "01", "RECON", "Nmap · Slythexa"),
+        ("n2", "#ff5c8a", "02", "EXPLOIT", "Burp · ffuf · OWASP"),
+        ("n3", "#f2c94c", "03", "FORENSICS", "Wireshark · PCAP"),
+        ("n4", "#a6e22e", "04", "BUILD", "Python · FastAPI · TS"),
+        ("n5", "#bc8cff", "05", "DEFEND", "STRIDE · Hardening"),
+    ]
+    defs = "".join(panel_defs(s[0], s[1]) for s in steps)
+    parts = []
+    bw, gap = 164, 25
+    start_x = 40
+    # Connecting energy beam behind nodes
+    parts.append(f'<line x1="{start_x + bw / 2}" y1="112" x2="{start_x + 4 * (bw + gap) + bw / 2}" y2="112" stroke="#58d5f5" stroke-width="2" stroke-opacity="0.35" stroke-dasharray="5 5" />')
+    for i, (gid, acc, num, title, sub) in enumerate(steps):
+        x = start_x + i * (bw + gap)
+        y = 66
+        parts.append(extruded_panel(x, y, bw, 92, 7, acc, gid, 13))
+        parts.append(txt(x + bw / 2, y + 26, num, font_family=MONO, font_size="10.5", font_weight="700", fill=acc, text_anchor="middle", letter_spacing="0.1em"))
+        parts.append(txt(x + bw / 2, y + 50, title, font_family=MONO, font_size="14", font_weight="800", fill="#f1f5f9", text_anchor="middle", letter_spacing="0.06em"))
+        parts.append(txt(x + bw / 2, y + 72, sub, font_size="11", fill="#8b97ac", text_anchor="middle"))
+        if i < len(steps) - 1:
+            ax = x + bw + gap / 2
+            parts.append(txt(ax, y + 50, "›", font_family=MONO, font_size="20", fill=acc, text_anchor="middle"))
+
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="Security and Engineering Methodology Pipeline">
+  <defs>
+    <clipPath id="plClip"><rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="18" /></clipPath>
+    <linearGradient id="plBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070a12" />
+      <stop offset="50%" stop-color="#0c1322" />
+      <stop offset="100%" stop-color="#070a12" />
+    </linearGradient>
+    {defs}
+  </defs>
+  <g clip-path="url(#plClip)">
+    <rect width="{w}" height="{h}" fill="url(#plBg)" />
+    {grid}
+    {txt(40, 38, "WORKFLOW  ·  HOW I OPERATE", font_family=MONO, font_size="11.5", font_weight="700", fill="#58d5f5", letter_spacing="0.12em")}
+    {txt(w - 40, 38, "END-TO-END SECURITY & ENGINEERING", font_family=MONO, font_size="10.5", fill="#6e7c94", text_anchor="end", letter_spacing="0.06em")}
+    {"".join(parts)}
+  </g>
+  <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="18" fill="none" stroke="#243044" stroke-width="1.4" />
+</svg>
+'''
+
+
 def main() -> None:
     img_data = extract_banner_jpeg()
     ASSETS.mkdir(parents=True, exist_ok=True)
@@ -514,7 +769,11 @@ def main() -> None:
 
     (ASSETS / "hero-3d.svg").write_text(build_hero(img_data), encoding="utf-8")
     (ASSETS / "honors-3d.svg").write_text(build_honors(), encoding="utf-8")
+    (ASSETS / "experience-3d.svg").write_text(build_experience(), encoding="utf-8")
     (ASSETS / "projects-3d.svg").write_text(build_projects(), encoding="utf-8")
+    (ASSETS / "more-builds-3d.svg").write_text(build_more_builds(), encoding="utf-8")
+    (ASSETS / "labs-3d.svg").write_text(build_labs(), encoding="utf-8")
+    (ASSETS / "pipeline-3d.svg").write_text(build_pipeline(), encoding="utf-8")
     (ASSETS / "arsenal-3d.svg").write_text(build_security_arsenal(), encoding="utf-8")
     (ASSETS / "footer-3d.svg").write_text(build_footer(), encoding="utf-8")
     print(f"Generated {len(list(ASSETS.glob('*.svg')))} 3D SVGs in {ASSETS}")
