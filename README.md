@@ -15,7 +15,12 @@
 
   <br/><br/>
 
-  <!-- 02 · COMPUTATIONAL 3D PROJECTION MATH HUD -->
+  <!-- 02 · 3D TERMINAL DOSSIER -->
+  <img src="./assets/dossier-3d.svg" width="100%" alt="3D Glass Terminal Dossier and Node Telemetry" />
+
+  <br/><br/>
+
+  <!-- 03 · COMPUTATIONAL 3D PROJECTION MATH HUD -->
   <a href="./scripts/build_expert_3d.py"><img src="./assets/geometry-3d.svg" width="100%" alt="Computational 3D: Torus Mesh, Icosahedron Core, 4D Tesseract" /></a>
 
   <br/><br/>
@@ -110,7 +115,12 @@
 
   <br/><br/>
 
-  <!-- 13 · CONTRIBUTION SNAKE -->
+  <!-- 13 · VERIFIED MILESTONES TELEMETRY HUD -->
+  <img src="./assets/telemetry-3d.svg" width="100%" alt="Verified Milestones Radial Telemetry HUD" />
+
+  <br/><br/>
+
+  <!-- 14 · CONTRIBUTION SNAKE -->
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Ritzz-09/Ritzz-09/output/github-contribution-grid-snake-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Ritzz-09/Ritzz-09/output/github-contribution-grid-snake.svg" />

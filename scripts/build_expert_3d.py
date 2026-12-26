@@ -202,17 +202,20 @@ def build_geometry() -> str:
 
 
 def build_topology() -> str:
+    """True 3D rippling Gaussian heightmap shader mesh with animated polygon vertices."""
     w, h = 1000, 390
-    nx, ny = 24, 16
+    nx, ny = 16, 10
+    frames = 8
+    dur = "7s"
     peaks = [
-        (-1.15, 0.35, 1.35, 0.42, "WEB SEC", "#ff5c8a", "OWASP · Burp · ffuf", "3.6s"),
-        (-0.22, -0.35, 1.12, 0.44, "FORENSICS", "#f2c94c", "PCAP · Wireshark · OSINT", "4.2s"),
-        (0.55, 0.38, 1.28, 0.44, "LOCAL AI", "#58d5f5", "Ollama · RAG · OCR", "3.9s"),
-        (1.25, -0.25, 1.05, 0.40, "3D & WEB", "#a6e22e", "Three.js · 4D WebGL · TS", "4.5s"),
+        (-1.15, 0.35, 1.35, 0.44, "WEB SEC", "#ff5c8a", "OWASP · Burp · ffuf", "3.6s"),
+        (-0.22, -0.35, 1.12, 0.46, "FORENSICS", "#f2c94c", "PCAP · Wireshark · OSINT", "4.2s"),
+        (0.55, 0.38, 1.28, 0.46, "LOCAL AI", "#58d5f5", "Ollama · RAG · OCR", "3.9s"),
+        (1.25, -0.25, 1.05, 0.42, "3D & WEB", "#a6e22e", "Three.js · 4D WebGL · TS", "4.5s"),
     ]
 
-    def height(x: float, y: float) -> float:
-        z = 0.06 * math.sin(x * 2.2) * math.cos(y * 2.2)
+    def height(x: float, y: float, phase: float = 0.0) -> float:
+        z = 0.09 * math.sin(x * 2.4 + phase) * math.cos(y * 2.2 - phase * 0.5)
         for px, py, amp, sig, *_ in peaks:
             z += amp * math.exp(-((x - px) ** 2 + (y - py) ** 2) / (2 * sig * sig))
         return z
@@ -221,22 +224,35 @@ def build_topology() -> str:
     xs = [-2.0 + 4.0 * i / nx for i in range(nx + 1)]
     ys = [-1.2 + 2.4 * j / ny for j in range(ny + 1)]
 
-    grid = [
-        [(proj(rot3((x, y, height(x, y) * 0.85 - 0.15), rx, ry, rz), 500, 266, scale=168, cam_d=5.8), height(x, y)) for x in xs]
-        for y in ys
-    ]
+    frame_grids = []
+    for k in range(frames + 1):
+        phase = 2 * math.pi * k / frames
+        frame_grids.append([
+            [(proj(rot3((x, y, height(x, y, phase) * 0.85 - 0.15), rx, ry, rz), 500, 266, scale=168, cam_d=5.8), height(x, y, phase)) for x in xs]
+            for y in ys
+        ])
+
     quads = []
     for j in range(ny):
         for i in range(nx):
-            p00, z00 = grid[j][i]
-            p10, z10 = grid[j][i + 1]
-            p11, z11 = grid[j + 1][i + 1]
-            p01, z01 = grid[j + 1][i]
-            quads.append(((p00[2] + p10[2] + p11[2] + p01[2]) / 4, (z00 + z10 + z11 + z01) / 4, p00, p10, p11, p01))
+            p00, z00 = frame_grids[0][j][i]
+            p10, z10 = frame_grids[0][j][i + 1]
+            p11, z11 = frame_grids[0][j + 1][i + 1]
+            p01, z01 = frame_grids[0][j + 1][i]
+            depth = (p00[2] + p10[2] + p11[2] + p01[2]) / 4
+            az = (z00 + z10 + z11 + z01) / 4
+            pts_frames = []
+            for k in range(frames + 1):
+                q00 = frame_grids[k][j][i][0]
+                q10 = frame_grids[k][j][i + 1][0]
+                q11 = frame_grids[k][j + 1][i + 1][0]
+                q01 = frame_grids[k][j + 1][i][0]
+                pts_frames.append(f"{q00[0]:.1f},{q00[1]:.1f} {q10[0]:.1f},{q10[1]:.1f} {q11[0]:.1f},{q11[1]:.1f} {q01[0]:.1f},{q01[1]:.1f}")
+            quads.append((depth, az, pts_frames))
 
     quads.sort(key=lambda q: q[0])
     polys = []
-    for _, az, p00, p10, p11, p01 in quads:
+    for _, az, pts_frames in quads:
         t = max(0.0, min(1.0, (az + 0.05) / 1.35))
         if t < 0.35:
             fill, stroke = lerp_hex("#0a101f", "#122a44", t / 0.35), lerp_hex("#1c2b45", "#2c6b94", t / 0.35)
@@ -244,21 +260,24 @@ def build_topology() -> str:
             fill, stroke = lerp_hex("#122a44", "#1b4b66", (t - 0.35) / 0.35), lerp_hex("#2c6b94", "#58d5f5", (t - 0.35) / 0.35)
         else:
             fill, stroke = lerp_hex("#1b4b66", "#2c5f48", (t - 0.7) / 0.3), lerp_hex("#58d5f5", "#a6e22e", (t - 0.7) / 0.3)
-        pts = f"{p00[0]:.1f},{p00[1]:.1f} {p10[0]:.1f},{p10[1]:.1f} {p11[0]:.1f},{p11[1]:.1f} {p01[0]:.1f},{p01[1]:.1f}"
-        polys.append(f'<polygon points="{pts}" fill="{fill}" fill-opacity="0.88" stroke="{stroke}" stroke-width="0.65" stroke-opacity="0.82" />')
+        vals = ";".join(pts_frames)
+        polys.append(
+            f'<polygon points="{pts_frames[0]}" fill="{fill}" fill-opacity="0.88" stroke="{stroke}" stroke-width="0.75" stroke-opacity="0.84">'
+            f'<animate attributeName="points" values="{vals}" dur="{dur}" repeatCount="indefinite" /></polygon>'
+        )
 
     beacons = []
-    for idx, (px, py, amp, _, label, color, sub, dur) in enumerate(peaks):
-        pz = height(px, py)
+    for idx, (px, py, amp, _, label, color, sub, pdur) in enumerate(peaks):
+        pz = height(px, py, 0.0)
         sx, sy, _ = proj(rot3((px, py, pz * 0.85 - 0.15), rx, ry, rz), 500, 266, scale=168, cam_d=5.8)
         top_y = max(72, sy - (58 if idx % 2 == 0 else 78))
         beacons.append(
             f'<line x1="{sx:.1f}" y1="{sy:.1f}" x2="{sx:.1f}" y2="{top_y + 18:.1f}" stroke="{color}" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.85" />'
             f'<circle cx="{sx:.1f}" cy="{sy:.1f}" r="4.5" fill="{color}" />'
             f'<circle cx="{sx:.1f}" cy="{sy:.1f}" r="9" fill="{color}" opacity="0.25">'
-            f'<animate attributeName="r" values="5;16;5" dur="{dur}" repeatCount="indefinite" />'
-            f'<animate attributeName="opacity" values="0.5;0.05;0.5" dur="{dur}" repeatCount="indefinite" /></circle>'
-            f'<g><animateTransform attributeName="transform" type="translate" values="0,0;0,-4;0,0" dur="{dur}" repeatCount="indefinite" />'
+            f'<animate attributeName="r" values="5;16;5" dur="{pdur}" repeatCount="indefinite" />'
+            f'<animate attributeName="opacity" values="0.5;0.05;0.5" dur="{pdur}" repeatCount="indefinite" /></circle>'
+            f'<g><animateTransform attributeName="transform" type="translate" values="0,0;0,-4;0,0" dur="{pdur}" repeatCount="indefinite" />'
             f'<rect x="{sx - 68:.1f}" y="{top_y - 18:.1f}" width="136" height="36" rx="9" fill="#0b101b" fill-opacity="0.94" stroke="{color}" stroke-opacity="0.78" stroke-width="1.1" />'
             + txt(sx, top_y - 3, label, font_family=MONO, font_size="10.5", font_weight="700", fill=color, text_anchor="middle", letter_spacing="0.08em")
             + txt(sx, top_y + 11, sub, font_size="9.5", fill="#9aa7bd", text_anchor="middle")
@@ -286,19 +305,15 @@ def build_topology() -> str:
   <g clip-path="url(#tClip)">
     <rect width="{w}" height="{h}" fill="url(#tBg)" />
     <rect width="{w}" height="{h}" fill="url(#tHalo)" />
-    {txt(40, 38, "3D SKILL TOPOLOGY  ·  GAUSSIAN HEIGHTMAP MESH", font_family=MONO, font_size="11.5", font_weight="700", fill="#58d5f5", letter_spacing="0.12em")}
-    {txt(w - 40, 38, "PAINTER SORTED  ·  384 POLYGONS  ·  LIVE SCAN", font_family=MONO, font_size="10", fill="#6e7c94", text_anchor="end", letter_spacing="0.04em")}
-    <g>
-      <animateTransform attributeName="transform" type="translate" values="0,0;0,-3;0,0" dur="6s" repeatCount="indefinite" />
-      {"".join(polys)}
-    </g>
-    <!-- Radar scan sweep across terrain -->
+    {txt(40, 38, "3D SKILL TOPOLOGY  ·  LIVE WAVE HEIGHTMAP MESH", font_family=MONO, font_size="11.5", font_weight="700", fill="#58d5f5", letter_spacing="0.12em")}
+    {txt(w - 40, 38, "PAINTER SORTED  ·  160 DYNAMIC POLYGONS  ·  Z = ΣA·exp(-r²/2σ²)", font_family=MONO, font_size="10", fill="#6e7c94", text_anchor="end", letter_spacing="0.04em")}
+    {"".join(polys)}
     <rect x="-120" y="60" width="120" height="{h - 90}" fill="url(#tScan)">
       <animate attributeName="x" values="-120;1000;-120" dur="9s" repeatCount="indefinite" />
     </rect>
     {"".join(beacons)}
     {txt(40, h - 18, "CAM [rx=-52.7° rz=17.2°]  FOV 48°", font_family=MONO, font_size="9.5", fill="#556278")}
-    {txt(w - 40, h - 18, "LIVE LIDAR SWEEP", font_family=MONO, font_size="9.5", fill="#58d5f5", text_anchor="end")}
+    {txt(w - 40, h - 18, "LIVE WAVE SHADER + LIDAR", font_family=MONO, font_size="9.5", fill="#58d5f5", text_anchor="end")}
   </g>
   <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="18" fill="none" stroke="#243044" stroke-width="1.4" />
 </svg>
@@ -379,43 +394,60 @@ def build_exploded_stack() -> str:
 
 
 def build_orbit() -> str:
+    """True orbiting 3D constellation: all 9 systems + labels + tethers revolve continuously around the icosahedron core."""
     w, h = 1000, 376
     cx, cy = 500, 198
+    frames = 24
     orbits = [
-        (175, 58, -14, "#a6e22e", "9s", [(0.15, "ECHO"), (3.55, "Findra")]),
-        (280, 92, 11, "#58d5f5", "13s", [(0.85, "FloatChat"), (2.68, "Slythexa"), (4.55, "CredVault")]),
-        (392, 124, -6, "#bc8cff", "17s", [(0.12, "Museum of Almost"), (1.82, "Aizen"), (3.55, "Life-XP"), (5.18, "Codi Craft")]),
+        (175, 58, -14, "#a6e22e", "14s", [(0.15, "ECHO"), (3.30, "Findra")]),
+        (280, 92, 11, "#58d5f5", "22s", [(0.85, "FloatChat"), (2.94, "Slythexa"), (5.03, "CredVault")]),
+        (392, 124, -6, "#bc8cff", "32s", [(0.12, "Museum of Almost"), (1.69, "Aizen"), (3.26, "Life-XP"), (4.83, "Codi Craft")]),
     ]
     rings = []
     nodes = []
     for rx, ry, rot_deg, col, dur, items in orbits:
         ang = math.radians(rot_deg)
-        # Orbit ring + traveling photon along exact tilted ellipse
+        ca, sa = math.cos(ang), math.sin(ang)
         rings.append(
-            f'<g transform="rotate({rot_deg} {cx} {cy})">'
-            f'<ellipse cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}" fill="none" stroke="{col}" stroke-width="1.1" '
-            f'stroke-opacity="0.34" stroke-dasharray="4 5" />'
-            f'<path id="orb-{rx}" d="M {cx + rx},{cy} A {rx},{ry} 0 1,0 {cx - rx},{cy} A {rx},{ry} 0 1,0 {cx + rx},{cy}" fill="none" />'
-            f'<circle r="3.2" fill="#ffffff" opacity="0.85">'
-            f'<animateMotion dur="{dur}" repeatCount="indefinite"><mpath href="#orb-{rx}" /></animateMotion></circle>'
-            f'</g>'
+            f'<ellipse cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}" fill="none" stroke="{col}" stroke-width="1.15" '
+            f'stroke-opacity="0.34" stroke-dasharray="4 5" transform="rotate({rot_deg} {cx} {cy})" />'
         )
-        for idx, (theta, label) in enumerate(items):
-            lx = rx * math.cos(theta)
-            ly = ry * math.sin(theta)
-            px = cx + lx * math.cos(ang) - ly * math.sin(ang)
-            py = cy + lx * math.sin(ang) + ly * math.cos(ang)
-            bw = max(62, len(label) * 7.2 + 22)
-            beg = f"{idx * 0.7:.1f}s"
+
+        for theta0, label in items:
+            # Sample 24 points around the full 2π tilted 3D ellipse
+            pts = []
+            ops = []
+            for k in range(frames + 1):
+                th = theta0 + 2 * math.pi * k / frames
+                lx = rx * math.cos(th)
+                ly = ry * math.sin(th)
+                px = cx + lx * ca - ly * sa
+                py = cy + lx * sa + ly * ca
+                pts.append((px, py))
+                # Depth cue: bottom half of ellipse (sin(th) > 0) is closer to viewer -> brighter
+                ops.append(0.55 + 0.45 * (0.5 + 0.5 * math.sin(th)))
+
+            x0, y0 = pts[0]
+            x2v = ";".join(f"{px:.1f}" for px, _ in pts)
+            y2v = ";".join(f"{py:.1f}" for _, py in pts)
+            txv = ";".join(f"{px - x0:.1f},{py - y0:.1f}" for px, py in pts)
+            opv = ";".join(f"{op:.2f}" for op in ops)
+            bw = max(64, len(label) * 7.2 + 22)
+
+            # Tether line tracking the orbiting planet
             nodes.append(
-                f'<line x1="{cx}" y1="{cy}" x2="{px:.1f}" y2="{py:.1f}" stroke="{col}" stroke-width="0.7" stroke-opacity="0.22" />'
-                f'<circle cx="{px:.1f}" cy="{py:.1f}" r="9" fill="{col}" opacity="0.2">'
-                f'<animate attributeName="r" values="6;14;6" dur="3.4s" begin="{beg}" repeatCount="indefinite" />'
-                f'<animate attributeName="opacity" values="0.4;0.06;0.4" dur="3.4s" begin="{beg}" repeatCount="indefinite" /></circle>'
-                f'<circle cx="{px:.1f}" cy="{py:.1f}" r="4.5" fill="{col}" />'
-                f'<g><animateTransform attributeName="transform" type="translate" values="0,0;0,-3;0,0" dur="3.8s" begin="{beg}" repeatCount="indefinite" />'
-                f'<rect x="{px - bw / 2:.1f}" y="{py - 30:.1f}" width="{bw:.1f}" height="21" rx="10.5" fill="#0b101b" fill-opacity="0.92" stroke="{col}" stroke-opacity="0.75" stroke-width="1" />'
-                + txt(px, py - 16, label, font_family=MONO, font_size="9.5", font_weight="700", fill="#f1f5f9", text_anchor="middle")
+                f'<line x1="{cx}" y1="{cy}" x2="{x0:.1f}" y2="{y0:.1f}" stroke="{col}" stroke-width="0.85" stroke-opacity="0.24">'
+                f'<animate attributeName="x2" values="{x2v}" dur="{dur}" repeatCount="indefinite" />'
+                f'<animate attributeName="y2" values="{y2v}" dur="{dur}" repeatCount="indefinite" /></line>'
+            )
+            # Orbiting planet dot + upright pill label with 3D front/back depth opacity
+            nodes.append(
+                f'<g><animateTransform attributeName="transform" type="translate" values="{txv}" dur="{dur}" repeatCount="indefinite" />'
+                f'<animate attributeName="opacity" values="{opv}" dur="{dur}" repeatCount="indefinite" />'
+                f'<circle cx="{x0:.1f}" cy="{y0:.1f}" r="9" fill="{col}" opacity="0.24" />'
+                f'<circle cx="{x0:.1f}" cy="{y0:.1f}" r="4.6" fill="{col}" />'
+                f'<rect x="{x0 - bw / 2:.1f}" y="{y0 - 30:.1f}" width="{bw:.1f}" height="21" rx="10.5" fill="#0b101b" fill-opacity="0.94" stroke="{col}" stroke-opacity="0.82" stroke-width="1" />'
+                + txt(x0, y0 - 16, label, font_family=MONO, font_size="9.5", font_weight="700", fill="#f1f5f9", text_anchor="middle")
                 + '</g>'
             )
 
@@ -440,7 +472,7 @@ def build_orbit() -> str:
       <animate attributeName="r" values="98;124;98" dur="5s" repeatCount="indefinite" />
     </circle>
     {txt(40, 38, "ECOSYSTEM MAP  ·  LIVE 3D ORBITAL CONSTELLATION", font_family=MONO, font_size="11.5", font_weight="700", fill="#58d5f5", letter_spacing="0.12em")}
-    {txt(w - 40, 38, "3 ORBITS  ·  9 ACTIVE SYSTEMS", font_family=MONO, font_size="10", fill="#6e7c94", text_anchor="end", letter_spacing="0.06em")}
+    {txt(w - 40, 38, "3 ORBITS  ·  9 REVOLVING SYSTEMS", font_family=MONO, font_size="10", fill="#6e7c94", text_anchor="end", letter_spacing="0.06em")}
     {"".join(rings)}
     {core}
     {txt(cx, cy + 54, "RITZZ-09", font_family=MONO, font_size="10.5", font_weight="800", fill="#e6edf3", text_anchor="middle", letter_spacing="0.18em")}

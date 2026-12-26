@@ -818,10 +818,154 @@ def build_footer() -> str:
 '''
 
 
+def build_dossier() -> str:
+    """3D glassmorphic terminal dossier with live status telemetry and oscilloscope bars."""
+    w, h = 1000, 366
+    grid = perspective_grid(0, 120, 366, 1000, cols=16, rows=5, color="#a6e22e", opacity=0.07)
+    lines = [
+        ("[+]", "OPERATOR", "Rithish S P  (@Ritzz-09)", "#ffffff"),
+        ("[+]", "ACADEMICS", "B.E. CSE · Jerusalem College of Engineering", "#e6edf3"),
+        ("[+]", "PODIUMS", "1st ISACA CTF '26 · 3rd CYBER-X HUNT · 3rd HackerRank", "#f2c94c"),
+        ("[+]", "INTERNSHIPS", "ELEVATE (SDE) · EdVyro · Networkwalks · Thiranex", "#bc8cff"),
+        ("[+]", "SPECIALTY", "Web Exploitation · Digital Forensics · Local AI", "#58d5f5"),
+        ("[+]", "CTF TEAMS", "FLAGGERS UNITED · NU11 H0R1Z0N", "#a6e22e"),
+        ("[+]", "LIVE APPS", "ECHO (Vercel) · Museum of Almost · Life-XP", "#a6e22e"),
+    ]
+    rows_svg = []
+    for i, (tag, key, val, vc) in enumerate(lines):
+        y = 148 + i * 26
+        rows_svg.append(txt(64, y, tag, font_family=MONO, font_size="12", font_weight="700", fill="#ff5c8a"))
+        rows_svg.append(txt(96, y, f"{key:<11}", font_family=MONO, font_size="12", font_weight="700", fill="#6e7c94"))
+        rows_svg.append(txt(196, y, ":", font_family=MONO, font_size="12", fill="#475569"))
+        rows_svg.append(txt(212, y, val, font_family=MONO, font_size="12", fill=vc))
+
+    # Live animated spectrum equalizer on right panel
+    eq_bars = []
+    eq_colors = ["#58d5f5", "#a6e22e", "#bc8cff", "#f2c94c", "#ff5c8a", "#58d5f5", "#a6e22e", "#bc8cff"]
+    for i, col in enumerate(eq_colors):
+        bx = 738 + i * 24
+        h1 = 18 + (i * 13) % 34
+        h2 = 52 - (i * 9) % 28
+        y_base = 278
+        dur = f"{1.4 + (i % 4) * 0.35:.2f}s"
+        eq_bars.append(
+            f'<rect x="{bx}" y="{y_base - h1}" width="12" height="{h1}" rx="3" fill="{col}" fill-opacity="0.82">'
+            f'<animate attributeName="height" values="{h1};{h2};{h1}" dur="{dur}" repeatCount="indefinite" />'
+            f'<animate attributeName="y" values="{y_base - h1};{y_base - h2};{y_base - h1}" dur="{dur}" repeatCount="indefinite" />'
+            f'</rect>'
+        )
+
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="3D Terminal Dossier">
+  <defs>
+    <clipPath id="dClip"><rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="18" /></clipPath>
+    <linearGradient id="dBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070a12" />
+      <stop offset="50%" stop-color="#0a131a" />
+      <stop offset="100%" stop-color="#070a12" />
+    </linearGradient>
+    {panel_defs("dos", "#a6e22e")}
+    {panel_defs("hud", "#58d5f5")}
+  </defs>
+  <g clip-path="url(#dClip)">
+    <rect width="{w}" height="{h}" fill="url(#dBg)" />
+    {grid}
+    {txt(40, 34, "TERMINAL DOSSIER  ·  LIVE SYSTEM INSPECT", font_family=MONO, font_size="11.5", font_weight="700", fill="#a6e22e", letter_spacing="0.12em")}
+    {txt(w - 40, 34, "PID 1337  ·  SHELL: ZSH  ·  ACTIVE", font_family=MONO, font_size="10", fill="#6e7c94", text_anchor="end", letter_spacing="0.06em")}
+
+    <!-- Left 3D Glass Terminal Window -->
+    {extruded_panel(40, 52, 650, 290, 9, "#a6e22e", "dos", 14, "7.5s", "0s")}
+    <line x1="41" y1="88" x2="689" y2="88" stroke="#1f293a" stroke-width="1" />
+    <circle cx="62" cy="70" r="4.5" fill="#ff5c8a" />
+    <circle cx="77" cy="70" r="4.5" fill="#f2c94c" />
+    <circle cx="92" cy="70" r="4.5" fill="#a6e22e" />
+    {txt(112, 74, "ritzz-09@sec-node: ~/dossier (zsh)", font_family=MONO, font_size="11", fill="#8b97ac")}
+    {txt(670, 74, "READ-ONLY", font_family=MONO, font_size="9.5", fill="#a6e22e", text_anchor="end", letter_spacing="0.08em")}
+
+    <text x="64" y="118" font-family="{MONO}" font-size="12.5" fill="#58d5f5">$ <tspan fill="#ffffff">./identity_dossier.sh --inspect --3d</tspan></text>
+    {"".join(rows_svg)}
+    <text x="64" y="328" font-family="{MONO}" font_size="12" fill="#a6e22e">$ <tspan fill="#8b97ac">awaiting_mission --ready</tspan></text>
+    <rect x="258" y="317" width="7" height="13" rx="1" fill="#a6e22e">
+      <animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite" />
+    </rect>
+
+    <!-- Right 3D Live Signal HUD Card -->
+    {extruded_panel(710, 52, 250, 290, 9, "#58d5f5", "hud", 14, "7.5s", "2.5s")}
+    {pulse_dot(732, 76, 3.8, "#58d5f5", "2.2s")}
+    {txt(744, 80, "NODE TELEMETRY", font_family=MONO, font_size="10.5", font_weight="700", fill="#58d5f5", letter_spacing="0.08em")}
+    <line x1="728" y1="96" x2="942" y2="96" stroke="#1f293a" stroke-width="1" />
+
+    {txt(732, 122, "3× PODIUM WINS (2026)", font_family=MONO, font_size="11", font_weight="700", fill="#f2c94c")}
+    {txt(732, 142, "4× INTERNSHIP TRACKS", font_family=MONO, font_size="11", font_weight="700", fill="#bc8cff")}
+    {txt(732, 162, "8× SECURITY LAB REPOS", font_family=MONO, font_size="11", font_weight="700", fill="#ff5c8a")}
+    {txt(732, 182, "23× PUBLIC REPOSITORIES", font_family=MONO, font_size="11", font_weight="700", fill="#a6e22e")}
+
+    <line x1="728" y1="202" x2="942" y2="202" stroke="#1f293a" stroke-width="1" />
+    {txt(732, 218, "LIVE SIGNAL BUS", font_family=MONO, font_size="9.5", font_weight="700", fill="#6e7c94", letter_spacing="0.08em")}
+    {"".join(eq_bars)}
+    <line x1="732" y1="282" x2="938" y2="282" stroke="#243044" stroke-width="1" />
+    {txt(732, 310, "STATUS: ONLINE · VERIFIED", font_family=MONO, font_size="10.5", fill="#a6e22e")}
+    {txt(732, 326, "TZ: IST (+05:30) · INDIA", font_family=MONO, font_size="10", fill="#7d8ba3")}
+  </g>
+  <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="18" fill="none" stroke="#243044" stroke-width="1.4" />
+</svg>
+'''
+
+
+def build_telemetry() -> str:
+    """4 animated 3D radial ring gauges displaying verified real profile milestones."""
+    w, h = 1000, 232
+    grid = perspective_grid(0, 74, 232, 1000, cols=16, rows=4, color="#a6e22e", opacity=0.08)
+    gauges = [
+        ("g1", 40, "#f2c94c", "3×", "PODIUM FINISHES", "ISACA · CyberX · HackerRank", 210, "0s"),
+        ("g2", 274, "#bc8cff", "4×", "INTERNSHIPS", "ELEVATE · EdVyro · NW · Thiranex", 224, "0.6s"),
+        ("g3", 508, "#ff5c8a", "8×", "SECURITY LABS", "Recon · Sniffer · Cracker · CTF", 236, "1.2s"),
+        ("g4", 742, "#58d5f5", "23", "PUBLIC REPOS", "Live Apps · AI · Toolkits", 252, "1.8s"),
+    ]
+    defs = "".join(panel_defs(g[0], g[2]) for g in gauges)
+    parts = []
+    r = 38
+    circ = 2 * 3.14159 * r
+    for gid, x, acc, big, label, sub, dash, beg in gauges:
+        cx, cy = x + 109, 120
+        parts.append(extruded_panel(x, 60, 218, 152, 8, acc, gid, 14, "7.5s", beg))
+        parts.append(f'<circle cx="{cx}" cy="{cy - 10}" r="{r}" fill="none" stroke="#1b2436" stroke-width="6" />')
+        parts.append(
+            f'<circle cx="{cx}" cy="{cy - 10}" r="{r}" fill="none" stroke="{acc}" stroke-width="6" stroke-linecap="round" '
+            f'stroke-dasharray="{dash} {circ:.1f}" transform="rotate(-90 {cx} {cy - 10})">'
+            f'<animate attributeName="stroke-dasharray" values="0 {circ:.1f};{dash} {circ:.1f}" dur="1.8s" begin="{beg}" fill="freeze" />'
+            f'<animate attributeName="stroke-opacity" values="0.75;1;0.75" dur="3.5s" begin="{beg}" repeatCount="indefinite" /></circle>'
+        )
+        parts.append(txt(cx, cy - 3, big, font_family=MONO, font_size="22", font_weight="800", fill="#ffffff", text_anchor="middle"))
+        parts.append(txt(cx, cy + 48, label, font_family=MONO, font_size="10.5", font_weight="700", fill=acc, text_anchor="middle", letter_spacing="0.08em"))
+        parts.append(txt(cx, cy + 66, sub, font_size="10.2", fill="#8b97ac", text_anchor="middle"))
+
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="Verified Engineering and Security Milestones HUD">
+  <defs>
+    <clipPath id="tmClip"><rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="18" /></clipPath>
+    <linearGradient id="tmBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070a12" />
+      <stop offset="50%" stop-color="#0c1320" />
+      <stop offset="100%" stop-color="#070a12" />
+    </linearGradient>
+    {defs}
+  </defs>
+  <g clip-path="url(#tmClip)">
+    <rect width="{w}" height="{h}" fill="url(#tmBg)" />
+    {grid}
+    {txt(40, 38, "METRICS HUD  ·  VERIFIED MILESTONES", font_family=MONO, font_size="11.5", font_weight="700", fill="#a6e22e", letter_spacing="0.12em")}
+    {txt(w - 40, 38, "LIVE ANIMATED RADIAL GAUGES", font_family=MONO, font_size="10", fill="#6e7c94", text_anchor="end", letter_spacing="0.06em")}
+    {"".join(parts)}
+  </g>
+  <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="18" fill="none" stroke="#243044" stroke-width="1.4" />
+</svg>
+'''
+
+
 def main() -> None:
     img_data = extract_banner_jpeg()
     ASSETS.mkdir(parents=True, exist_ok=True)
     (ASSETS / "hero-3d.svg").write_text(build_hero(img_data), encoding="utf-8")
+    (ASSETS / "dossier-3d.svg").write_text(build_dossier(), encoding="utf-8")
     (ASSETS / "honors-3d.svg").write_text(build_honors(), encoding="utf-8")
     (ASSETS / "experience-3d.svg").write_text(build_experience(), encoding="utf-8")
     (ASSETS / "projects-3d.svg").write_text(build_projects(), encoding="utf-8")
@@ -829,8 +973,9 @@ def main() -> None:
     (ASSETS / "labs-3d.svg").write_text(build_labs(), encoding="utf-8")
     (ASSETS / "pipeline-3d.svg").write_text(build_pipeline(), encoding="utf-8")
     (ASSETS / "arsenal-3d.svg").write_text(build_security_arsenal(), encoding="utf-8")
+    (ASSETS / "telemetry-3d.svg").write_text(build_telemetry(), encoding="utf-8")
     (ASSETS / "footer-3d.svg").write_text(build_footer(), encoding="utf-8")
-    print("Generated 9 animated 3D SVGs in", ASSETS)
+    print("Generated 11 animated 3D SVGs in", ASSETS)
 
 
 if __name__ == "__main__":
