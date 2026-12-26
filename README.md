@@ -30,9 +30,9 @@
 
 | Rank | Achievement | Organizer & Details | Proof |
 | :--- | :--- | :--- | :--- |
-| **1st** | **ISACA CTF 2026** *(Secure AI Summit)* | ISACA Trivandrum Chapter · Lemon Tree Premier · Team **FLAGGERS UNITED** · 19 Sep 2026 | [LinkedIn Post & Cert ↗](https://www.linkedin.com/feed/update/urn:li:activity:7507331341433249792/) |
-| **3rd** | **CYBER-X HUNT** *(National Level CTF)* | Dept. of CSE (Cyber Security), Dhanalakshmi Srinivasan College of Engineering & Technology · 24 Sep 2026 | Certificate on file |
-| **3rd** | **Problem Solving & Competitive Programming** | HackerRank · 17 May 2026 | Certificate on file |
+| **1st** | **ISACA CTF 2026** *(Secure AI Summit)* | ISACA Trivandrum Chapter · Lemon Tree Premier · Team **FLAGGERS UNITED** · 19 Sep 2026 | [Cert ↗](./certs/isaca-ctf-2026.pdf) · [LinkedIn ↗](https://www.linkedin.com/feed/update/urn:li:activity:7507331341433249792/) |
+| **3rd** | **CYBER-X HUNT** *(National Level CTF)* | Dept. of CSE (Cyber Security), Dhanalakshmi Srinivasan College of Engineering & Technology · 24 Sep 2026 | [Cert ↗](./certs/cyber-x-hunt-2026.pdf) |
+| **3rd** | **Problem Solving & Competitive Programming** | HackerRank · 17 May 2026 | [Cert ↗](./certs/hackerrank-2026.pdf) |
 
 > Also publishing CTF solutions in [ctf-writeups](https://github.com/Ritzz-09/ctf-writeups) *(Shaastra CTF — Team **NU11 H0R1Z0N**)*.
 
