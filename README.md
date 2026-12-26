@@ -1,6 +1,6 @@
 <div align="center">
 
-  <!-- 3D HERO STAGE -->
+  <!-- 01 · 3D HERO STAGE -->
   <img src="./assets/hero-3d.svg" width="100%" alt="Rithish S P — Security Analyst, CTF Winner, Builder" />
 
   <br/>
@@ -15,7 +15,12 @@
 
   <br/><br/>
 
-  <!-- 3D HONORS PODIUM STAGE -->
+  <!-- 02 · COMPUTATIONAL 3D PROJECTION MATH HUD -->
+  <img src="./assets/geometry-3d.svg" width="100%" alt="Computational 3D: Torus Mesh, Icosahedron Core, 4D Tesseract" />
+
+  <br/><br/>
+
+  <!-- 03 · 3D HONORS PODIUM STAGE -->
   <img src="./assets/honors-3d.svg" width="100%" alt="2026 Podium Honors: 1st ISACA CTF 2026, 3rd CYBER-X HUNT CTF, 3rd HackerRank Competitive Programming" />
 
   <p>
@@ -27,7 +32,7 @@
 
   <br/>
 
-  <!-- 3D EXPERIENCE & 4 INTERNSHIPS -->
+  <!-- 04 · 3D EXPERIENCE & 4 INTERNSHIPS -->
   <img src="./assets/experience-3d.svg" width="100%" alt="4 Internships: ELEVATE SDE, EdVyro Cybersecurity, Networkwalks Cybersecurity, Thiranex Cybersecurity" />
 
   <p>
@@ -39,7 +44,12 @@
 
   <br/>
 
-  <!-- 3D FLAGSHIP PROJECTS DECK -->
+  <!-- 05 · 3D ORBITAL ECOSYSTEM CONSTELLATION -->
+  <img src="./assets/orbit-3d.svg" width="100%" alt="3D Orbital Constellation of 9 Active Systems" />
+
+  <br/><br/>
+
+  <!-- 06 · 3D FLAGSHIP PROJECTS DECK -->
   <img src="./assets/projects-3d.svg" width="100%" alt="Flagship 3D Projects Deck: ECHO, Findra, FloatChat, Slythexa" />
 
   <p>
@@ -51,7 +61,7 @@
 
   <br/>
 
-  <!-- 3D MORE BUILDS SHOWCASE -->
+  <!-- 07 · 3D MORE BUILDS SHOWCASE -->
   <img src="./assets/more-builds-3d.svg" width="100%" alt="More Signature Builds: Museum of Almost, Aizen, Life-XP, Codi Craft" />
 
   <p>
@@ -64,7 +74,7 @@
 
   <br/>
 
-  <!-- 3D SECURITY LABS & CTF COMMAND CENTER -->
+  <!-- 08 · 3D SECURITY LABS & CTF COMMAND CENTER -->
   <img src="./assets/labs-3d.svg" width="100%" alt="Security Labs and CTF Writeups Command Center" />
 
   <p>
@@ -80,17 +90,27 @@
 
   <br/>
 
-  <!-- 3D METHODOLOGY PIPELINE -->
+  <!-- 09 · 3D GAUSSIAN SKILL TOPOLOGY HEIGHTMAP -->
+  <img src="./assets/topology-3d.svg" width="100%" alt="3D Skill Topology Gaussian Heightmap Mesh" />
+
+  <br/><br/>
+
+  <!-- 10 · EXPLODED ISOMETRIC 4-LAYER STACK -->
+  <img src="./assets/stack-exploded-3d.svg" width="100%" alt="Exploded Isometric 4-Layer Systems Architecture" />
+
+  <br/><br/>
+
+  <!-- 11 · 3D METHODOLOGY PIPELINE -->
   <img src="./assets/pipeline-3d.svg" width="100%" alt="Security and Engineering Methodology: Recon, Exploit, Forensics, Build, Defend" />
 
   <br/><br/>
 
-  <!-- 3D EXTRUDED TECH STACK MONOLITH -->
+  <!-- 12 · 3D EXTRUDED TECH STACK MONOLITH -->
   <img src="./assets/arsenal-3d.svg" width="100%" alt="3D Tech Stack and Security Arsenal" />
 
   <br/><br/>
 
-  <!-- CONTRIBUTION SNAKE -->
+  <!-- 13 · CONTRIBUTION SNAKE -->
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Ritzz-09/Ritzz-09/output/github-contribution-grid-snake-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Ritzz-09/Ritzz-09/output/github-contribution-grid-snake.svg" />
@@ -99,7 +119,11 @@
 
   <br/><br/>
 
-  <!-- 3D HORIZON FOOTER -->
+  <!-- 14 · 3D CONNECT CTA & HORIZON FOOTER -->
+  <a href="https://www.linkedin.com/in/rithish-s-p/"><img src="./assets/connect-3d.svg" width="100%" alt="Open to collaboration — LinkedIn, Email, GitHub" /></a>
+
+  <br/><br/>
+
   <img src="./assets/footer-3d.svg" width="100%" alt="Build, Analyze, Inspect, Defend — Rithish S P" />
 
 </div>
