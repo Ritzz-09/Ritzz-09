@@ -145,13 +145,13 @@ def hero_status_typing() -> str:
     prefix = "$ ./status.sh → "
     plen = 16
     cw = 7.25
-    dur = "10.5s"
+    dur = "21s"
     clips, texts, cur_t, cur_x = [], [], [0.0], [4.0]
     for idx, (text_esc, n_chars, color) in enumerate(phrases):
         t_start = idx / 3.0
-        t_type_end = t_start + 0.17
-        t_hold_end = t_start + 0.31
-        t_clear = t_start + 0.325
+        t_type_end = t_start + 0.21
+        t_hold_end = t_start + 0.315
+        t_clear = t_start + 0.328
         total_chars = plen + n_chars
         kt = [0.0] if t_start > 0 else []
         wv = [0.0] if t_start > 0 else []
@@ -890,17 +890,17 @@ def build_dossier() -> str:
         ("[+]", "CTF TEAMS", "FLAGGERS UNITED · NU11 H0R1Z0N", "#a6e22e"),
         ("[+]", "LIVE APPS", "ECHO (Vercel) · Museum of Almost · Life-XP", "#a6e22e"),
     ]
-    total_dur = "14s"
+    total_dur = "30s"
     line_specs = [
-        (100, 107, 38, 0.005, 0.075),
-        (130, 137, 45, 0.085, 0.165),
-        (156, 163, 57, 0.175, 0.265),
-        (182, 189, 68, 0.275, 0.380),
-        (208, 215, 65, 0.390, 0.490),
-        (234, 241, 63, 0.500, 0.595),
-        (260, 267, 47, 0.605, 0.680),
-        (286, 293, 59, 0.690, 0.775),
-        (310, 317, 26, 0.785, 0.840),
+        (100, 107, 38, 0.010, 0.130),
+        (130, 137, 45, 0.150, 0.225),
+        (156, 163, 57, 0.235, 0.320),
+        (182, 189, 68, 0.330, 0.425),
+        (208, 215, 65, 0.435, 0.525),
+        (234, 241, 63, 0.535, 0.620),
+        (260, 267, 47, 0.630, 0.695),
+        (286, 293, 59, 0.705, 0.780),
+        (310, 317, 26, 0.790, 0.870),
     ]
     cw = 7.22
     clip_defs = []
@@ -976,7 +976,7 @@ def build_dossier() -> str:
     <rect width="{w}" height="{h}" fill="url(#dBg)" />
     {grid}
     {txt(40, 34, "TERMINAL DOSSIER  ·  LOOPING LIVE TYPING", font_family=MONO, font_size="11.5", font_weight="700", fill="#a6e22e", letter_spacing="0.12em")}
-    {txt(w - 40, 34, "PID 1337  ·  SHELL: ZSH  ·  LOOP: 14S", font_family=MONO, font_size="10", fill="#6e7c94", text_anchor="end", letter_spacing="0.06em")}
+    {txt(w - 40, 34, "PID 1337  ·  SHELL: ZSH  ·  LOOP: 30S", font_family=MONO, font_size="10", fill="#6e7c94", text_anchor="end", letter_spacing="0.06em")}
 
     <!-- Left 3D Glass Terminal Window -->
     {extruded_panel(40, 52, 650, 290, 9, "#a6e22e", "dos", 14, "7.5s", "0s")}

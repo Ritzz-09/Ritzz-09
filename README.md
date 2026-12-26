@@ -1,7 +1,7 @@
 <div align="center">
 
   <!-- 01 · 3D HERO STAGE -->
-  <img src="https://raw.githubusercontent.com/Ritzz-09/Ritzz-09/main/assets/hero-3d.svg?v=4" width="100%" alt="Rithish S P — Cybersecurity Analyst and Software Developer" />
+  <img src="https://raw.githubusercontent.com/Ritzz-09/Ritzz-09/main/assets/hero-3d.svg?v=5" width="100%" alt="Rithish S P — Cybersecurity Analyst and Software Developer" />
 
   <br/>
 
@@ -16,7 +16,7 @@
   <br/><br/>
 
   <!-- 02 · 3D TERMINAL DOSSIER -->
-  <img src="https://raw.githubusercontent.com/Ritzz-09/Ritzz-09/main/assets/dossier-3d.svg?v=3" width="100%" alt="3D Glass Terminal Dossier and Node Telemetry" />
+  <img src="https://raw.githubusercontent.com/Ritzz-09/Ritzz-09/main/assets/dossier-3d.svg?v=4" width="100%" alt="3D Glass Terminal Dossier and Node Telemetry" />
 
   <br/><br/>
 
