@@ -135,6 +135,64 @@ def extract_banner_jpeg() -> str:
     return m.group(1)
 
 
+
+def hero_status_typing() -> str:
+    phrases = [
+        ("building &amp; breaking things safely", 33, "#a6e22e"),
+        ("hunting web vulns &amp; CTF flags", 29, "#58d5f5"),
+        ("shipping 3D web &amp; local AI", 26, "#bc8cff"),
+    ]
+    prefix = "$ ./status.sh → "
+    plen = 16
+    cw = 7.25
+    dur = "10.5s"
+    clips, texts, cur_t, cur_x = [], [], [0.0], [4.0]
+    for idx, (text_esc, n_chars, color) in enumerate(phrases):
+        t_start = idx / 3.0
+        t_type_end = t_start + 0.17
+        t_hold_end = t_start + 0.31
+        t_clear = t_start + 0.325
+        total_chars = plen + n_chars
+        kt = [0.0] if t_start > 0 else []
+        wv = [0.0] if t_start > 0 else []
+        for c in range(total_chars + 1):
+            frac = t_start + (t_type_end - t_start) * (c / total_chars)
+            w_px = c * cw + 2
+            kt.append(frac)
+            wv.append(w_px)
+            if frac > cur_t[-1]:
+                cur_t.append(frac)
+                cur_x.append(2 + w_px)
+        kt.extend([t_hold_end, t_clear])
+        wv.extend([total_chars * cw + 14, 0.0])
+        if idx < 2:
+            kt.append(1.0)
+            wv.append(0.0)
+        else:
+            kt[-1] = 1.0
+        kt_s = ";".join(f"{v:.4f}" for v in kt)
+        wv_s = ";".join(f"{v:.1f}" for v in wv)
+        clips.append(
+            f'<clipPath id="heroStatus{idx}"><rect x="2" y="280" width="0" height="22">'
+            f'<animate attributeName="width" calcMode="discrete" values="{wv_s}" keyTimes="{kt_s}" dur="{dur}" repeatCount="indefinite" />'
+            f'</rect></clipPath>'
+        )
+        texts.append(
+            f'<g clip-path="url(#heroStatus{idx})">'
+            f'<text x="2" y="294" class="mono" font-size="12" fill="#6e7c94">{prefix}<tspan fill="{color}">{text_esc}</tspan></text>'
+            f'</g>'
+        )
+    cur_t.append(1.0)
+    cur_x.append(4.0)
+    ct_s = ";".join(f"{v:.4f}" for v in cur_t)
+    cx_s = ";".join(f"{v:.1f}" for v in cur_x)
+    cursor = (
+        f'<rect class="blink" x="4.0" y="283" width="7" height="13" rx="1" fill="#a6e22e">'
+        f'<animate attributeName="x" calcMode="discrete" values="{cx_s}" keyTimes="{ct_s}" dur="{dur}" repeatCount="indefinite" />'
+        f'</rect>'
+    )
+    return "".join(clips) + "".join(texts) + cursor
+
 def build_hero(img_data: str) -> str:
     w, h = 1000, 400
     grid = perspective_grid(0, 265, 400, 1000, cols=18, rows=6, color="#58d5f5", opacity=0.18)
@@ -254,21 +312,7 @@ def build_hero(img_data: str) -> str:
         {txt(304, 36, "Cybersec & SDE", font_size="10.5", fill="#8b97ac")}
       </g>
 
-      <clipPath id="heroStatus0"><rect x="2" y="280" width="0" height="22"><animate attributeName="width" values="0;400;400;0;0" keyTimes="0;0.14;0.31;0.33;1" dur="10.5s" repeatCount="indefinite" /></rect></clipPath>
-      <clipPath id="heroStatus1"><rect x="2" y="280" width="0" height="22"><animate attributeName="width" values="0;0;400;400;0;0" keyTimes="0;0.34;0.48;0.64;0.66;1" dur="10.5s" repeatCount="indefinite" /></rect></clipPath>
-      <clipPath id="heroStatus2"><rect x="2" y="280" width="0" height="22"><animate attributeName="width" values="0;0;400;400;0" keyTimes="0;0.67;0.81;0.97;1" dur="10.5s" repeatCount="indefinite" /></rect></clipPath>
-      <g clip-path="url(#heroStatus0)">
-        <text x="2" y="294" class="mono" font-size="12" fill="#6e7c94">$ ./status.sh → <tspan fill="#a6e22e">building &amp; breaking things safely</tspan></text>
-      </g>
-      <g clip-path="url(#heroStatus1)">
-        <text x="2" y="294" class="mono" font-size="12" fill="#6e7c94">$ ./status.sh → <tspan fill="#58d5f5">hunting web vulns &amp; CTF flags</tspan></text>
-      </g>
-      <g clip-path="url(#heroStatus2)">
-        <text x="2" y="294" class="mono" font-size="12" fill="#6e7c94">$ ./status.sh → <tspan fill="#bc8cff">shipping 3D web &amp; local AI</tspan></text>
-      </g>
-      <rect class="blink" x="364" y="283" width="7" height="13" rx="1" fill="#a6e22e">
-        <animate attributeName="x" values="364;364;332;332;304;304;364" keyTimes="0;0.33;0.34;0.66;0.67;0.99;1" dur="10.5s" repeatCount="indefinite" />
-      </rect>
+      {hero_status_typing()}
     </g>
 
     <!-- Levitating 3D tilted portrait portal -->
@@ -844,21 +888,47 @@ def build_dossier() -> str:
         ("[+]", "CTF TEAMS", "FLAGGERS UNITED · NU11 H0R1Z0N", "#a6e22e"),
         ("[+]", "LIVE APPS", "ECHO (Vercel) · Museum of Almost · Life-XP", "#a6e22e"),
     ]
-    total_dur = "12s"
-    slots = [
-        (0.01, 0.07), (0.08, 0.15), (0.16, 0.24),
-        (0.25, 0.34), (0.35, 0.44), (0.45, 0.53),
-        (0.54, 0.61), (0.62, 0.69), (0.70, 0.77),
+    total_dur = "14s"
+    line_specs = [
+        (100, 107, 38, 0.005, 0.075),
+        (130, 137, 45, 0.085, 0.165),
+        (156, 163, 57, 0.175, 0.265),
+        (182, 189, 68, 0.275, 0.380),
+        (208, 215, 65, 0.390, 0.490),
+        (234, 241, 63, 0.500, 0.595),
+        (260, 267, 47, 0.605, 0.680),
+        (286, 293, 59, 0.690, 0.775),
+        (310, 317, 26, 0.785, 0.840),
     ]
+    cw = 7.22
     clip_defs = []
-    for i, (t0, t1) in enumerate(slots):
-        y_top = 100 if i == 0 else (130 + (i - 1) * 26 if i <= 7 else 310)
+    cur_t, cur_x, cur_y = [0.0], [64.0], [107]
+    for i, (y_top, y_cur, n_chars, t0, t1) in enumerate(line_specs):
+        kt = [0.0]
+        wv = [0.0]
+        for c in range(n_chars + 1):
+            frac = t0 + (t1 - t0) * (c / n_chars)
+            kt.append(frac)
+            wv.append(4 + c * cw)
+            cur_t.append(frac)
+            cur_x.append(64 + c * cw + 2)
+            cur_y.append(y_cur)
+        kt.extend([0.955, 0.975, 1.0])
+        wv.extend([n_chars * cw + 20, 0.0, 0.0])
+        kt_s = ";".join(f"{v:.4f}" for v in kt)
+        wv_s = ";".join(f"{v:.1f}" for v in wv)
         clip_defs.append(
             f'<clipPath id="dline-{i}"><rect x="60" y="{y_top}" width="0" height="24">'
-            f'<animate attributeName="width" dur="{total_dur}" repeatCount="indefinite" '
-            f'values="0;0;620;620;0;0" keyTimes="0;{t0:.2f};{t1:.2f};0.93;0.96;1" />'
+            f'<animate attributeName="width" calcMode="discrete" dur="{total_dur}" repeatCount="indefinite" '
+            f'values="{wv_s}" keyTimes="{kt_s}" />'
             f'</rect></clipPath>'
         )
+    cur_t.extend([0.955, 0.975, 1.0])
+    cur_x.extend([cur_x[-1], 64.0, 64.0])
+    cur_y.extend([cur_y[-1], 107, 107])
+    ct_s = ";".join(f"{v:.4f}" for v in cur_t)
+    cx_s = ";".join(f"{v:.1f}" for v in cur_x)
+    cy_s = ";".join(f"{v}" for v in cur_y)
 
     rows_svg = []
     for i, (tag, key, val, vc) in enumerate(lines):
@@ -904,7 +974,7 @@ def build_dossier() -> str:
     <rect width="{w}" height="{h}" fill="url(#dBg)" />
     {grid}
     {txt(40, 34, "TERMINAL DOSSIER  ·  LOOPING LIVE TYPING", font_family=MONO, font_size="11.5", font_weight="700", fill="#a6e22e", letter_spacing="0.12em")}
-    {txt(w - 40, 34, "PID 1337  ·  SHELL: ZSH  ·  LOOP: 12S", font_family=MONO, font_size="10", fill="#6e7c94", text_anchor="end", letter_spacing="0.06em")}
+    {txt(w - 40, 34, "PID 1337  ·  SHELL: ZSH  ·  LOOP: 14S", font_family=MONO, font_size="10", fill="#6e7c94", text_anchor="end", letter_spacing="0.06em")}
 
     <!-- Left 3D Glass Terminal Window -->
     {extruded_panel(40, 52, 650, 290, 9, "#a6e22e", "dos", 14, "7.5s", "0s")}
@@ -920,8 +990,10 @@ def build_dossier() -> str:
     </g>
     {"".join(rows_svg)}
     <text x="64" y="328" font-family="{MONO}" font_size="12" fill="#a6e22e">$ <tspan fill="#8b97ac">awaiting_mission --ready</tspan></text>
-    <rect x="258" y="317" width="7" height="13" rx="1" fill="#a6e22e">
-      <animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite" />
+    <rect x="64" y="107" width="7" height="13" rx="1" fill="#a6e22e">
+      <animate attributeName="x" calcMode="discrete" values="{cx_s}" keyTimes="{ct_s}" dur="{total_dur}" repeatCount="indefinite" />
+      <animate attributeName="y" calcMode="discrete" values="{cy_s}" keyTimes="{ct_s}" dur="{total_dur}" repeatCount="indefinite" />
+      <animate attributeName="opacity" values="1;0;1" dur="0.7s" repeatCount="indefinite" />
     </rect>
 
     <!-- Right 3D Live Signal HUD Card -->
