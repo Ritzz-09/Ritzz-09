@@ -14,28 +14,28 @@ ASSETS = ROOT / "assets"
 
 def build_cinema_intro() -> str:
     """Widescreen IMAX-style 3D warp starfield + gyroscope rings + opening transmission header."""
-    w, h = 1000, 192
-    cx, cy = 500, 96
+    w, h = 1000, 268
+    cx, cy = 500, 134
 
     # Radial warp streaks flying outward from center vanishing point
     streaks = []
     colors = ["#58d5f5", "#a6e22e", "#bc8cff", "#ffffff", "#ff5c8a", "#f2c94c"]
-    for i in range(28):
-        ang = 2 * math.pi * i / 28 + 0.11
-        r0 = 42 + (i % 4) * 14
-        r1 = 360 + (i % 5) * 65
-        x0, y0 = cx + r0 * math.cos(ang), cy + r0 * 0.36 * math.sin(ang)
-        x1, y1 = cx + r1 * math.cos(ang), cy + r1 * 0.36 * math.sin(ang)
-        xm, ym = cx + (r0 + 95) * math.cos(ang), cy + (r0 + 95) * 0.36 * math.sin(ang)
+    for i in range(32):
+        ang = 2 * math.pi * i / 32 + 0.09
+        r0 = 48 + (i % 4) * 16
+        r1 = 380 + (i % 5) * 65
+        x0, y0 = cx + r0 * math.cos(ang), cy + r0 * 0.42 * math.sin(ang)
+        x1, y1 = cx + r1 * math.cos(ang), cy + r1 * 0.42 * math.sin(ang)
+        xm, ym = cx + (r0 + 105) * math.cos(ang), cy + (r0 + 105) * 0.42 * math.sin(ang)
         col = colors[i % len(colors)]
         dur = f"{2.6 + (i % 6) * 0.45:.2f}s"
         beg = f"{(i % 7) * 0.35:.2f}s"
         streaks.append(
-            f'<line x1="{x0:.1f}" y1="{y0:.1f}" x2="{xm:.1f}" y2="{ym:.1f}" stroke="{col}" stroke-width="1.2" stroke-linecap="round">'
+            f'<line x1="{x0:.1f}" y1="{y0:.1f}" x2="{xm:.1f}" y2="{ym:.1f}" stroke="{col}" stroke-width="1.35" stroke-linecap="round">'
             f'<animate attributeName="x1" values="{x0:.1f};{x1:.1f}" dur="{dur}" begin="{beg}" repeatCount="indefinite" />'
             f'<animate attributeName="y1" values="{y0:.1f};{y1:.1f}" dur="{dur}" begin="{beg}" repeatCount="indefinite" />'
-            f'<animate attributeName="x2" values="{xm:.1f};{x1 + 35 * math.cos(ang):.1f}" dur="{dur}" begin="{beg}" repeatCount="indefinite" />'
-            f'<animate attributeName="y2" values="{ym:.1f};{y1 + 12 * math.sin(ang):.1f}" dur="{dur}" begin="{beg}" repeatCount="indefinite" />'
+            f'<animate attributeName="x2" values="{xm:.1f};{x1 + 38 * math.cos(ang):.1f}" dur="{dur}" begin="{beg}" repeatCount="indefinite" />'
+            f'<animate attributeName="y2" values="{ym:.1f};{y1 + 16 * math.sin(ang):.1f}" dur="{dur}" begin="{beg}" repeatCount="indefinite" />'
             f'<animate attributeName="opacity" values="0;0.85;0" dur="{dur}" begin="{beg}" repeatCount="indefinite" />'
             f'</line>'
         )
@@ -50,9 +50,9 @@ def build_cinema_intro() -> str:
     </radialGradient>
     <linearGradient id="ciBeam" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0%" stop-color="#ff5c8a" stop-opacity="0" />
-      <stop offset="28%" stop-color="#ff5c8a" stop-opacity="0.7" />
+      <stop offset="28%" stop-color="#ff5c8a" stop-opacity="0.75" />
       <stop offset="50%" stop-color="#ffffff" stop-opacity="0.95" />
-      <stop offset="72%" stop-color="#58d5f5" stop-opacity="0.7" />
+      <stop offset="72%" stop-color="#58d5f5" stop-opacity="0.75" />
       <stop offset="100%" stop-color="#58d5f5" stop-opacity="0" />
     </linearGradient>
     <filter id="ciGlow" x="-30%" y="-30%" width="160%" height="160%">
@@ -65,31 +65,36 @@ def build_cinema_intro() -> str:
     <rect width="{w}" height="{h}" fill="url(#ciBg)" />
     {"".join(streaks)}
 
-    <!-- Dual counter-rotating 3D gyroscope rings -->
+    <!-- Counter-tilting widescreen 3D gyroscope rings (bounded cleanly inside HUD bars) -->
     <g>
-      <animateTransform attributeName="transform" type="rotate" values="0 {cx} {cy};360 {cx} {cy}" dur="24s" repeatCount="indefinite" />
-      <ellipse cx="{cx}" cy="{cy}" rx="230" ry="58" fill="none" stroke="#58d5f5" stroke-width="1.1" stroke-opacity="0.38" stroke-dasharray="6 5" />
+      <animateTransform attributeName="transform" type="rotate" values="-8 {cx} {cy};8 {cx} {cy};-8 {cx} {cy}" dur="12s" repeatCount="indefinite" />
+      <ellipse cx="{cx}" cy="{cy}" rx="340" ry="74" fill="none" stroke="#58d5f5" stroke-width="1.2" stroke-opacity="0.42" stroke-dasharray="6 5" />
     </g>
     <g>
-      <animateTransform attributeName="transform" type="rotate" values="360 {cx} {cy};0 {cx} {cy}" dur="18s" repeatCount="indefinite" />
-      <ellipse cx="{cx}" cy="{cy}" rx="170" ry="44" fill="none" stroke="#bc8cff" stroke-width="1.1" stroke-opacity="0.42" stroke-dasharray="3 4" />
+      <animateTransform attributeName="transform" type="rotate" values="10 {cx} {cy};-10 {cx} {cy};10 {cx} {cy}" dur="9s" repeatCount="indefinite" />
+      <ellipse cx="{cx}" cy="{cy}" rx="280" ry="58" fill="none" stroke="#bc8cff" stroke-width="1.2" stroke-opacity="0.46" stroke-dasharray="3 4" />
+    </g>
+    <g>
+      <animateTransform attributeName="transform" type="rotate" values="0 {cx} {cy};360 {cx} {cy}" dur="20s" repeatCount="indefinite" />
+      <circle cx="{cx}" cy="{cy}" r="94" fill="none" stroke="#a6e22e" stroke-width="1" stroke-opacity="0.3" stroke-dasharray="4 6" />
     </g>
 
     <!-- Widescreen letterbox HUD edges -->
-    <rect x="0" y="0" width="{w}" height="24" fill="#03050a" fill-opacity="0.92" />
-    <rect x="0" y="{h - 24}" width="{w}" height="24" fill="#03050a" fill-opacity="0.92" />
-    {txt(28, 15.5, "TRANSMISSION 09  //  CHENNAI, IN", font_family=MONO, font_size="9", fill="#6e7c94", letter_spacing="0.14em")}
-    {txt(w - 28, 15.5, "REC ● 60FPS  ·  3D ENGINE", font_family=MONO, font_size="9", fill="#ff5c8a", text_anchor="end", letter_spacing="0.12em")}
+    <rect x="0" y="0" width="{w}" height="28" fill="#03050a" fill-opacity="0.94" />
+    <rect x="0" y="{h - 28}" width="{w}" height="28" fill="#03050a" fill-opacity="0.94" />
+    {txt(28, 17.5, "TRANSMISSION 09  //  CHENNAI, IN", font_family=MONO, font_size="9.5", fill="#6e7c94", letter_spacing="0.14em")}
+    {txt(w - 28, 17.5, "REC ● 60FPS  ·  3D ENGINE", font_family=MONO, font_size="9.5", fill="#ff5c8a", text_anchor="end", letter_spacing="0.12em")}
 
-    <!-- Center cinematic title -->
-    <line x1="180" y1="{cy + 2}" x2="820" y2="{cy + 2}" stroke="url(#ciBeam)" stroke-width="1" opacity="0.55" filter="url(#ciGlow)" />
-    <rect x="292" y="54" width="416" height="84" rx="14" fill="#070b14" fill-opacity="0.86" stroke="#28354b" stroke-width="1.2" />
-    {txt(cx, 82, "DUAL-CORE CYBER & ENGINEERING ARCHIVE", font_family=MONO, font_size="10", font_weight="700", fill="#58d5f5", text_anchor="middle", letter_spacing="0.14em")}
-    {txt(cx, 114, "RITZZ-09", font_size="32", font_weight="900", fill="#ffffff", text_anchor="middle", letter_spacing="0.18em")}
-    {txt(cx, 130, "OFFENSIVE SECURITY  ·  FULL-STACK  ·  3D WEB", font_family=MONO, font_size="9.5", fill="#a6e22e", text_anchor="middle", letter_spacing="0.1em")}
+    <!-- Center cinematic title card -->
+    <line x1="120" y1="{cy}" x2="880" y2="{cy}" stroke="url(#ciBeam)" stroke-width="1.2" opacity="0.6" filter="url(#ciGlow)" />
+    <rect x="256" y="76" width="488" height="116" rx="16" fill="#070b14" fill-opacity="0.88" stroke="#2a3a52" stroke-width="1.3" />
+    {txt(cx, 108, "DUAL-CORE CYBER & ENGINEERING ARCHIVE", font_family=MONO, font_size="11", font_weight="700", fill="#58d5f5", text_anchor="middle", letter_spacing="0.14em")}
+    {txt(cx + 2, 152, "RITZZ-09", font_size="42", font_weight="900", fill="#143248", text_anchor="middle", letter_spacing="0.18em")}
+    {txt(cx, 150, "RITZZ-09", font_size="42", font_weight="900", fill="#ffffff", text_anchor="middle", letter_spacing="0.18em")}
+    {txt(cx, 174, "OFFENSIVE SECURITY  ·  FULL-STACK  ·  3D WEB", font_family=MONO, font_size="10.5", fill="#a6e22e", text_anchor="middle", letter_spacing="0.11em")}
 
-    {txt(28, h - 8.5, "ISACA CTF #1  ·  CYBER-X #3  ·  HACKERRANK #3", font_family=MONO, font_size="9", fill="#f2c94c", letter_spacing="0.1em")}
-    {txt(w - 28, h - 8.5, "SCROLL TO EXPLORE ↓", font_family=MONO, font_size="9", fill="#58d5f5", text_anchor="end", letter_spacing="0.12em")}
+    {txt(28, h - 10, "ISACA CTF #1  ·  CYBER-X #3  ·  HACKERRANK #3", font_family=MONO, font_size="9.5", fill="#f2c94c", letter_spacing="0.1em")}
+    {txt(w - 28, h - 10, "SCROLL TO EXPLORE ↓", font_family=MONO, font_size="9.5", fill="#58d5f5", text_anchor="end", letter_spacing="0.12em")}
   </g>
   <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="18" fill="none" stroke="#243044" stroke-width="1.4" />
 </svg>

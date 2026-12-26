@@ -1,7 +1,7 @@
 <div align="center">
 
   <!-- 00 · CINEMATIC 3D OPENING SEQUENCE -->
-  <img src="./assets/cinema-intro-3d.svg" width="100%" alt="RITZZ-09 — Dual-Core Security and Engineering Archive Opening Sequence" />
+  <img src="https://raw.githubusercontent.com/Ritzz-09/Ritzz-09/main/assets/cinema-intro-3d.svg?v=2" width="100%" alt="RITZZ-09 — Dual-Core Security and Engineering Archive Opening Sequence" />
 
   <br/><br/>
 
