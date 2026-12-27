@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 468 174" width="468" height="174" role="img" aria-label="Museum of Almost Repository">
+  <defs>
+    <linearGradient id="face-mc0" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#161d2b" />
+      <stop offset="100%" stop-color="#0b1019" />
+    </linearGradient>
+    <linearGradient id="slab-mc0" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#bc8cff" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#05080f" stop-opacity="0.95" />
+    </linearGradient>
+    <linearGradient id="rim-mc0" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#bc8cff" stop-opacity="0.72" />
+      <stop offset="45%" stop-color="#303a4f" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#bc8cff" stop-opacity="0.22" />
+    </linearGradient>
+    <radialGradient id="glow-mc0" cx="90%" cy="10%" r="60%">
+      <stop offset="0%" stop-color="#bc8cff" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#bc8cff" stop-opacity="0" />
+    </radialGradient></defs>
+  
+  <g>
+    <rect x="8.0" y="18.0" width="460" height="162" rx="15" fill="#03050a" opacity="0.65" />
+    <rect x="4.0" y="12.0" width="460" height="162" rx="15" fill="url(#slab-mc0)" stroke="#bc8cff" stroke-opacity="0.24" stroke-width="1" />
+    <rect x="4.0" y="4.0" width="460" height="162" rx="15" fill="url(#face-mc0)" stroke="url(#rim-mc0)" stroke-width="1.4" />
+    <line x1="19.0" y1="5.5" x2="449.0" y2="5.5" stroke="#ffffff" stroke-opacity="0.24" stroke-width="1" stroke-linecap="round" />
+    <rect x="4.0" y="4.0" width="460" height="162" rx="15" fill="url(#glow-mc0)" />
+    
+  <linearGradient id="sg-mc0" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
+    <stop offset="50%" stop-color="#ffffff" stop-opacity="0.13" />
+    <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+  </linearGradient>
+  <clipPath id="sc-mc0"><rect x="4.0" y="4.0" width="460" height="162" rx="15" /></clipPath>
+  <g clip-path="url(#sc-mc0)">
+    <rect x="-136.0" y="4.0" width="110" height="162" fill="url(#sg-mc0)">
+      <animate attributeName="x" values="-136.0;504.0;504.0"
+        keyTimes="0;0.38;1" dur="6.5s" begin="0.4s" repeatCount="indefinite" />
+    </rect>
+  </g>
+    <rect x="4.0" y="4.0" width="460" height="162" rx="15" fill="none" stroke="#bc8cff" stroke-width="1.6" stroke-opacity="0.82" stroke-dasharray="42 1244"><animate attributeName="stroke-dashoffset" values="1286;0" dur="6.5s" begin="0.4s" repeatCount="indefinite" /></rect>
+  </g>
+  <g><g opacity="0.85"><polygon points="399.9,87.0 412.0,94.0 412.0,108.0 399.9,101.0" fill="#19132e" stroke="#bc8cff" stroke-width="0.8" stroke-opacity="0.55" /><polygon points="424.1,87.0 412.0,94.0 412.0,108.0 424.1,101.0" fill="#100c20" stroke="#bc8cff" stroke-width="0.8" stroke-opacity="0.55" /><polygon points="412.0,80.0 424.1,87.0 412.0,94.0 399.9,87.0" fill="#2d234a" stroke="#bc8cff" stroke-width="1" stroke-opacity="0.85" /></g><g opacity="0.95"><animateTransform attributeName="transform" type="translate" values="0,0;0,-5.5;0,0" dur="3.6s" repeatCount="indefinite" /><polygon points="404.2,67.5 412.0,72.0 412.0,81.0 404.2,76.5" fill="#261d42" stroke="#e6d8ff" stroke-width="0.8" stroke-opacity="0.55" /><polygon points="419.8,67.5 412.0,72.0 412.0,81.0 419.8,76.5" fill="#1a132e" stroke="#e6d8ff" stroke-width="0.8" stroke-opacity="0.55" /><polygon points="412.0,63.0 419.8,67.5 412.0,72.0 404.2,67.5" fill="#483a75" stroke="#e6d8ff" stroke-width="1" stroke-opacity="0.85" /></g></g>
+  <text x="24.0" y="38.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#bc8cff">05</text>
+  <text x="48.0" y="40.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="21" font-weight="800" fill="#ffffff" letter-spacing="-0.02em">Museum of Almost</text>
+  <rect x="333.0" y="20" width="113.0" height="22" rx="11" fill="#0b1019" stroke="#bc8cff" stroke-opacity="0.65" stroke-width="1" />
+  <text x="389.5" y="34.5" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#bc8cff" text-anchor="middle" letter-spacing="0.06em">3D WEB · LIVE</text>
+  <text x="24.0" y="74.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="13" fill="#9aa7bd">Tiny editorial 3D museum for unfinished</text>
+  <text x="24.0" y="94.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="13" fill="#9aa7bd">ideas with afterlives — hosted on Embarko.</text>
+  <line x1="24" y1="120" x2="444" y2="120" stroke="#1f293a" stroke-width="1" />
+  <text x="24.0" y="143.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#bc8cff">HTML · Three.js · Static JS</text>
+  <text x="444.0" y="143.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#7d8ba3" text-anchor="end">OPEN REPO ↗</text>
+</svg>

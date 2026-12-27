@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 468 174" width="468" height="174" role="img" aria-label="FloatChat Repository">
+  <defs>
+    <linearGradient id="face-pc2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#161d2b" />
+      <stop offset="100%" stop-color="#0b1019" />
+    </linearGradient>
+    <linearGradient id="slab-pc2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ff5c8a" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#05080f" stop-opacity="0.95" />
+    </linearGradient>
+    <linearGradient id="rim-pc2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ff5c8a" stop-opacity="0.72" />
+      <stop offset="45%" stop-color="#303a4f" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#ff5c8a" stop-opacity="0.22" />
+    </linearGradient>
+    <radialGradient id="glow-pc2" cx="90%" cy="10%" r="60%">
+      <stop offset="0%" stop-color="#ff5c8a" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#ff5c8a" stop-opacity="0" />
+    </radialGradient></defs>
+  
+  <g>
+    <rect x="8.0" y="18.0" width="460" height="162" rx="15" fill="#03050a" opacity="0.65" />
+    <rect x="4.0" y="12.0" width="460" height="162" rx="15" fill="url(#slab-pc2)" stroke="#ff5c8a" stroke-opacity="0.24" stroke-width="1" />
+    <rect x="4.0" y="4.0" width="460" height="162" rx="15" fill="url(#face-pc2)" stroke="url(#rim-pc2)" stroke-width="1.4" />
+    <line x1="19.0" y1="5.5" x2="449.0" y2="5.5" stroke="#ffffff" stroke-opacity="0.24" stroke-width="1" stroke-linecap="round" />
+    <rect x="4.0" y="4.0" width="460" height="162" rx="15" fill="url(#glow-pc2)" />
+    
+  <linearGradient id="sg-pc2" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
+    <stop offset="50%" stop-color="#ffffff" stop-opacity="0.13" />
+    <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+  </linearGradient>
+  <clipPath id="sc-pc2"><rect x="4.0" y="4.0" width="460" height="162" rx="15" /></clipPath>
+  <g clip-path="url(#sc-pc2)">
+    <rect x="-136.0" y="4.0" width="110" height="162" fill="url(#sg-pc2)">
+      <animate attributeName="x" values="-136.0;504.0;504.0"
+        keyTimes="0;0.38;1" dur="6.5s" begin="3.0s" repeatCount="indefinite" />
+    </rect>
+  </g>
+    <rect x="4.0" y="4.0" width="460" height="162" rx="15" fill="none" stroke="#ff5c8a" stroke-width="1.6" stroke-opacity="0.82" stroke-dasharray="42 1244"><animate attributeName="stroke-dashoffset" values="1286;0" dur="6.5s" begin="3.0s" repeatCount="indefinite" /></rect>
+  </g>
+  <g><circle cx="412" cy="82" r="22" fill="#1b1429" stroke="#ff5c8a" stroke-width="1.5" opacity="0.9" /><ellipse cx="412" cy="82" rx="22" ry="8" fill="none" stroke="#ff5c8a" stroke-width="1" opacity="0.7" /><ellipse cx="412" cy="82" rx="10" ry="22" fill="none" stroke="#bc8cff" stroke-width="1" opacity="0.75"><animate attributeName="rx" values="2;21;2" dur="5s" repeatCount="indefinite" /></ellipse><circle cx="420.0" cy="74.0" r="5.6" fill="#58d5f5" opacity="0.25"><animate attributeName="r" values="2.8;7.3;2.8" dur="2.1s" begin="0s" repeatCount="indefinite" /><animate attributeName="opacity" values="0.45;0.06;0.45" dur="2.1s" begin="0s" repeatCount="indefinite" /></circle><circle cx="420.0" cy="74.0" r="2.8" fill="#58d5f5" /><circle cx="402.0" cy="87.0" r="4.8" fill="#a6e22e" opacity="0.25"><animate attributeName="r" values="2.4;6.2;2.4" dur="2.7s" begin="0.8s" repeatCount="indefinite" /><animate attributeName="opacity" values="0.45;0.06;0.45" dur="2.7s" begin="0.8s" repeatCount="indefinite" /></circle><circle cx="402.0" cy="87.0" r="2.4" fill="#a6e22e" /></g>
+  <text x="24.0" y="38.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#ff5c8a">03</text>
+  <text x="48.0" y="40.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="21" font-weight="800" fill="#ffffff" letter-spacing="-0.02em">FloatChat</text>
+  <rect x="368.0" y="20" width="78.0" height="22" rx="11" fill="#0b1019" stroke="#ff5c8a" stroke-opacity="0.65" stroke-width="1" />
+  <text x="407.0" y="34.5" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#ff5c8a" text-anchor="middle" letter-spacing="0.06em">4D WEBGL</text>
+  <text x="24.0" y="74.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="13" fill="#9aa7bd">Conversational ARGO ocean intelligence</text>
+  <text x="24.0" y="94.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="13" fill="#9aa7bd">with sub-10ms DuckDB analytics.</text>
+  <line x1="24" y1="120" x2="444" y2="120" stroke="#1f293a" stroke-width="1" />
+  <text x="24.0" y="143.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#ff5c8a">TypeScript · React · FastAPI · DuckDB</text>
+  <text x="444.0" y="143.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#7d8ba3" text-anchor="end">OPEN REPO ↗</text>
+</svg>

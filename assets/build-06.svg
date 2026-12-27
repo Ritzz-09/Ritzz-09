@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 468 174" width="468" height="174" role="img" aria-label="Aizen Repository">
+  <defs>
+    <linearGradient id="face-mc1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#161d2b" />
+      <stop offset="100%" stop-color="#0b1019" />
+    </linearGradient>
+    <linearGradient id="slab-mc1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#58d5f5" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#05080f" stop-opacity="0.95" />
+    </linearGradient>
+    <linearGradient id="rim-mc1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#58d5f5" stop-opacity="0.72" />
+      <stop offset="45%" stop-color="#303a4f" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#58d5f5" stop-opacity="0.22" />
+    </linearGradient>
+    <radialGradient id="glow-mc1" cx="90%" cy="10%" r="60%">
+      <stop offset="0%" stop-color="#58d5f5" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#58d5f5" stop-opacity="0" />
+    </radialGradient></defs>
+  
+  <g>
+    <rect x="8.0" y="18.0" width="460" height="162" rx="15" fill="#03050a" opacity="0.65" />
+    <rect x="4.0" y="12.0" width="460" height="162" rx="15" fill="url(#slab-mc1)" stroke="#58d5f5" stroke-opacity="0.24" stroke-width="1" />
+    <rect x="4.0" y="4.0" width="460" height="162" rx="15" fill="url(#face-mc1)" stroke="url(#rim-mc1)" stroke-width="1.4" />
+    <line x1="19.0" y1="5.5" x2="449.0" y2="5.5" stroke="#ffffff" stroke-opacity="0.24" stroke-width="1" stroke-linecap="round" />
+    <rect x="4.0" y="4.0" width="460" height="162" rx="15" fill="url(#glow-mc1)" />
+    
+  <linearGradient id="sg-mc1" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
+    <stop offset="50%" stop-color="#ffffff" stop-opacity="0.13" />
+    <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+  </linearGradient>
+  <clipPath id="sc-mc1"><rect x="4.0" y="4.0" width="460" height="162" rx="15" /></clipPath>
+  <g clip-path="url(#sc-mc1)">
+    <rect x="-136.0" y="4.0" width="110" height="162" fill="url(#sg-mc1)">
+      <animate attributeName="x" values="-136.0;504.0;504.0"
+        keyTimes="0;0.38;1" dur="6.5s" begin="1.9s" repeatCount="indefinite" />
+    </rect>
+  </g>
+    <rect x="4.0" y="4.0" width="460" height="162" rx="15" fill="none" stroke="#58d5f5" stroke-width="1.6" stroke-opacity="0.82" stroke-dasharray="42 1244"><animate attributeName="stroke-dashoffset" values="1286;0" dur="6.5s" begin="1.9s" repeatCount="indefinite" /></rect>
+  </g>
+  <g><rect x="394" y="68" width="32" height="22" rx="6" fill="#0f2530" stroke="#58d5f5" stroke-opacity="0.5" stroke-width="1.2" /><rect x="402" y="76" width="32" height="22" rx="6" fill="#131f2e" stroke="#58d5f5" stroke-width="1.5" /><circle cx="411" cy="87" r="2.3" fill="#a6e22e"><animate attributeName="opacity" values="0.25;1;0.25" dur="1.4s" begin="0s" repeatCount="indefinite" /><animate attributeName="cy" values="87;84;87" dur="1.4s" begin="0s" repeatCount="indefinite" /></circle><circle cx="418" cy="87" r="2.3" fill="#58d5f5"><animate attributeName="opacity" values="0.25;1;0.25" dur="1.4s" begin="0.3s" repeatCount="indefinite" /><animate attributeName="cy" values="87;84;87" dur="1.4s" begin="0.3s" repeatCount="indefinite" /></circle><circle cx="425" cy="87" r="2.3" fill="#bc8cff"><animate attributeName="opacity" values="0.25;1;0.25" dur="1.4s" begin="0.6s" repeatCount="indefinite" /><animate attributeName="cy" values="87;84;87" dur="1.4s" begin="0.6s" repeatCount="indefinite" /></circle></g>
+  <text x="24.0" y="38.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#58d5f5">06</text>
+  <text x="48.0" y="40.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="21" font-weight="800" fill="#ffffff" letter-spacing="-0.02em">Aizen</text>
+  <rect x="368.0" y="20" width="78.0" height="22" rx="11" fill="#0b1019" stroke="#58d5f5" stroke-opacity="0.65" stroke-width="1" />
+  <text x="407.0" y="34.5" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#58d5f5" text-anchor="middle" letter-spacing="0.06em">LOCAL AI</text>
+  <text x="24.0" y="74.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="13" fill="#9aa7bd">Local-first AI chat UI with Ollama discovery</text>
+  <text x="24.0" y="94.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="13" fill="#9aa7bd">(WhiteRabbit Neo 7B) + optional Groq API.</text>
+  <line x1="24" y1="120" x2="444" y2="120" stroke="#1f293a" stroke-width="1" />
+  <text x="24.0" y="143.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#58d5f5">Python · FastAPI · Ollama</text>
+  <text x="444.0" y="143.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#7d8ba3" text-anchor="end">OPEN REPO ↗</text>
+</svg>

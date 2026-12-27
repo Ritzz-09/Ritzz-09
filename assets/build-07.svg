@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 468 174" width="468" height="174" role="img" aria-label="Life-XP Repository">
+  <defs>
+    <linearGradient id="face-mc2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#161d2b" />
+      <stop offset="100%" stop-color="#0b1019" />
+    </linearGradient>
+    <linearGradient id="slab-mc2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#a6e22e" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#05080f" stop-opacity="0.95" />
+    </linearGradient>
+    <linearGradient id="rim-mc2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#a6e22e" stop-opacity="0.72" />
+      <stop offset="45%" stop-color="#303a4f" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#a6e22e" stop-opacity="0.22" />
+    </linearGradient>
+    <radialGradient id="glow-mc2" cx="90%" cy="10%" r="60%">
+      <stop offset="0%" stop-color="#a6e22e" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#a6e22e" stop-opacity="0" />
+    </radialGradient></defs>
+  
+  <g>
+    <rect x="8.0" y="18.0" width="460" height="162" rx="15" fill="#03050a" opacity="0.65" />
+    <rect x="4.0" y="12.0" width="460" height="162" rx="15" fill="url(#slab-mc2)" stroke="#a6e22e" stroke-opacity="0.24" stroke-width="1" />
+    <rect x="4.0" y="4.0" width="460" height="162" rx="15" fill="url(#face-mc2)" stroke="url(#rim-mc2)" stroke-width="1.4" />
+    <line x1="19.0" y1="5.5" x2="449.0" y2="5.5" stroke="#ffffff" stroke-opacity="0.24" stroke-width="1" stroke-linecap="round" />
+    <rect x="4.0" y="4.0" width="460" height="162" rx="15" fill="url(#glow-mc2)" />
+    
+  <linearGradient id="sg-mc2" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
+    <stop offset="50%" stop-color="#ffffff" stop-opacity="0.13" />
+    <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+  </linearGradient>
+  <clipPath id="sc-mc2"><rect x="4.0" y="4.0" width="460" height="162" rx="15" /></clipPath>
+  <g clip-path="url(#sc-mc2)">
+    <rect x="-136.0" y="4.0" width="110" height="162" fill="url(#sg-mc2)">
+      <animate attributeName="x" values="-136.0;504.0;504.0"
+        keyTimes="0;0.38;1" dur="6.5s" begin="3.4s" repeatCount="indefinite" />
+    </rect>
+  </g>
+    <rect x="4.0" y="4.0" width="460" height="162" rx="15" fill="none" stroke="#a6e22e" stroke-width="1.6" stroke-opacity="0.82" stroke-dasharray="42 1244"><animate attributeName="stroke-dashoffset" values="1286;0" dur="6.5s" begin="3.4s" repeatCount="indefinite" /></rect>
+  </g>
+  <g><g opacity="0.85"><animateTransform attributeName="transform" type="translate" values="0,0;0,-3.0;0,0" dur="3.2s" repeatCount="indefinite" /><polygon points="389.1,90.0 396.0,94.0 396.0,102.0 389.1,98.0" fill="#102114" stroke="#a6e22e" stroke-width="0.8" stroke-opacity="0.55" /><polygon points="402.9,90.0 396.0,94.0 396.0,102.0 402.9,98.0" fill="#0a160c" stroke="#a6e22e" stroke-width="0.8" stroke-opacity="0.55" /><polygon points="396.0,86.0 402.9,90.0 396.0,94.0 389.1,90.0" fill="#1c3821" stroke="#a6e22e" stroke-width="1" stroke-opacity="0.85" /></g><g opacity="0.9"><animateTransform attributeName="transform" type="translate" values="0,0;0,-4.5;0,0" dur="3.2s" repeatCount="indefinite" /><polygon points="404.2,81.5 412.0,86.0 412.0,95.0 404.2,90.5" fill="#142a18" stroke="#a6e22e" stroke-width="0.8" stroke-opacity="0.55" /><polygon points="419.8,81.5 412.0,86.0 412.0,95.0 419.8,90.5" fill="#0d1c10" stroke="#a6e22e" stroke-width="0.8" stroke-opacity="0.55" /><polygon points="412.0,77.0 419.8,81.5 412.0,86.0 404.2,81.5" fill="#244729" stroke="#a6e22e" stroke-width="1" stroke-opacity="0.85" /></g><g opacity="0.95"><animateTransform attributeName="transform" type="translate" values="0,0;0,-6.0;0,0" dur="3.2s" repeatCount="indefinite" /><polygon points="419.3,71.0 428.0,76.0 428.0,86.0 419.3,81.0" fill="#19351e" stroke="#a6e22e" stroke-width="0.8" stroke-opacity="0.55" /><polygon points="436.7,71.0 428.0,76.0 428.0,86.0 436.7,81.0" fill="#102413" stroke="#a6e22e" stroke-width="0.8" stroke-opacity="0.55" /><polygon points="428.0,66.0 436.7,71.0 428.0,76.0 419.3,71.0" fill="#315f33" stroke="#a6e22e" stroke-width="1" stroke-opacity="0.85" /></g></g>
+  <text x="24.0" y="38.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#a6e22e">07</text>
+  <text x="48.0" y="40.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="21" font-weight="800" fill="#ffffff" letter-spacing="-0.02em">Life-XP</text>
+  <rect x="333.0" y="20" width="113.0" height="22" rx="11" fill="#0b1019" stroke="#a6e22e" stroke-opacity="0.65" stroke-width="1" />
+  <text x="389.5" y="34.5" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#a6e22e" text-anchor="middle" letter-spacing="0.06em">LIVE · VERCEL</text>
+  <text x="24.0" y="74.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="13" fill="#9aa7bd">Gamified habit &amp; life-management RPG with</text>
+  <text x="24.0" y="94.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="13" fill="#9aa7bd">live streak rewards &amp; responsive tracking.</text>
+  <line x1="24" y1="120" x2="444" y2="120" stroke="#1f293a" stroke-width="1" />
+  <text x="24.0" y="143.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#a6e22e">TypeScript · React · Next.js</text>
+  <text x="444.0" y="143.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#7d8ba3" text-anchor="end">OPEN REPO ↗</text>
+</svg>

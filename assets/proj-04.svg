@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 468 174" width="468" height="174" role="img" aria-label="Slythexa Repository">
+  <defs>
+    <linearGradient id="face-pc3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#161d2b" />
+      <stop offset="100%" stop-color="#0b1019" />
+    </linearGradient>
+    <linearGradient id="slab-pc3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f5a623" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#05080f" stop-opacity="0.95" />
+    </linearGradient>
+    <linearGradient id="rim-pc3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f5a623" stop-opacity="0.72" />
+      <stop offset="45%" stop-color="#303a4f" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#f5a623" stop-opacity="0.22" />
+    </linearGradient>
+    <radialGradient id="glow-pc3" cx="90%" cy="10%" r="60%">
+      <stop offset="0%" stop-color="#f5a623" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#f5a623" stop-opacity="0" />
+    </radialGradient></defs>
+  
+  <g>
+    <rect x="8.0" y="18.0" width="460" height="162" rx="15" fill="#03050a" opacity="0.65" />
+    <rect x="4.0" y="12.0" width="460" height="162" rx="15" fill="url(#slab-pc3)" stroke="#f5a623" stroke-opacity="0.24" stroke-width="1" />
+    <rect x="4.0" y="4.0" width="460" height="162" rx="15" fill="url(#face-pc3)" stroke="url(#rim-pc3)" stroke-width="1.4" />
+    <line x1="19.0" y1="5.5" x2="449.0" y2="5.5" stroke="#ffffff" stroke-opacity="0.24" stroke-width="1" stroke-linecap="round" />
+    <rect x="4.0" y="4.0" width="460" height="162" rx="15" fill="url(#glow-pc3)" />
+    
+  <linearGradient id="sg-pc3" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
+    <stop offset="50%" stop-color="#ffffff" stop-opacity="0.13" />
+    <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+  </linearGradient>
+  <clipPath id="sc-pc3"><rect x="4.0" y="4.0" width="460" height="162" rx="15" /></clipPath>
+  <g clip-path="url(#sc-pc3)">
+    <rect x="-136.0" y="4.0" width="110" height="162" fill="url(#sg-pc3)">
+      <animate attributeName="x" values="-136.0;504.0;504.0"
+        keyTimes="0;0.38;1" dur="6.5s" begin="4.5s" repeatCount="indefinite" />
+    </rect>
+  </g>
+    <rect x="4.0" y="4.0" width="460" height="162" rx="15" fill="none" stroke="#f5a623" stroke-width="1.6" stroke-opacity="0.82" stroke-dasharray="42 1244"><animate attributeName="stroke-dashoffset" values="1286;0" dur="6.5s" begin="4.5s" repeatCount="indefinite" /></rect>
+  </g>
+  <g><ellipse cx="412" cy="88" rx="25" ry="12" fill="none" stroke="#f5a623" stroke-width="1.1"><animate attributeName="rx" values="8;26;8" dur="3s" repeatCount="indefinite" /><animate attributeName="ry" values="4;13;4" dur="3s" repeatCount="indefinite" /><animate attributeName="opacity" values="0.9;0.1;0.9" dur="3s" repeatCount="indefinite" /></ellipse><ellipse cx="412" cy="84" rx="16" ry="8" fill="none" stroke="#f5a623" stroke-width="1.2" opacity="0.7" /><ellipse cx="412" cy="80" rx="7" ry="4" fill="#f5a623" fill-opacity="0.25" stroke="#f5a623" stroke-width="1.3" /><line x1="412" y1="64" x2="412" y2="100" stroke="#f5a623" stroke-width="0.9" opacity="0.4" /><circle cx="424.0" cy="76.0" r="5.6" fill="#a6e22e" opacity="0.25"><animate attributeName="r" values="2.8;7.3;2.8" dur="1.8s" begin="0s" repeatCount="indefinite" /><animate attributeName="opacity" values="0.45;0.06;0.45" dur="1.8s" begin="0s" repeatCount="indefinite" /></circle><circle cx="424.0" cy="76.0" r="2.8" fill="#a6e22e" /></g>
+  <text x="24.0" y="38.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#f5a623">04</text>
+  <text x="48.0" y="40.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="21" font-weight="800" fill="#ffffff" letter-spacing="-0.02em">Slythexa</text>
+  <rect x="368.0" y="20" width="78.0" height="22" rx="11" fill="#0b1019" stroke="#f5a623" stroke-opacity="0.65" stroke-width="1" />
+  <text x="407.0" y="34.5" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#f5a623" text-anchor="middle" letter-spacing="0.06em">SECURITY</text>
+  <text x="24.0" y="74.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="13" fill="#9aa7bd">Modular Python network recon with port</text>
+  <text x="24.0" y="94.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="13" fill="#9aa7bd">scanning, banners &amp; JSON reporting.</text>
+  <line x1="24" y1="120" x2="444" y2="120" stroke="#1f293a" stroke-width="1" />
+  <text x="24.0" y="143.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#f5a623">Python · Sockets · Threading</text>
+  <text x="444.0" y="143.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#7d8ba3" text-anchor="end">OPEN REPO ↗</text>
+</svg>

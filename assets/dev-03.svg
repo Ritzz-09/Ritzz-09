@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 128" width="240" height="128" role="img" aria-label="ECHO Module">
+  <defs>
+    <linearGradient id="face-dc2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#161d2b" />
+      <stop offset="100%" stop-color="#0b1019" />
+    </linearGradient>
+    <linearGradient id="slab-dc2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#a6e22e" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#05080f" stop-opacity="0.95" />
+    </linearGradient>
+    <linearGradient id="rim-dc2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#a6e22e" stop-opacity="0.72" />
+      <stop offset="45%" stop-color="#303a4f" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#a6e22e" stop-opacity="0.22" />
+    </linearGradient>
+    <radialGradient id="glow-dc2" cx="90%" cy="10%" r="60%">
+      <stop offset="0%" stop-color="#a6e22e" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#a6e22e" stop-opacity="0" />
+    </radialGradient></defs>
+  
+  <g>
+    <rect x="7.5" y="17.0" width="232" height="116" rx="14" fill="#03050a" opacity="0.65" />
+    <rect x="4.0" y="11.0" width="232" height="116" rx="14" fill="url(#slab-dc2)" stroke="#a6e22e" stroke-opacity="0.24" stroke-width="1" />
+    <rect x="4.0" y="4.0" width="232" height="116" rx="14" fill="url(#face-dc2)" stroke="url(#rim-dc2)" stroke-width="1.4" />
+    <line x1="18.0" y1="5.5" x2="222.0" y2="5.5" stroke="#ffffff" stroke-opacity="0.24" stroke-width="1" stroke-linecap="round" />
+    <rect x="4.0" y="4.0" width="232" height="116" rx="14" fill="url(#glow-dc2)" />
+    
+  <linearGradient id="sg-dc2" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
+    <stop offset="50%" stop-color="#ffffff" stop-opacity="0.13" />
+    <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+  </linearGradient>
+  <clipPath id="sc-dc2"><rect x="4.0" y="4.0" width="232" height="116" rx="14" /></clipPath>
+  <g clip-path="url(#sc-dc2)">
+    <rect x="-136.0" y="4.0" width="110" height="116" fill="url(#sg-dc2)">
+      <animate attributeName="x" values="-136.0;276.0;276.0"
+        keyTimes="0;0.38;1" dur="6.5s" begin="0.90s" repeatCount="indefinite" />
+    </rect>
+  </g>
+    <rect x="4.0" y="4.0" width="232" height="116" rx="14" fill="none" stroke="#a6e22e" stroke-width="1.6" stroke-opacity="0.82" stroke-dasharray="42 696"><animate attributeName="stroke-dashoffset" values="738;0" dur="6.5s" begin="0.90s" repeatCount="indefinite" /></rect>
+  </g>
+  <circle cx="22.0" cy="24.0" r="6.4" fill="#a6e22e" opacity="0.25"><animate attributeName="r" values="3.2;8.3;3.2" dur="2.8s" begin="0.90s" repeatCount="indefinite" /><animate attributeName="opacity" values="0.45;0.06;0.45" dur="2.8s" begin="0.90s" repeatCount="indefinite" /></circle><circle cx="22.0" cy="24.0" r="3.2" fill="#a6e22e" />
+  <text x="34.0" y="28.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#a6e22e" letter-spacing="0.08em">GRAPH DB</text>
+  <text x="222.0" y="28.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.5" font-weight="700" fill="#7d8ba3" text-anchor="end">OPEN ↗</text>
+  <text x="18.0" y="58.0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" font-weight="800" fill="#ffffff">ECHO</text>
+  <text x="18.0" y="81.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.2" fill="#9aa7bd">Evidence continuity graph app</text>
+  <text x="18.0" y="99.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="10.8" fill="#7d8ba3">Deployed live on Vercel + Neon</text>
+</svg>

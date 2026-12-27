@@ -768,23 +768,76 @@ def build_labs() -> str:
 '''
 
 
-def build_lab_cards() -> dict[str, str]:
-    """Generate a compact header + 8 individually clickable 3D card SVGs so every lab links to its own repo."""
-    out: dict[str, str] = {}
-    out["labs-header-3d.svg"] = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 46" width="1000" height="46" role="img" aria-label="Security Labs and Writeups Header">
+def _header_bar(gid: str, accent: str, left_txt: str, right_txt: str, label: str) -> str:
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 46" width="1000" height="46" role="img" aria-label="{escape(label)}">
   <defs>
-    <linearGradient id="lhBg" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#140b18" /><stop offset="50%" stop-color="#0b101b" /><stop offset="100%" stop-color="#140b18" />
+    <linearGradient id="{gid}Bg" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#101322" /><stop offset="50%" stop-color="#0a0e18" /><stop offset="100%" stop-color="#101322" />
     </linearGradient>
   </defs>
-  <rect x="0.75" y="0.75" width="998.5" height="44.5" rx="14" fill="url(#lhBg)" stroke="#ff5c8a" stroke-opacity="0.45" stroke-width="1.2" />
-  {pulse_dot(26, 23, 3.6, "#ff5c8a", "2.2s")}
-  {txt(42, 27, "SECURITY LABS & WRITEUPS  ·  8 CLICKABLE MODULES", font_family=MONO, font_size="11.5", font_weight="700", fill="#ff5c8a", letter_spacing="0.12em")}
-  {txt(972, 27, "CLICK ANY MODULE TO OPEN REPO ↗", font_family=MONO, font_size="10", fill="#8b97ac", text_anchor="end", letter_spacing="0.06em")}
+  <rect x="0.75" y="0.75" width="998.5" height="44.5" rx="14" fill="url(#{gid}Bg)" stroke="{accent}" stroke-opacity="0.45" stroke-width="1.2" />
+  {pulse_dot(26, 23, 3.6, accent, "2.2s")}
+  {txt(42, 27, left_txt, font_family=MONO, font_size="11.5", font_weight="700", fill=accent, letter_spacing="0.12em")}
+  {txt(972, 27, right_txt, font_family=MONO, font_size="10", fill="#8b97ac", text_anchor="end", letter_spacing="0.06em")}
 </svg>
 '''
 
-    labs = [
+
+def _render_4col_cards(prefix: str, rows: list[tuple[str, str, str, str, str, str]]) -> dict[str, str]:
+    out: dict[str, str] = {}
+    cw, ch = 240, 128
+    for idx, (fname, acc, tag, name, l1, l2) in enumerate(rows):
+        gid = f"{prefix}{idx}"
+        beg = f"{idx * 0.45:.2f}s"
+        card = extruded_panel(4, 4, cw - 8, ch - 12, 7, acc, gid, 14, "6.5s", beg)
+        out[fname] = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {cw} {ch}" width="{cw}" height="{ch}" role="img" aria-label="{escape(name)} Module">
+  <defs>{panel_defs(gid, acc)}</defs>
+  {card}
+  {pulse_dot(22, 24, 3.2, acc, "2.8s", beg)}
+  {txt(34, 28, tag, font_family=MONO, font_size="9.5", font_weight="700", fill=acc, letter_spacing="0.08em")}
+  {txt(cw - 18, 28, "OPEN ↗", font_family=MONO, font_size="8.5", font_weight="700", fill="#7d8ba3", text_anchor="end")}
+  {txt(18, 58, name, font_family=MONO, font_size="13.5", font_weight="800", fill="#ffffff")}
+  {txt(18, 81, l1, font_size="11.2", fill="#9aa7bd")}
+  {txt(18, 99, l2, font_size="10.8", fill="#7d8ba3")}
+</svg>
+'''
+    return out
+
+
+def _render_2col_deck_cards(prefix: str, rows: list[tuple]) -> dict[str, str]:
+    out: dict[str, str] = {}
+    cw, ch = 468, 174
+    for i, (fname, acc, idx, title, badge, l1, l2, stack, icon_fn, beg) in enumerate(rows):
+        gid = f"{prefix}{i}"
+        bw = max(72, len(badge) * 7 + 22)
+        card = extruded_panel(4, 4, cw - 8, ch - 12, 8, acc, gid, 15, "6.5s", beg)
+        out[fname] = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {cw} {ch}" width="{cw}" height="{ch}" role="img" aria-label="{escape(title)} Repository">
+  <defs>{panel_defs(gid, acc)}</defs>
+  {card}
+  <g>{icon_fn(cw - 56, 82)}</g>
+  {txt(24, 38, idx, font_family=MONO, font_size="11", font_weight="700", fill=acc)}
+  {txt(48, 40, title, font_size="21", font_weight="800", fill="#ffffff", letter_spacing="-0.02em")}
+  <rect x="{cw - bw - 22:.1f}" y="20" width="{bw:.1f}" height="22" rx="11" fill="#0b1019" stroke="{acc}" stroke-opacity="0.65" stroke-width="1" />
+  {txt(cw - bw / 2 - 22, 34.5, badge, font_family=MONO, font_size="9.5", font_weight="700", fill=acc, text_anchor="middle", letter_spacing="0.06em")}
+  {txt(24, 74, l1, font_size="13", fill="#9aa7bd")}
+  {txt(24, 94, l2, font_size="13", fill="#9aa7bd")}
+  <line x1="24" y1="120" x2="{cw - 24}" y2="120" stroke="#1f293a" stroke-width="1" />
+  {txt(24, 143, stack, font_family=MONO, font_size="11", fill=acc)}
+  {txt(cw - 24, 143, "OPEN REPO ↗", font_family=MONO, font_size="10.5", font_weight="700", fill="#7d8ba3", text_anchor="end")}
+</svg>
+'''
+    return out
+
+
+def build_split_decks() -> dict[str, str]:
+    """Generate headers + individually clickable 3D cards for Security Labs, Dev Systems, Flagship Projects & More Builds."""
+    out: dict[str, str] = {}
+    out["labs-header-3d.svg"] = _header_bar("lh", "#ff5c8a", "SECURITY LABS & WRITEUPS  ·  8 CLICKABLE MODULES", "CLICK ANY MODULE TO OPEN REPO ↗", "Security Labs Header")
+    out["dev-header-3d.svg"] = _header_bar("dh", "#58d5f5", "SOFTWARE ENGINEERING  ·  8 PRODUCTION SYSTEMS", "CLICK ANY SYSTEM TO OPEN REPO ↗", "Software Engineering Header")
+    out["projects-header-3d.svg"] = _header_bar("ph", "#58d5f5", "FLAGSHIP PROJECTS  ·  3D GLASS DECK", "CLICK ANY CARD TO OPEN REPO ↗", "Flagship Projects Header")
+    out["builds-header-3d.svg"] = _header_bar("bh", "#a6e22e", "MORE BUILDS  ·  3D SHOWCASE", "CLICK ANY CARD TO OPEN REPO ↗", "More Builds Header")
+
+    out.update(_render_4col_cards("lc", [
         ("lab-01.svg", "#f2c94c", "CTF", "ctf-writeups", "Shaastra CTF · NU11 H0R1Z0N", "Exploit & forensics writeups"),
         ("lab-02.svg", "#58d5f5", "TRAFFIC", "Packet-sniffer", "Raw frames & IP protocol parser", "Live socket packet inspection"),
         ("lab-03.svg", "#a6e22e", "RECON", "Port-scanner", "Mini-Nmap TCP flag discovery", "Multi-threaded host probing"),
@@ -793,23 +846,32 @@ def build_lab_cards() -> dict[str, str]:
         ("lab-06.svg", "#bc8cff", "AUDIT", "Password-analyzer", "Entropy & strength evaluation", "Policy & reuse diagnostics"),
         ("lab-07.svg", "#58d5f5", "NETSEC", "Reverse-shell", "Client-server socket lab", "Red-team command session study"),
         ("lab-08.svg", "#f5a623", "MALWARE", "Malware-simulator", "Behavior & signature testbed", "Safe detection payload drills"),
-    ]
-    cw, ch = 240, 128
-    for idx, (fname, acc, tag, name, l1, l2) in enumerate(labs):
-        gid = f"lc{idx}"
-        beg = f"{idx * 0.5:.1f}s"
-        card = extruded_panel(4, 4, cw - 8, ch - 12, 7, acc, gid, 14, "6.5s", beg)
-        out[fname] = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {cw} {ch}" width="{cw}" height="{ch}" role="img" aria-label="{name} Security Lab">
-  <defs>{panel_defs(gid, acc)}</defs>
-  {card}
-  {pulse_dot(22, 24, 3.2, acc, "2.8s", beg)}
-  {txt(34, 28, tag, font_family=MONO, font_size="9.5", font_weight="700", fill=acc, letter_spacing="0.08em")}
-  {txt(cw - 18, 28, "OPEN ↗", font_family=MONO, font_size="8.5", font_weight="700", fill="#7d8ba3", text_anchor="end")}
-  {txt(18, 58, name, font_family=MONO, font_size="14", font_weight="800", fill="#ffffff")}
-  {txt(18, 81, l1, font_size="11.2", fill="#9aa7bd")}
-  {txt(18, 99, l2, font_size="10.8", fill="#7d8ba3")}
-</svg>
-'''
+    ]))
+
+    out.update(_render_4col_cards("dc", [
+        ("dev-01.svg", "#58d5f5", "4D WEBGL", "FloatChat", "ARGO ocean telemetry globe", "DuckDB sub-10ms analytics"),
+        ("dev-02.svg", "#bc8cff", "THREE.JS", "Museum of Almost", "Walkable 3D interactive gallery", "Live web showcase on Embarko"),
+        ("dev-03.svg", "#a6e22e", "GRAPH DB", "ECHO", "Evidence continuity graph app", "Deployed live on Vercel + Neon"),
+        ("dev-04.svg", "#f2c94c", "LOCAL RAG", "Findra", "Semantic + Tamil/EN OCR search", "Local-first folder indexer"),
+        ("dev-05.svg", "#bc8cff", "FULL-STACK", "CredVault", "Cert issue & verify platform", "ELEVATE SDE · REST + SQLite"),
+        ("dev-06.svg", "#58d5f5", "AI CHAT", "Aizen", "Ollama 7B discovery + Groq API", "FastAPI local-first voice UI"),
+        ("dev-07.svg", "#a6e22e", "NEXT.JS", "Life-XP", "Gamified habit tracking RPG", "Live TypeScript + React build"),
+        ("dev-08.svg", "#f5a623", "CODE AI", "Codi Craft", "Prompt-to-code Flask assistant", "Automated snippets & fixes"),
+    ]))
+
+    out.update(_render_2col_deck_cards("pc", [
+        ("proj-01.svg", "#a6e22e", "01", "ECHO", "LIVE · VERCEL", "Evidence continuity graph for cybercrime", "reconstruction & integrity verification.", "Python · Neon Postgres · Graphs", _icon_echo, "0s"),
+        ("proj-02.svg", "#58d5f5", "02", "Findra", "LOCAL AI", "Search messy folders by meaning, quotes,", "or OCR text — locally in English & Tamil.", "Python · Embeddings · OCR", _icon_findra, "1.5s"),
+        ("proj-03.svg", "#ff5c8a", "03", "FloatChat", "4D WEBGL", "Conversational ARGO ocean intelligence", "with sub-10ms DuckDB analytics.", "TypeScript · React · FastAPI · DuckDB", _icon_floatchat, "3.0s"),
+        ("proj-04.svg", "#f5a623", "04", "Slythexa", "SECURITY", "Modular Python network recon with port", "scanning, banners & JSON reporting.", "Python · Sockets · Threading", _icon_slythexa, "4.5s"),
+    ]))
+
+    out.update(_render_2col_deck_cards("mc", [
+        ("build-05.svg", "#bc8cff", "05", "Museum of Almost", "3D WEB · LIVE", "Tiny editorial 3D museum for unfinished", "ideas with afterlives — hosted on Embarko.", "HTML · Three.js · Static JS", _icon_museum, "0.4s"),
+        ("build-06.svg", "#58d5f5", "06", "Aizen", "LOCAL AI", "Local-first AI chat UI with Ollama discovery", "(WhiteRabbit Neo 7B) + optional Groq API.", "Python · FastAPI · Ollama", _icon_aizen, "1.9s"),
+        ("build-07.svg", "#a6e22e", "07", "Life-XP", "LIVE · VERCEL", "Gamified habit & life-management RPG with", "live streak rewards & responsive tracking.", "TypeScript · React · Next.js", _icon_lifexp, "3.4s"),
+        ("build-08.svg", "#f2c94c", "08", "Codi Craft", "AI TOOL", "AI-powered coding assistant prototype for", "generating, fixing & explaining code.", "JavaScript · Flask · Groq API", _icon_codicraft, "4.9s"),
+    ]))
     return out
 
 
@@ -1169,8 +1231,8 @@ def main() -> None:
     (ASSETS / "projects-3d.svg").write_text(build_projects(), encoding="utf-8")
     (ASSETS / "more-builds-3d.svg").write_text(build_more_builds(), encoding="utf-8")
     (ASSETS / "labs-3d.svg").write_text(build_labs(), encoding="utf-8")
-    for lname, lsvg in build_lab_cards().items():
-        (ASSETS / lname).write_text(lsvg, encoding="utf-8")
+    for fname, svg_text in build_split_decks().items():
+        (ASSETS / fname).write_text(svg_text, encoding="utf-8")
     (ASSETS / "pipeline-3d.svg").write_text(build_pipeline(), encoding="utf-8")
     (ASSETS / "arsenal-3d.svg").write_text(build_security_arsenal(), encoding="utf-8")
     (ASSETS / "telemetry-3d.svg").write_text(build_telemetry(), encoding="utf-8")

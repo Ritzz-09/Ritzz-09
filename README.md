@@ -100,10 +100,15 @@
   <br/><br/>
 
   <!-- 11 · 3D FLAGSHIP PROJECTS DECK -->
-  <a href="https://ritzz-09.github.io/Ritzz-09/#projects" title="Open Interactive Project Cards in 3D Portal"><img src="https://raw.githubusercontent.com/Ritzz-09/Ritzz-09/main/assets/projects-3d.svg?v=2" width="100%" alt="Flagship 3D Projects Deck: ECHO, Findra, FloatChat, Slythexa" /></a>
+  <img src="./assets/projects-header-3d.svg" width="100%" alt="Flagship 3D Projects Deck: ECHO, Findra, FloatChat, Slythexa" />
+  <br/>
+  <a href="https://github.com/Ritzz-09/ECHO" title="Open ECHO Repository"><img src="./assets/proj-01.svg" width="48.5%" alt="01 ECHO — Evidence Graph" /></a> <a href="https://github.com/Ritzz-09/Findra" title="Open Findra Local AI Repository"><img src="./assets/proj-02.svg" width="48.5%" alt="02 Findra — Local RAG + OCR" /></a>
+  <br/>
+  <a href="https://github.com/Ritzz-09/Floatchat" title="Open FloatChat 4D WebGL Repository"><img src="./assets/proj-03.svg" width="48.5%" alt="03 FloatChat — 4D WebGL + DuckDB" /></a> <a href="https://github.com/Ritzz-09/Slythexa" title="Open Slythexa Security Recon Repository"><img src="./assets/proj-04.svg" width="48.5%" alt="04 Slythexa — Python Recon" /></a>
 
   <p>
     <a href="https://github.com/Ritzz-09/ECHO" title="Open ECHO Repository"><img src="https://img.shields.io/badge/01-ECHO-132218?style=flat-square&logo=github&logoColor=a6e22e" alt="ECHO" /></a>&nbsp;
+    <a href="https://echo-platform-seven.vercel.app" title="Open ECHO Live Deployment"><img src="https://img.shields.io/badge/Live-ECHO-132218?style=flat-square&logo=vercel&logoColor=a6e22e" alt="ECHO Live" /></a>&nbsp;
     <a href="https://github.com/Ritzz-09/Findra" title="Open Findra Local RAG Repository"><img src="https://img.shields.io/badge/02-Findra-102330?style=flat-square&logo=github&logoColor=58d5f5" alt="Findra" /></a>&nbsp;
     <a href="https://github.com/Ritzz-09/Floatchat" title="Open FloatChat 4D WebGL Repository"><img src="https://img.shields.io/badge/03-FloatChat-241320?style=flat-square&logo=github&logoColor=ff5c8a" alt="FloatChat" /></a>&nbsp;
     <a href="https://github.com/Ritzz-09/Slythexa" title="Open Slythexa Recon Toolkit Repository"><img src="https://img.shields.io/badge/04-Slythexa-261b0e?style=flat-square&logo=github&logoColor=f5a623" alt="Slythexa" /></a>
@@ -112,13 +117,18 @@
   <br/>
 
   <!-- 12 · 3D MORE BUILDS SHOWCASE -->
-  <a href="https://museum-of-almost-gallery.embarko.app" title="Visit Live Three.js 3D Museum of Almost Gallery"><img src="https://raw.githubusercontent.com/Ritzz-09/Ritzz-09/main/assets/more-builds-3d.svg?v=2" width="100%" alt="More Signature Builds: Museum of Almost, Aizen, Life-XP, Codi Craft" /></a>
+  <img src="./assets/builds-header-3d.svg" width="100%" alt="More Signature Builds: Museum of Almost, Aizen, Life-XP, Codi Craft" />
+  <br/>
+  <a href="https://github.com/Ritzz-09/Museum-of-almost" title="Open Museum of Almost Repository"><img src="./assets/build-05.svg" width="48.5%" alt="05 Museum of Almost — Three.js 3D Gallery" /></a> <a href="https://github.com/Ritzz-09/Aizen" title="Open Aizen Local AI Repository"><img src="./assets/build-06.svg" width="48.5%" alt="06 Aizen — Local AI Chat" /></a>
+  <br/>
+  <a href="https://github.com/Ritzz-09/Life-XP" title="Open Life-XP Next.js Repository"><img src="./assets/build-07.svg" width="48.5%" alt="07 Life-XP — Gamified RPG on Vercel" /></a> <a href="https://github.com/Ritzz-09/codi-craft" title="Open Codi Craft Flask AI Repository"><img src="./assets/build-08.svg" width="48.5%" alt="08 Codi Craft — Flask AI Coding Tool" /></a>
 
   <p>
     <a href="https://github.com/Ritzz-09/Museum-of-almost" title="Open Museum of Almost Repo"><img src="https://img.shields.io/badge/05-Museum_of_Almost-1a172b?style=flat-square&logo=github&logoColor=bc8cff" alt="Museum of Almost Repo" /></a>&nbsp;
     <a href="https://museum-of-almost-gallery.embarko.app" title="Launch Live 3D Gallery"><img src="https://img.shields.io/badge/Live-Gallery-1a172b?style=flat-square&logo=three.js&logoColor=bc8cff" alt="Museum Live" /></a>&nbsp;
     <a href="https://github.com/Ritzz-09/Aizen" title="Open Aizen AI Assistant Repo"><img src="https://img.shields.io/badge/06-Aizen-102330?style=flat-square&logo=github&logoColor=58d5f5" alt="Aizen" /></a>&nbsp;
     <a href="https://github.com/Ritzz-09/Life-XP" title="Open Life-XP Next.js Repo"><img src="https://img.shields.io/badge/07-Life--XP-132218?style=flat-square&logo=github&logoColor=a6e22e" alt="Life-XP Repo" /></a>&nbsp;
+    <a href="https://life-xp-bice.vercel.app" title="Open Life-XP Live App"><img src="https://img.shields.io/badge/Live-Life--XP-132218?style=flat-square&logo=vercel&logoColor=a6e22e" alt="Life-XP Live" /></a>&nbsp;
     <a href="https://github.com/Ritzz-09/codi-craft" title="Open Codi Craft Flask AI Repo"><img src="https://img.shields.io/badge/08-Codi_Craft-241e11?style=flat-square&logo=github&logoColor=f2c94c" alt="Codi Craft" /></a>
   </p>
 
@@ -151,7 +161,11 @@
   <details open>
     <summary title="Click to toggle Full-Stack & 3D Engineering Blueprints ON/OFF"><img src="./assets/toggle-dev-3d.svg" width="95%" alt="Toggle Software Engineering Blueprints" /></summary>
     <br/>
-    <a href="https://ritzz-09.github.io/Ritzz-09/#projects" title="Hover & Tilt 3D Blueprint Cards in Web App"><img src="https://raw.githubusercontent.com/Ritzz-09/Ritzz-09/main/assets/dev-blueprint-3d.svg?v=2" width="100%" alt="Software Engineering and Creative 3D Blueprints" /></a>
+    <img src="./assets/dev-header-3d.svg" width="100%" alt="Software Engineering — 8 Production Systems" />
+    <br/>
+    <a href="https://github.com/Ritzz-09/Floatchat" title="Open FloatChat 4D WebGL Repository"><img src="./assets/dev-01.svg" width="23.5%" alt="FloatChat" /></a> <a href="https://github.com/Ritzz-09/Museum-of-almost" title="Open Museum of Almost Repository"><img src="./assets/dev-02.svg" width="23.5%" alt="Museum of Almost" /></a> <a href="https://github.com/Ritzz-09/ECHO" title="Open ECHO Graph DB Repository"><img src="./assets/dev-03.svg" width="23.5%" alt="ECHO" /></a> <a href="https://github.com/Ritzz-09/Findra" title="Open Findra Local RAG Repository"><img src="./assets/dev-04.svg" width="23.5%" alt="Findra" /></a>
+    <br/>
+    <a href="https://github.com/Ritzz-09/ELEVATE-SDE-Task-4" title="Open CredVault Repository"><img src="./assets/dev-05.svg" width="23.5%" alt="CredVault" /></a> <a href="https://github.com/Ritzz-09/Aizen" title="Open Aizen Local AI Repository"><img src="./assets/dev-06.svg" width="23.5%" alt="Aizen" /></a> <a href="https://github.com/Ritzz-09/Life-XP" title="Open Life-XP Next.js Repository"><img src="./assets/dev-07.svg" width="23.5%" alt="Life-XP" /></a> <a href="https://github.com/Ritzz-09/codi-craft" title="Open Codi Craft Flask AI Repository"><img src="./assets/dev-08.svg" width="23.5%" alt="Codi Craft" /></a>
     <p>
       <a href="https://github.com/Ritzz-09/Floatchat" title="FloatChat 4D WebGL"><img src="https://img.shields.io/badge/4D_WebGL-FloatChat-102330?style=flat-square" alt="FloatChat" /></a>&nbsp;
       <a href="https://github.com/Ritzz-09/Museum-of-almost" title="Three.js Museum of Almost"><img src="https://img.shields.io/badge/Three.js-Museum_of_Almost-1a172b?style=flat-square" alt="Museum of Almost" /></a>&nbsp;
