@@ -128,7 +128,11 @@
   <details open>
     <summary title="Click to toggle Offensive Security & CTF Lab Command Center ON/OFF"><img src="./assets/toggle-sec-3d.svg" width="95%" alt="Toggle Offensive Security Command Center" /></summary>
     <br/>
-    <a href="https://github.com/Ritzz-09/ctf-writeups" title="Open CTF Exploitation Writeups & Security Tooling"><img src="https://raw.githubusercontent.com/Ritzz-09/Ritzz-09/main/assets/labs-3d.svg?v=2" width="100%" alt="Security Labs and CTF Writeups Command Center" /></a>
+    <img src="./assets/labs-header-3d.svg" width="100%" alt="Security Labs and Writeups — 8 Clickable Modules" />
+    <br/>
+    <a href="https://github.com/Ritzz-09/ctf-writeups" title="Open ctf-writeups Repository"><img src="./assets/lab-01.svg" width="23.5%" alt="ctf-writeups" /></a> <a href="https://github.com/Ritzz-09/Packet-sniffer" title="Open Packet-sniffer Repository"><img src="./assets/lab-02.svg" width="23.5%" alt="Packet-sniffer" /></a> <a href="https://github.com/Ritzz-09/Port-scanner" title="Open Port-scanner Repository"><img src="./assets/lab-03.svg" width="23.5%" alt="Port-scanner" /></a> <a href="https://github.com/Ritzz-09/Key-logger" title="Open Key-logger Repository"><img src="./assets/lab-04.svg" width="23.5%" alt="Key-logger" /></a>
+    <br/>
+    <a href="https://github.com/Ritzz-09/Password-cracker" title="Open Password-cracker Repository"><img src="./assets/lab-05.svg" width="23.5%" alt="Password-cracker" /></a> <a href="https://github.com/Ritzz-09/Password-security-analyzer" title="Open Password-security-analyzer Repository"><img src="./assets/lab-06.svg" width="23.5%" alt="Password-security-analyzer" /></a> <a href="https://github.com/Ritzz-09/Reverse-shell" title="Open Reverse-shell Repository"><img src="./assets/lab-07.svg" width="23.5%" alt="Reverse-shell" /></a> <a href="https://github.com/Ritzz-09/Malware-simulator" title="Open Malware-simulator Repository"><img src="./assets/lab-08.svg" width="23.5%" alt="Malware-simulator" /></a>
     <p>
       <a href="https://github.com/Ritzz-09/ctf-writeups" title="CTF Writeups Repo"><img src="https://img.shields.io/badge/ctf--writeups-181c28?style=flat-square&logoColor=f2c94c" alt="ctf-writeups" /></a>&nbsp;
       <a href="https://github.com/Ritzz-09/Packet-sniffer" title="Packet Sniffer Repo"><img src="https://img.shields.io/badge/Packet--sniffer-102330?style=flat-square" alt="Packet-sniffer" /></a>&nbsp;

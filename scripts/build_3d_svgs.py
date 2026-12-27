@@ -768,6 +768,51 @@ def build_labs() -> str:
 '''
 
 
+def build_lab_cards() -> dict[str, str]:
+    """Generate a compact header + 8 individually clickable 3D card SVGs so every lab links to its own repo."""
+    out: dict[str, str] = {}
+    out["labs-header-3d.svg"] = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 46" width="1000" height="46" role="img" aria-label="Security Labs and Writeups Header">
+  <defs>
+    <linearGradient id="lhBg" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#140b18" /><stop offset="50%" stop-color="#0b101b" /><stop offset="100%" stop-color="#140b18" />
+    </linearGradient>
+  </defs>
+  <rect x="0.75" y="0.75" width="998.5" height="44.5" rx="14" fill="url(#lhBg)" stroke="#ff5c8a" stroke-opacity="0.45" stroke-width="1.2" />
+  {pulse_dot(26, 23, 3.6, "#ff5c8a", "2.2s")}
+  {txt(42, 27, "SECURITY LABS & WRITEUPS  ·  8 CLICKABLE MODULES", font_family=MONO, font_size="11.5", font_weight="700", fill="#ff5c8a", letter_spacing="0.12em")}
+  {txt(972, 27, "CLICK ANY MODULE TO OPEN REPO ↗", font_family=MONO, font_size="10", fill="#8b97ac", text_anchor="end", letter_spacing="0.06em")}
+</svg>
+'''
+
+    labs = [
+        ("lab-01.svg", "#f2c94c", "CTF", "ctf-writeups", "Shaastra CTF · NU11 H0R1Z0N", "Exploit & forensics writeups"),
+        ("lab-02.svg", "#58d5f5", "TRAFFIC", "Packet-sniffer", "Raw frames & IP protocol parser", "Live socket packet inspection"),
+        ("lab-03.svg", "#a6e22e", "RECON", "Port-scanner", "Mini-Nmap TCP flag discovery", "Multi-threaded host probing"),
+        ("lab-04.svg", "#f5a623", "INPUT", "Key-logger", "Sessionized input event monitor", "Controlled endpoint lab"),
+        ("lab-05.svg", "#ff5c8a", "CRYPTO", "Password-cracker", "MD5 / SHA-1 / SHA-256 + salt", "Dictionary & hash audit suite"),
+        ("lab-06.svg", "#bc8cff", "AUDIT", "Password-analyzer", "Entropy & strength evaluation", "Policy & reuse diagnostics"),
+        ("lab-07.svg", "#58d5f5", "NETSEC", "Reverse-shell", "Client-server socket lab", "Red-team command session study"),
+        ("lab-08.svg", "#f5a623", "MALWARE", "Malware-simulator", "Behavior & signature testbed", "Safe detection payload drills"),
+    ]
+    cw, ch = 240, 128
+    for idx, (fname, acc, tag, name, l1, l2) in enumerate(labs):
+        gid = f"lc{idx}"
+        beg = f"{idx * 0.5:.1f}s"
+        card = extruded_panel(4, 4, cw - 8, ch - 12, 7, acc, gid, 14, "6.5s", beg)
+        out[fname] = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {cw} {ch}" width="{cw}" height="{ch}" role="img" aria-label="{name} Security Lab">
+  <defs>{panel_defs(gid, acc)}</defs>
+  {card}
+  {pulse_dot(22, 24, 3.2, acc, "2.8s", beg)}
+  {txt(34, 28, tag, font_family=MONO, font_size="9.5", font_weight="700", fill=acc, letter_spacing="0.08em")}
+  {txt(cw - 18, 28, "OPEN ↗", font_family=MONO, font_size="8.5", font_weight="700", fill="#7d8ba3", text_anchor="end")}
+  {txt(18, 58, name, font_family=MONO, font_size="14", font_weight="800", fill="#ffffff")}
+  {txt(18, 81, l1, font_size="11.2", fill="#9aa7bd")}
+  {txt(18, 99, l2, font_size="10.8", fill="#7d8ba3")}
+</svg>
+'''
+    return out
+
+
 def build_pipeline() -> str:
     w, h = 1000, 198
     grid = perspective_grid(0, 72, 198, 1000, cols=18, rows=4, color="#58d5f5", opacity=0.09)
@@ -1124,6 +1169,8 @@ def main() -> None:
     (ASSETS / "projects-3d.svg").write_text(build_projects(), encoding="utf-8")
     (ASSETS / "more-builds-3d.svg").write_text(build_more_builds(), encoding="utf-8")
     (ASSETS / "labs-3d.svg").write_text(build_labs(), encoding="utf-8")
+    for lname, lsvg in build_lab_cards().items():
+        (ASSETS / lname).write_text(lsvg, encoding="utf-8")
     (ASSETS / "pipeline-3d.svg").write_text(build_pipeline(), encoding="utf-8")
     (ASSETS / "arsenal-3d.svg").write_text(build_security_arsenal(), encoding="utf-8")
     (ASSETS / "telemetry-3d.svg").write_text(build_telemetry(), encoding="utf-8")
