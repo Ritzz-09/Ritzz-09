@@ -466,6 +466,43 @@
     }
     a.tag-pill:hover { border-color: var(--accent); color: #fff; transform: translateY(-2px); }
 
+    .lang-card { margin-bottom: 36px; }
+    .lang-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .lang-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px 24px;
+    }
+    @media (max-width: 720px) { .lang-grid { grid-template-columns: 1fr; } }
+    .lang-row { display: flex; flex-direction: column; gap: 6px; }
+    .lang-meta {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .lang-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      overflow: hidden;
+    }
+    .lang-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .lang-extras { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 7px; }
+
     .hidden-by-filter { display: none !important; }
     footer {
       margin-top: 64px;
@@ -561,6 +598,24 @@
       <div class="term-input-row">
         <span style="color:var(--lime)">ritzz-09$</span>
         <input id="termInput" class="term-input" type="text" autocomplete="off" placeholder="type 'help', 'honors', 'labs', 'projects', 'internships', or 'clear'..." />
+      </div>
+    </section>
+
+    <!-- Live Multi-Language Synthesizer Card (updates live from GitHub API for ALL languages) -->
+    <section id="languages" class="tilt-card lang-card" data-tilt="4" data-accent="accent">
+      <div class="z-pop">
+        <div class="lang-head">
+          <div>
+            <div class="sec-kicker" style="color:#58d5f5">LIVE GITHUB TELEMETRY · MULTI-LANGUAGE INDEX</div>
+            <h2 class="sec-title" style="font-size:20px;">Active Coding Stack (<span id="langTotalBadge">4 Languages</span>)</h2>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <span id="langSyncStatus" class="sec-sub">Hydrating from api.github.com...</span>
+            <button id="refreshLangBtn" class="pill-btn" type="button">SYNC LIVE ↻</button>
+          </div>
+        </div>
+        <div id="langBars" class="lang-grid"></div>
+        <div id="langExtras" class="lang-extras"></div>
       </div>
     </section>
 
@@ -755,16 +810,83 @@
 
   <script>
     (() => {
-      // 1. Live GitHub REST Hydration
-      fetch("https://api.github.com/users/Ritzz-09")
-        .then(r => r.ok ? r.json() : null)
-        .then(u => {
-          if (!u) return;
-          if (u.public_repos) document.getElementById("liveRepos").textContent = u.public_repos;
-          if (u.followers) document.getElementById("liveFollowers").textContent = u.followers;
-          document.getElementById("liveSyncTxt").textContent =
-            `sec-node · live github sync · ${u.public_repos} repos · ${u.followers} followers`;
-        }).catch(() => {});
+      // 1. Live GitHub REST Hydration (Profile Stats + All Languages Dynamically)
+      const LANG_PALETTE = ["#a6e22e", "#f2c94c", "#58d5f5", "#bc8cff", "#ff5c8a", "#f5a623", "#38bdf8", "#c084fc"];
+      const FALLBACK_LANGS = [["Python", 16], ["JavaScript", 3], ["TypeScript", 2], ["HTML", 1]];
+
+      function renderLanguages(entries, sourceLabel) {
+        const total = Math.max(1, entries.reduce((acc, [, n]) => acc + n, 0));
+        const topBars = entries.slice(0, 6);
+        const overflow = entries.slice(6);
+        document.getElementById("langTotalBadge").textContent =
+          `${entries.length} Language${entries.length === 1 ? "" : "s"}`;
+        document.getElementById("langSyncStatus").textContent = sourceLabel;
+
+        const barsEl = document.getElementById("langBars");
+        barsEl.innerHTML = topBars.map(([name, count], idx) => {
+          const pct = Math.max(1, Math.round((100 * count) / total));
+          const col = LANG_PALETTE[idx % LANG_PALETTE.length];
+          return `
+            <div class="lang-row">
+              <div class="lang-meta">
+                <span>${name}</span>
+                <span style="color:${col}">${pct}% · ${count} repo${count === 1 ? "" : "s"}</span>
+              </div>
+              <div class="lang-track">
+                <div class="lang-fill" style="width:${pct}%;background:${col};box-shadow:0 0 12px ${col}55;"></div>
+              </div>
+            </div>`;
+        }).join("");
+
+        const extrasEl = document.getElementById("langExtras");
+        if (overflow.length) {
+          extrasEl.innerHTML = overflow.map(([name, count], i) => {
+            const col = LANG_PALETTE[(i + 6) % LANG_PALETTE.length];
+            const pct = Math.max(1, Math.round((100 * count) / total));
+            return `<span class="tag-pill" style="border-color:${col}66;color:${col}">${name} · ${pct}% (${count})</span>`;
+          }).join("");
+        } else {
+          extrasEl.innerHTML = `<span class="sec-sub">Automatically expands with bars + pills as you add Go, Rust, C++, Shell, Solidity, or any new language.</span>`;
+        }
+      }
+
+      renderLanguages(FALLBACK_LANGS, "Baseline loaded · syncing...");
+
+      async function syncLiveGitHub() {
+        const btn = document.getElementById("refreshLangBtn");
+        if (btn) btn.textContent = "SYNCING...";
+        try {
+          const [uRes, rRes] = await Promise.all([
+            fetch("https://api.github.com/users/Ritzz-09"),
+            fetch("https://api.github.com/users/Ritzz-09/repos?per_page=100&sort=pushed"),
+          ]);
+          if (uRes.ok) {
+            const u = await uRes.json();
+            if (u.public_repos) document.getElementById("liveRepos").textContent = u.public_repos;
+            if (u.followers) document.getElementById("liveFollowers").textContent = u.followers;
+            document.getElementById("liveSyncTxt").textContent =
+              `sec-node · live github sync · ${u.public_repos} repos · ${u.followers} followers`;
+          }
+          if (rRes.ok) {
+            const repos = await rRes.json();
+            const counts = {};
+            repos.forEach(r => {
+              if (r.language) counts[r.language] = (counts[r.language] || 0) + 1;
+            });
+            const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+            if (sorted.length) {
+              renderLanguages(sorted, `Live API · ${repos.length} repos · updated just now`);
+            }
+          }
+        } catch {
+          document.getElementById("langSyncStatus").textContent = "Cached baseline active";
+        } finally {
+          if (btn) btn.textContent = "SYNC LIVE ↻";
+        }
+      }
+
+      document.getElementById("refreshLangBtn")?.addEventListener("click", syncLiveGitHub);
+      syncLiveGitHub();
 
       // 2. Smooth Cursor Aura, Magnetic Ring & 3D Card Perspective Tilt
       const aura = document.getElementById("cursorAura");

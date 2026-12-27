@@ -40,17 +40,29 @@ def fetch_github_stats() -> dict:
         user = _get(f"https://api.github.com/users/{USERNAME}")
         repos = _get(f"https://api.github.com/users/{USERNAME}/repos?per_page=100&sort=pushed")
         langs: dict[str, int] = {}
+        byte_weighted = False
         for r in repos:
+            # With GITHUB_TOKEN (e.g. GitHub Actions cron), aggregate true per-repo language bytes across all languages.
+            if token and r.get("languages_url") and not r.get("fork"):
+                try:
+                    lang_bytes = _get(r["languages_url"])
+                    for lname, bcount in lang_bytes.items():
+                        langs[lname] = langs.get(lname, 0) + int(bcount)
+                    byte_weighted = True
+                    continue
+                except Exception:
+                    pass
             lang = r.get("language")
             if lang:
                 langs[lang] = langs.get(lang, 0) + 1
-        top_langs = sorted(langs.items(), key=lambda x: -x[1])[:4] or FALLBACK_STATS["top_langs"]
+        all_langs = sorted(langs.items(), key=lambda x: -x[1]) or FALLBACK_STATS["top_langs"]
         now_utc = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
         return {
             "public_repos": int(user.get("public_repos", FALLBACK_STATS["public_repos"])),
             "followers": int(user.get("followers", FALLBACK_STATS["followers"])),
             "stars": sum(int(r.get("stargazers_count", 0)) for r in repos),
-            "top_langs": top_langs,
+            "top_langs": all_langs,
+            "byte_weighted": byte_weighted,
             "latest_repo": repos[0]["name"] if repos else FALLBACK_STATS["latest_repo"],
             "sync_label": f"SYNCED {now_utc}",
         }
@@ -101,22 +113,37 @@ def build_live_stats(stats: dict | None = None) -> str:
         f'<animate attributeName="cy" values="{eyv}" dur="3.4s" repeatCount="indefinite" /></circle>'
     )
 
-    # Bottom-right: Live Repository Language Synthesizer Bars
+    # Bottom-right: Live Repository Language Synthesizer Bars (supports 4..20+ languages cleanly)
     lang_panel = extruded_panel(508, 182, 452, 134, 7, "#58d5f5", "lsLang", 14, "7s", "1.8s")
-    total_l = max(1, sum(c for _, c in data["top_langs"]))
-    lang_cols = ["#a6e22e", "#f2c94c", "#58d5f5", "#bc8cff"]
+    all_langs = data["top_langs"]
+    total_l = max(1, sum(c for _, c in all_langs))
+    is_bytes = bool(data.get("byte_weighted"))
+    lang_cols = ["#a6e22e", "#f2c94c", "#58d5f5", "#bc8cff", "#ff5c8a", "#f5a623", "#38bdf8", "#c084fc"]
+    if len(all_langs) <= 5:
+        display_rows = [(n, c, f"({c})" if not is_bytes else "") for n, c in all_langs]
+        extra_note = f"{len(all_langs)} LANGUAGES INDEXED ACROSS REPOS"
+    else:
+        top4 = [(n, c, f"({c})" if not is_bytes else "") for n, c in all_langs[:4]]
+        rest = all_langs[4:]
+        rest_sum = sum(c for _, c in rest)
+        display_rows = top4 + [(f"Others (+{len(rest)})", rest_sum, "")]
+        extra_names = ", ".join(n for n, _ in rest[:6]) + ("..." if len(rest) > 6 else "")
+        extra_note = f"MORE: {extra_names}"
+
+    row_step = 18 if len(display_rows) == 5 else 21
     lang_bars = []
-    for idx, (lname, count) in enumerate(data["top_langs"]):
+    for idx, (lname, count, suffix) in enumerate(display_rows):
         pct = max(1, round(100 * count / total_l))
-        bw = max(16.0, 250 * (pct / 100.0))
-        by = 226 + idx * 21
+        bw = max(14.0, 232 * (pct / 100.0))
+        by = 216 + idx * row_step
         col = lang_cols[idx % len(lang_cols)]
+        val_txt = f"{pct}% {suffix}".strip()
         lang_bars.append(
-            txt(530, by + 10, f"{lname}", font_family=MONO, font_size="10", font_weight="700", fill="#e6edf3")
-            + f'<rect x="628" y="{by}" width="250" height="10" rx="5" fill="#131c2b" />'
-            + f'<rect x="628" y="{by}" width="{bw:.1f}" height="10" rx="5" fill="{col}">'
-              f'<animate attributeName="width" values="{max(16.0, bw - 22):.1f};{bw:.1f};{max(16.0, bw - 14):.1f};{bw:.1f}" dur="{3.2 + idx * 0.4:.1f}s" repeatCount="indefinite" /></rect>'
-            + txt(938, by + 10, f"{pct}% ({count})", font_family=MONO, font_size="9.5", fill=col, text_anchor="end")
+            txt(530, by + 9.5, f"{lname}", font_family=MONO, font_size="9.5", font_weight="700", fill="#e6edf3")
+            + f'<rect x="646" y="{by}" width="232" height="9" rx="4.5" fill="#131c2b" />'
+            + f'<rect x="646" y="{by}" width="{bw:.1f}" height="9" rx="4.5" fill="{col}">'
+              f'<animate attributeName="width" values="{max(14.0, bw - 20):.1f};{bw:.1f};{max(14.0, bw - 12):.1f};{bw:.1f}" dur="{3.2 + idx * 0.4:.1f}s" repeatCount="indefinite" /></rect>'
+            + txt(940, by + 9.5, val_txt, font_family=MONO, font_size="9", fill=col, text_anchor="end")
         )
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="Live GitHub Telemetry Dashboard">
@@ -144,8 +171,9 @@ def build_live_stats(stats: dict | None = None) -> str:
     {txt(64, 302, "LIVE GITHUB REST TELEMETRY  ·  DYNAMIC PULSE ACTIVE", font_family=MONO, font_size="9", fill="#6e7c94")}
 
     {lang_panel}
-    {txt(530, 206, "REPO LANGUAGE DISTRIBUTION (LIVE INDEX)", font_family=MONO, font_size="10", font_weight="700", fill="#58d5f5", letter_spacing="0.08em")}
+    {txt(530, 204, f"MULTI-LANGUAGE INDEX  ·  {len(all_langs)} ACTIVE", font_family=MONO, font_size="10", font_weight="700", fill="#58d5f5", letter_spacing="0.08em")}
     {"".join(lang_bars)}
+    {txt(530, 307, extra_note, font_family=MONO, font_size="8.5", fill="#6e7c94")}
   </g>
   <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="18" fill="none" stroke="#243044" stroke-width="1.4" />
 </svg>
