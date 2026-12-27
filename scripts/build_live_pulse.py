@@ -121,12 +121,12 @@ def build_live_stats(stats: dict | None = None) -> str:
     lang_cols = ["#a6e22e", "#f2c94c", "#58d5f5", "#bc8cff", "#ff5c8a", "#f5a623", "#38bdf8", "#c084fc"]
     if len(all_langs) <= 5:
         display_rows = [(n, c, f"({c})" if not is_bytes else "") for n, c in all_langs]
-        extra_note = f"{len(all_langs)} LANGUAGES INDEXED ACROSS REPOS"
+        extra_note = "DYNAMIC INDEX ACROSS PUBLIC REPOSITORIES"
     else:
         top4 = [(n, c, f"({c})" if not is_bytes else "") for n, c in all_langs[:4]]
         rest = all_langs[4:]
         rest_sum = sum(c for _, c in rest)
-        display_rows = top4 + [(f"Others (+{len(rest)})", rest_sum, "")]
+        display_rows = top4 + [("Others", rest_sum, "")]
         extra_names = ", ".join(n for n, _ in rest[:6]) + ("..." if len(rest) > 6 else "")
         extra_note = f"MORE: {extra_names}"
 
@@ -171,7 +171,7 @@ def build_live_stats(stats: dict | None = None) -> str:
     {txt(64, 302, "LIVE GITHUB REST TELEMETRY  ·  DYNAMIC PULSE ACTIVE", font_family=MONO, font_size="9", fill="#6e7c94")}
 
     {lang_panel}
-    {txt(530, 204, f"MULTI-LANGUAGE INDEX  ·  {len(all_langs)} ACTIVE", font_family=MONO, font_size="10", font_weight="700", fill="#58d5f5", letter_spacing="0.08em")}
+    {txt(530, 204, "MULTI-LANGUAGE INDEX  ·  LIVE STACK", font_family=MONO, font_size="10", font_weight="700", fill="#58d5f5", letter_spacing="0.08em")}
     {"".join(lang_bars)}
     {txt(530, 307, extra_note, font_family=MONO, font_size="8.5", fill="#6e7c94")}
   </g>

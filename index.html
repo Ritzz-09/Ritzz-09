@@ -607,7 +607,7 @@
         <div class="lang-head">
           <div>
             <div class="sec-kicker" style="color:#58d5f5">LIVE GITHUB TELEMETRY · MULTI-LANGUAGE INDEX</div>
-            <h2 class="sec-title" style="font-size:20px;">Active Coding Stack (<span id="langTotalBadge">4 Languages</span>)</h2>
+            <h2 class="sec-title" style="font-size:20px;">Active Coding Stack</h2>
           </div>
           <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
             <span id="langSyncStatus" class="sec-sub">Hydrating from api.github.com...</span>
@@ -818,8 +818,6 @@
         const total = Math.max(1, entries.reduce((acc, [, n]) => acc + n, 0));
         const topBars = entries.slice(0, 6);
         const overflow = entries.slice(6);
-        document.getElementById("langTotalBadge").textContent =
-          `${entries.length} Language${entries.length === 1 ? "" : "s"}`;
         document.getElementById("langSyncStatus").textContent = sourceLabel;
 
         const barsEl = document.getElementById("langBars");
