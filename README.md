@@ -51,22 +51,7 @@
 
   <br/><br/>
 
-  <!-- 05 · 3D ROTATING SECURITY x DEV DOUBLE HELIX -->
-  <a href="./scripts/build_cinema_3d.py" title="Inspect 3D Rotating Double-Helix Generator"><img src="./assets/helix-3d.svg" width="100%" alt="3D Rotating Security and Engineering Double Helix DNA" /></a>
-
-  <br/><br/>
-
-  <!-- 06 · COMPUTATIONAL 3D PROJECTION MATH HUD -->
-  <a href="./scripts/build_expert_3d.py" title="Inspect 4D Tesseract, Torus & Icosahedron Math Generator"><img src="./assets/geometry-3d.svg" width="100%" alt="Computational 3D: Torus Mesh, Icosahedron Core, 4D Tesseract" /></a>
-
-  <br/><br/>
-
-  <!-- 07 · 3D PARAMETRIC TORUS-KNOT & DOMAIN ENGINE -->
-  <a href="./scripts/build_masterpiece_3d.py" title="Inspect Parametric (2,3) Torus Knot Generator"><img src="./assets/torus-knot-3d.svg" width="100%" alt="Parametric 3D Torus Knot and Engineering Domains" /></a>
-
-  <br/><br/>
-
-  <!-- 08 · 3D HONORS PODIUM STAGE -->
+  <!-- 05 · 3D HONORS PODIUM STAGE -->
   <a href="./certs/isaca-ctf-2026.pdf" title="Open 1st Place ISACA CTF 2026 Certificate PDF"><img src="https://raw.githubusercontent.com/Ritzz-09/Ritzz-09/main/assets/honors-3d.svg?v=2" width="100%" alt="2026 Podium Honors: 1st ISACA CTF 2026, 3rd CYBER-X HUNT CTF, 3rd HackerRank Competitive Programming" /></a>
 
   <p>
@@ -78,7 +63,7 @@
 
   <br/>
 
-  <!-- 09 · 3D EXPERIENCE & 4 INTERNSHIPS -->
+  <!-- 06 · 3D EXPERIENCE & 4 INTERNSHIPS -->
   <a href="https://ritzz-09.github.io/Ritzz-09/#internships" title="Hover & Inspect All 4 Verified Internships in Interactive 3D Mode"><img src="https://raw.githubusercontent.com/Ritzz-09/Ritzz-09/main/assets/experience-3d.svg?v=3" width="100%" alt="4 Internships: ELEVATE SDE, EdVyro Cybersecurity, Networkwalks Cybersecurity, Thiranex Cybersecurity" /></a>
 
   <p>
@@ -94,12 +79,12 @@
 
   <br/>
 
-  <!-- 10 · 3D ORBITAL ECOSYSTEM CONSTELLATION -->
-  <a href="https://github.com/Ritzz-09?tab=repositories" title="Browse All 23 Repositories on GitHub"><img src="https://raw.githubusercontent.com/Ritzz-09/Ritzz-09/main/assets/orbit-3d.svg?v=3" width="100%" alt="3D Orbital Constellation of 9 Active Systems" /></a>
+  <!-- 07 · 3D ORBITAL ECOSYSTEM CONSTELLATION -->
+  <a href="https://github.com/Ritzz-09?tab=repositories" title="Browse All Repositories on GitHub"><img src="https://raw.githubusercontent.com/Ritzz-09/Ritzz-09/main/assets/orbit-3d.svg?v=3" width="100%" alt="3D Orbital Constellation of Active Systems" /></a>
 
   <br/><br/>
 
-  <!-- 11 · 3D FLAGSHIP PROJECTS DECK -->
+  <!-- 08 · 3D FLAGSHIP PROJECTS DECK -->
   <img src="./assets/projects-header-3d.svg" width="100%" alt="Flagship 3D Projects Deck: ECHO, Findra, FloatChat, Slythexa" />
   <br/>
   <a href="https://github.com/Ritzz-09/ECHO" title="Open ECHO Repository"><img src="./assets/proj-01.svg" width="48.5%" alt="01 ECHO — Evidence Graph" /></a> <a href="https://github.com/Ritzz-09/Findra" title="Open Findra Local AI Repository"><img src="./assets/proj-02.svg" width="48.5%" alt="02 Findra — Local RAG + OCR" /></a>
@@ -116,7 +101,7 @@
 
   <br/>
 
-  <!-- 12 · 3D MORE BUILDS SHOWCASE -->
+  <!-- 09 · 3D MORE BUILDS SHOWCASE -->
   <img src="./assets/builds-header-3d.svg" width="100%" alt="More Signature Builds: Museum of Almost, Aizen, Life-XP, Codi Craft" />
   <br/>
   <a href="https://github.com/Ritzz-09/Museum-of-almost" title="Open Museum of Almost Repository"><img src="./assets/build-05.svg" width="48.5%" alt="05 Museum of Almost — Three.js 3D Gallery" /></a> <a href="https://github.com/Ritzz-09/Aizen" title="Open Aizen Local AI Repository"><img src="./assets/build-06.svg" width="48.5%" alt="06 Aizen — Local AI Chat" /></a>
@@ -134,8 +119,8 @@
 
   <br/>
 
-  <!-- 13 · INTERACTIVE TOGGLE: OFFENSIVE SECURITY LABS (CYBERSECURITY SIDE) -->
-  <details open>
+  <!-- 10 · CLICK-TO-OPEN TOGGLE: OFFENSIVE SECURITY LABS (8 MODULES) -->
+  <details>
     <summary title="Click to toggle Offensive Security & CTF Lab Command Center ON/OFF"><img src="./assets/toggle-sec-3d.svg" width="95%" alt="Toggle Offensive Security Command Center" /></summary>
     <br/>
     <img src="./assets/labs-header-3d.svg" width="100%" alt="Security Labs and Writeups — 8 Clickable Modules" />
@@ -157,8 +142,8 @@
 
   <br/>
 
-  <!-- 14 · INTERACTIVE TOGGLE: SOFTWARE ENGINEERING BLUEPRINTS (DEVELOPER SIDE) -->
-  <details open>
+  <!-- 11 · CLICK-TO-OPEN TOGGLE: SOFTWARE ENGINEERING GRID (8 PRODUCTION SYSTEMS) -->
+  <details>
     <summary title="Click to toggle Full-Stack & 3D Engineering Blueprints ON/OFF"><img src="./assets/toggle-dev-3d.svg" width="95%" alt="Toggle Software Engineering Blueprints" /></summary>
     <br/>
     <img src="./assets/dev-header-3d.svg" width="100%" alt="Software Engineering — 8 Production Systems" />
@@ -180,56 +165,43 @@
 
   <br/>
 
-  <!-- 15 · SEC + DEV CONVERGENCE MATRIX -->
-  <a href="./scripts/build_duality_3d.py" title="Inspect Convergence Matrix & Dual-Core Generator"><img src="https://raw.githubusercontent.com/Ritzz-09/Ritzz-09/main/assets/battle-matrix-3d.svg?v=2" width="100%" alt="Where Cybersecurity Meets Software Engineering" /></a>
+  <!-- 12 · CLICK-TO-OPEN TOGGLE: 3D MATH MANIFOLDS, TESSERACT & TOPOLOGY (5 STAGES) -->
+  <details>
+    <summary title="Click to toggle 3D Math Manifolds, 4D Tesseract, Double Helix & Topology Mesh ON/OFF"><img src="./assets/toggle-manifolds-3d.svg" width="95%" alt="Toggle 3D Math Manifolds and Topology Lab" /></summary>
+    <br/>
+    <a href="./scripts/build_cinema_3d.py" title="Inspect 3D Rotating Double-Helix Generator"><img src="./assets/helix-3d.svg" width="100%" alt="3D Rotating Security and Engineering Double Helix DNA" /></a>
+    <br/><br/>
+    <a href="./scripts/build_expert_3d.py" title="Inspect 4D Tesseract, Torus & Icosahedron Math Generator"><img src="./assets/geometry-3d.svg" width="100%" alt="Computational 3D: Torus Mesh, Icosahedron Core, 4D Tesseract" /></a>
+    <br/><br/>
+    <a href="./scripts/build_masterpiece_3d.py" title="Inspect Parametric (2,3) Torus Knot Generator"><img src="./assets/torus-knot-3d.svg" width="100%" alt="Parametric 3D Torus Knot and Engineering Domains" /></a>
+    <br/><br/>
+    <a href="./scripts/build_duality_3d.py" title="Inspect Convergence Matrix & Dual-Core Generator"><img src="https://raw.githubusercontent.com/Ritzz-09/Ritzz-09/main/assets/battle-matrix-3d.svg?v=2" width="100%" alt="Where Cybersecurity Meets Software Engineering" /></a>
+    <br/><br/>
+    <a href="./scripts/build_expert_3d.py" title="Inspect 3D Gaussian Skill Mesh Code"><img src="./assets/topology-3d.svg" width="100%" alt="3D Skill Topology Gaussian Heightmap Mesh" /></a>
+  </details>
 
-  <br/><br/>
+  <br/>
 
-  <!-- 16 · 3D GAUSSIAN SKILL TOPOLOGY HEIGHTMAP -->
-  <a href="./scripts/build_expert_3d.py" title="Inspect 3D Gaussian Skill Mesh Code"><img src="./assets/topology-3d.svg" width="100%" alt="3D Skill Topology Gaussian Heightmap Mesh" /></a>
+  <!-- 13 · CLICK-TO-OPEN TOGGLE: CYBER RANGE, SONAR RADAR, ARCHITECTURE & METRICS (6 STAGES) -->
+  <details>
+    <summary title="Click to toggle Cyber Range Sim, 360° Radar, Exploded Stack, Workflow & Arsenal ON/OFF"><img src="./assets/toggle-arch-3d.svg" width="95%" alt="Toggle Cyber Range, Radar and Systems Architecture Deep Dive" /></summary>
+    <br/>
+    <a href="./scripts/build_masterpiece_3d.py" title="Inspect Isometric Red-Team x Production Simulation"><img src="https://raw.githubusercontent.com/Ritzz-09/Ritzz-09/main/assets/cyber-range-3d.svg?v=2" width="100%" alt="3D Isometric Cyber Range and Production Architecture Simulation" /></a>
+    <br/><br/>
+    <a href="https://ritzz-09.github.io/Ritzz-09/#honors" title="Explore Live Podium & Radar Targets in 3D Web App"><img src="https://raw.githubusercontent.com/Ritzz-09/Ritzz-09/main/assets/radar-3d.svg?v=2" width="100%" alt="3D Tactical Sonar Radar Dome and Live Telemetry Feed" /></a>
+    <br/><br/>
+    <a href="./scripts/build_expert_3d.py" title="Inspect Exploded Isometric Stack Generator"><img src="./assets/stack-exploded-3d.svg" width="100%" alt="Exploded Isometric 4-Layer Systems Architecture" /></a>
+    <br/><br/>
+    <a href="./scripts/build_3d_svgs.py" title="Inspect 5-Stage Security & Engineering Pipeline"><img src="https://raw.githubusercontent.com/Ritzz-09/Ritzz-09/main/assets/pipeline-3d.svg?v=2" width="100%" alt="Security and Engineering Methodology: Recon, Exploit, Forensics, Build, Defend" /></a>
+    <br/><br/>
+    <a href="./scripts/build_3d_svgs.py" title="Inspect Tech Stack Monolith Builder"><img src="https://raw.githubusercontent.com/Ritzz-09/Ritzz-09/main/assets/arsenal-3d.svg?v=2" width="100%" alt="3D Tech Stack and Security Arsenal" /></a>
+    <br/><br/>
+    <a href="./certs/" title="Browse Verified Certificates Directory"><img src="https://raw.githubusercontent.com/Ritzz-09/Ritzz-09/main/assets/telemetry-3d.svg?v=2" width="100%" alt="Verified Milestones Radial Telemetry HUD" /></a>
+  </details>
 
-  <br/><br/>
+  <br/>
 
-  <!-- 17 · CYBER RANGE 3D RED-TEAM x PRODUCTION SIM -->
-  <a href="./scripts/build_masterpiece_3d.py" title="Inspect Isometric Red-Team x Production Simulation"><img src="https://raw.githubusercontent.com/Ritzz-09/Ritzz-09/main/assets/cyber-range-3d.svg?v=2" width="100%" alt="3D Isometric Cyber Range and Production Architecture Simulation" /></a>
-
-  <br/><br/>
-
-  <!-- 18 · 3D TACTICAL SONAR RADAR & TELEMETRY -->
-  <a href="https://ritzz-09.github.io/Ritzz-09/#honors" title="Explore Live Podium & Radar Targets in 3D Web App"><img src="https://raw.githubusercontent.com/Ritzz-09/Ritzz-09/main/assets/radar-3d.svg?v=2" width="100%" alt="3D Tactical Sonar Radar Dome and Live Telemetry Feed" /></a>
-
-  <br/><br/>
-
-  <!-- 19 · EXPLODED ISOMETRIC 4-LAYER STACK -->
-  <a href="./scripts/build_expert_3d.py" title="Inspect Exploded Isometric Stack Generator"><img src="./assets/stack-exploded-3d.svg" width="100%" alt="Exploded Isometric 4-Layer Systems Architecture" /></a>
-
-  <br/><br/>
-
-  <!-- 20 · 3D METHODOLOGY PIPELINE -->
-  <a href="./scripts/build_3d_svgs.py" title="Inspect 5-Stage Security & Engineering Pipeline"><img src="https://raw.githubusercontent.com/Ritzz-09/Ritzz-09/main/assets/pipeline-3d.svg?v=2" width="100%" alt="Security and Engineering Methodology: Recon, Exploit, Forensics, Build, Defend" /></a>
-
-  <br/><br/>
-
-  <!-- 21 · 3D EXTRUDED TECH STACK MONOLITH -->
-  <a href="./scripts/build_3d_svgs.py" title="Inspect Tech Stack Monolith Builder"><img src="https://raw.githubusercontent.com/Ritzz-09/Ritzz-09/main/assets/arsenal-3d.svg?v=2" width="100%" alt="3D Tech Stack and Security Arsenal" /></a>
-
-  <br/><br/>
-
-  <!-- 22 · VERIFIED MILESTONES TELEMETRY HUD -->
-  <a href="./certs/" title="Browse Verified Certificates Directory"><img src="https://raw.githubusercontent.com/Ritzz-09/Ritzz-09/main/assets/telemetry-3d.svg?v=2" width="100%" alt="Verified Milestones Radial Telemetry HUD" /></a>
-
-  <br/><br/>
-
-  <!-- 23 · CONTRIBUTION SNAKE -->
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Ritzz-09/Ritzz-09/output/github-contribution-grid-snake-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Ritzz-09/Ritzz-09/output/github-contribution-grid-snake.svg" />
-    <img src="https://raw.githubusercontent.com/Ritzz-09/Ritzz-09/output/github-contribution-grid-snake-dark.svg" width="100%" alt="Contribution grid snake animation" />
-  </picture>
-
-  <br/><br/>
-
-  <!-- 24 · INTERACTIVE TOGGLE: 3D PROJECTION ENGINE SPECS -->
+  <!-- 14 · CLICK-TO-OPEN TOGGLE: 3D PROJECTION ENGINE SPECS -->
   <details>
     <summary title="Click to toggle 3D Projection Engine Specs & Generator Scripts"><img src="./assets/toggle-math-3d.svg" width="95%" alt="Toggle Custom 3D Projection Engine Specs" /></summary>
     <p align="left"><br/>
@@ -246,7 +218,16 @@
 
   <br/>
 
-  <!-- 25 · 3D CONNECT CTA & HORIZON FOOTER -->
+  <!-- 15 · CONTRIBUTION SNAKE -->
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Ritzz-09/Ritzz-09/output/github-contribution-grid-snake-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Ritzz-09/Ritzz-09/output/github-contribution-grid-snake.svg" />
+    <img src="https://raw.githubusercontent.com/Ritzz-09/Ritzz-09/output/github-contribution-grid-snake-dark.svg" width="100%" alt="Contribution grid snake animation" />
+  </picture>
+
+  <br/><br/>
+
+  <!-- 16 · 3D CONNECT CTA & HORIZON FOOTER -->
   <a href="https://www.linkedin.com/in/rithish-s-p/" title="Connect on LinkedIn (@rithish-s-p)"><img src="./assets/connect-3d.svg" width="100%" alt="Open to collaboration — LinkedIn, Email, GitHub" /></a>
 
   <br/><br/>

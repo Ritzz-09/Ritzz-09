@@ -6,6 +6,7 @@ from html import escape
 import json
 import os
 from pathlib import Path
+import sys
 import urllib.request
 
 from build_3d_svgs import MONO, extruded_panel, panel_defs, perspective_grid, pulse_dot, txt
@@ -221,7 +222,6 @@ def build_toggle_bar(gid: str, accent: str, title: str, subtitle: str, tag: str)
 def main() -> None:
     ASSETS.mkdir(parents=True, exist_ok=True)
     outputs = {
-        "live-stats-3d.svg": build_live_stats(),
         "toggle-live-3d.svg": build_toggle_bar(
             "tl", "#a6e22e",
             "TOGGLE  ·  LIVE GITHUB TELEMETRY & HEARTBEAT FEED",
@@ -240,13 +240,27 @@ def main() -> None:
             "Click to expand/collapse live deployed apps, Next.js/FastAPI blueprints & engine specs",
             "DEV::BUILD"
         ),
+        "toggle-manifolds-3d.svg": build_toggle_bar(
+            "tmf", "#a6e22e",
+            "TOGGLE  ·  3D MATH MANIFOLDS, TESSERACT & TOPOLOGY (5 STAGES)",
+            "Click to expand rotating Double Helix, 4D Hypercube, Torus Knot, Convergence Matrix & Mesh",
+            "3D MATH"
+        ),
+        "toggle-arch-3d.svg": build_toggle_bar(
+            "tar", "#f2c94c",
+            "TOGGLE  ·  CYBER RANGE, SONAR RADAR, STACK & TECH ARSENAL (6 STAGES)",
+            "Click to expand Red-Team x Prod Sim, 360° Radar, Exploded Stack, Workflow & Metrics",
+            "DEEP DIVE"
+        ),
         "toggle-math-3d.svg": build_toggle_bar(
             "tm", "#bc8cff",
-            "TOGGLE  ·  3D ENGINE SPECS (ZERO EXTERNAL TEMPLATES)",
-            "Click to expand/collapse Python projection math, 4D rotations & generator index",
-            "MATH ENGINE"
+            "TOGGLE  ·  3D ENGINE SPECS (GENERATOR SCRIPTS INDEX)",
+            "Click to expand/collapse Python projection math, 4D rotations & script documentation",
+            "ENGINE SPECS"
         ),
     }
+    if "--toggles-only" not in sys.argv:
+        outputs["live-stats-3d.svg"] = build_live_stats()
     for name, svg in outputs.items():
         (ASSETS / name).write_text(svg, encoding="utf-8")
     print(f"Generated {len(outputs)} live & toggle SVGs in {ASSETS}")
